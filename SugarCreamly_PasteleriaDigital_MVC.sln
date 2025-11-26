@@ -1,9 +1,13 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36203.30 d17.14
+VisualStudioVersion = 17.14.36203.30
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SugarCreamly_PasteleriaDigital_MVC", "SugarCreamly_PasteleriaDigital_MVC\SugarCreamly_PasteleriaDigital_MVC.csproj", "{E322702B-4145-4620-9681-736D5BEB0E2F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SugarCreamly.Domain", "SugarCreamly.Domain\SugarCreamly.Domain.csproj", "{78C2157E-DD5E-4543-AE99-616524699BFD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SugarCreamly.Infrastructure", "SugarCreamly.Infrastructure\SugarCreamly.Infrastructure.csproj", "{BC9E5646-2A4A-4058-A4A1-B60F0A07C900}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -15,6 +19,14 @@ Global
 		{E322702B-4145-4620-9681-736D5BEB0E2F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E322702B-4145-4620-9681-736D5BEB0E2F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E322702B-4145-4620-9681-736D5BEB0E2F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{78C2157E-DD5E-4543-AE99-616524699BFD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{78C2157E-DD5E-4543-AE99-616524699BFD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{78C2157E-DD5E-4543-AE99-616524699BFD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{78C2157E-DD5E-4543-AE99-616524699BFD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BC9E5646-2A4A-4058-A4A1-B60F0A07C900}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BC9E5646-2A4A-4058-A4A1-B60F0A07C900}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BC9E5646-2A4A-4058-A4A1-B60F0A07C900}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BC9E5646-2A4A-4058-A4A1-B60F0A07C900}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
