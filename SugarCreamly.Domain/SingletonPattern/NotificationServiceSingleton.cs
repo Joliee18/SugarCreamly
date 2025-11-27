@@ -62,5 +62,12 @@ namespace SugarCreamly.Domain.SingletonPattern
 
             await Task.CompletedTask;
         }
+
+        public Task<List<NotificationLog>> GetSentNotificationsAsync()
+        {
+            // Retorna una lista vacía si este singleton no maneja logs
+            return Task.FromResult(new List<NotificationLog>());
+        }
+
     }
 }

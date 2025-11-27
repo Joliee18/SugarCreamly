@@ -10,8 +10,10 @@ namespace SugarCreamly.Domain.Interfaces
     public interface IInventoryRepository
     {
         Task<List<InventoryItem>> GetAllAsync();
+        Task<InventoryItem?> GetByIdAsync(string id);
         Task<InventoryItem?> GetByIngredientIdAsync(string ingredientId);
-        Task UpdateAsync(InventoryItem item);
         Task CreateAsync(InventoryItem item);
+        Task UpdateAsync(InventoryItem item);
+        Task DeleteAsync(string id);
     }
 }

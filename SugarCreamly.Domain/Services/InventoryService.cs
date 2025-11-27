@@ -62,5 +62,30 @@ namespace SugarCreamly.Domain.Services
                 await _inventoryRepo.UpdateAsync(item);
             }
         }
+
+            public async Task<List<InventoryItem>> GetAllInventoryAsync()
+             => await _inventoryRepo.GetAllAsync();
+
+            public async Task<InventoryItem?> GetInventoryItemByIdAsync(string id)
+                => await _inventoryRepo.GetByIdAsync(id);
+
+        public async Task UpdateInventoryItemAsync(string id, double quantity, double minimumStock)
+        {
+            var item = await _inventoryRepo.GetByIdAsync(id);
+            if (item == null) return;
+
+            item.Quantity = quantity;
+            item.MinimumStock = minimumStock;
+            item.LastUpdated = DateTime.UtcNow;
+
+            await _inventoryRepo.UpdateAsync(item);
+        }
+
+
+        public async Task AddInventoryItemAsync(InventoryItem item)
+                => await _inventoryRepo.CreateAsync(item);
+
+            public async Task DeleteInventoryItemAsync(string id)
+                => await _inventoryRepo.DeleteAsync(id);
     }
 }

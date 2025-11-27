@@ -1,4 +1,5 @@
-﻿using SugarCreamly.Domain.Interfaces;
+﻿using SugarCreamly.Domain.Entities;
+using SugarCreamly.Domain.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,6 +11,7 @@ namespace SugarCreamly.Domain.Services
     public class RecommendationService:IRecommendationService
     {
         private readonly IRecipeRepository _recipeRepo;
+        private readonly IProductRepository _productRepo;
 
         public RecommendationService(IRecipeRepository recipeRepo)
         {
@@ -27,6 +29,13 @@ namespace SugarCreamly.Domain.Services
             var r = await _recipeRepo.GetByIdAsync("dummy"); // placeholder (se podrá cambiar)
             // Como fallback, devolver lista vacía
             return result;
+        }
+
+        public async Task<IEnumerable<Product>> GetRecommendedProductsAsync(string userId)
+        {
+            var all = await _productRepo.GetAllAsync();
+            // Implementación sencilla: devolver los primeros 3 como recomendación
+            return all.Take(3);
         }
     }
 }
