@@ -1,0 +1,30 @@
+﻿using SugarCreamly.Domain.Entities;
+using SugarCreamly.Domain.Interfaces;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace SugarCreamly.Domain.Services
+{
+    public class ProductService:IProductService
+    {
+        private readonly IProductRepository _products;
+        private readonly IRecipeRepository _recipes;
+
+        public ProductService(IProductRepository products, IRecipeRepository recipes)
+        {
+            _products = products;
+            _recipes = recipes;
+        }
+
+        public async Task CreateProductAsync(Product product) => await _products.CreateAsync(product);
+
+        public async Task<List<Product>> GetAllProductsAsync() => await _products.GetAllAsync();
+
+        public async Task<Product?> GetProductByIdAsync(string id) => await _products.GetByIdAsync(id);
+
+        public async Task UpdateProductAsync(Product product) => await _products.UpdateAsync(product);
+    }
+}
