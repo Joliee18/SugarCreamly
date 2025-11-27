@@ -16,7 +16,7 @@ namespace SugarCreamly.Infrastructure.Data
         public MongoDbContext(IOptions<MongoSettings> settings)
         {
             var client = new MongoClient(settings.Value.ConnectionString);
-            _database = client.GetDatabase(settings.Value.DataBase);
+            _database = client.GetDatabase(settings.Value.Database);
         }
 
         public IMongoCollection<T> GetCollection<T>(string name)

@@ -14,7 +14,7 @@ namespace SugarCreamly.Domain.Entities
 
         // Normalmente este Id debe ser el same que Ingredient.Id o un FK
         public string IngredientId { get; set; } = string.Empty;
-
+        public string IngredientName { get; set; } = string.Empty;
         public double Quantity { get; set; }
 
         public double MinimumStock { get; set; }

@@ -22,25 +22,41 @@ namespace SugarCreamly.Domain.Services
         }
 
         // Crea la orden: reserva inventario y persiste
-        public async Task<Order> CreateOrderAsync(Order order)
+        public async Task<Order> CreateOrderAsync(
+            string customerId,
+            List<OrderItem> items,
+            string paymentMethod,
+            string notes)
         {
-            // Construir requirements agregando ingredientes de cada Cake
-            var requirements = order.Items
-                .SelectMany(cake => cake.ComponentIds) // aquí asumimos que ComponentIds son recipeIds o ingredientIds
-                .GroupBy(x => x)
-                .Select(g => (ingredientId: g.Key, quantity: 1.0 * g.Count())) // simplificado, adaptar según mapping
-                .ToList();
-
-            var ok = await _inventory.TryReserveIngredientsAsync(requirements);
-            if (!ok) throw new System.InvalidOperationException("Ingredientes insuficientes para procesar la orden.");
+            var order = new Order
+            {
+                CustomerId = customerId,
+                Item = items,
+                TotalPrice = CalculateTotal(items),
+                Status = "Recibido",
+                CreatedAt = DateTime.UtcNow,
+                EstimatedReadyAt = DateTime.UtcNow.AddHours(2),
+                
+            };
 
             await _orders.CreateAsync(order);
-
-            // Notificar cliente
-            await _notification.NotifyOrderStatusChangeAsync(order, order.Status);
-
             return order;
         }
+
+        private decimal CalculateTotal(List<OrderItem> items)
+        {
+            decimal total = 0m;
+
+            foreach (var it in items)
+            {
+                total += it.Total; // UnitPrice * Quantity
+            }
+
+            return total;
+        }
+
+        public async Task<List<Order>> GetAllOrdersAsync() =>
+            await _orders.GetAllAsync();
 
         public async Task<Order?> GetByIdAsync(string id) => await _orders.GetByIdAsync(id);
 

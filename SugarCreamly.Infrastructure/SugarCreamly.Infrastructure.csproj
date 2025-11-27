@@ -26,7 +26,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\SugarCreamly.Domain\SugarCreamly.Domain.csproj" />
-    <ProjectReference Include="..\SugarCreamly_PasteleriaDigital_MVC\SugarCreamly_PasteleriaDigital_MVC.csproj" />
   </ItemGroup>
 
 </Project>

@@ -9,7 +9,8 @@ namespace SugarCreamly.Domain.Interfaces
 {
     public interface IOrderService
     {
-        Task<Order> CreateOrderAsync(Order order);
+        Task<Order> CreateOrderAsync(string customerId, List<OrderItem> items, string paymentMethod, string notes);
+        Task<List<Order>> GetAllOrdersAsync();
         Task<Order?> GetByIdAsync(string id);
         Task UpdateStatusAsync(string orderId, string newStatus);
     }
