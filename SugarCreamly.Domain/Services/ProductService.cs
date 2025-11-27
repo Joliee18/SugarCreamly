@@ -26,5 +26,19 @@ namespace SugarCreamly.Domain.Services
         public async Task<Product?> GetProductByIdAsync(string id) => await _products.GetByIdAsync(id);
 
         public async Task UpdateProductAsync(Product product) => await _products.UpdateAsync(product);
+        public async Task<List<Product>> GetProductsByIdsAsync(List<string> ids)
+        {
+            var result = new List<Product>();
+
+            foreach (var id in ids)
+            {
+                var product = await _products.GetByIdAsync(id);
+                if (product != null)
+                    result.Add(product);
+            }
+
+            return result;
+        }
+
     }
 }

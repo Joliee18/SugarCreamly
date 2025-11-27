@@ -19,6 +19,7 @@ namespace SugarCreamly.Domain.Entities
 
         // Items: snapshot de cakes/productos pedidos
         public List<Cake> Items { get; set; } = new();
+        public List<OrderItem> Item { get; set; } = new();
 
         public decimal TotalPrice { get; set; }
 

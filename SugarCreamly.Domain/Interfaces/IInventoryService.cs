@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SugarCreamly.Domain.Entities;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,7 +9,12 @@ namespace SugarCreamly.Domain.Interfaces
 {
     public interface IInventoryService
     {
-        Task<bool> TryReserveIngredientsAsync(System.Collections.Generic.IEnumerable<(string ingredientId, double quantity)> requirements);
+        Task<bool> TryReserveIngredientsAsync(IEnumerable<(string ingredientId, double quantity)> requirements);
         Task ReplenishAsync(string ingredientId, double quantity);
+        Task<List<InventoryItem>> GetAllInventoryAsync();
+        Task<InventoryItem?> GetInventoryItemByIdAsync(string id);      
+        Task AddInventoryItemAsync(InventoryItem item);
+        Task DeleteInventoryItemAsync(string id);
+        Task UpdateInventoryItemAsync(string id, double quantity, double minimumStock);
     }
 }
