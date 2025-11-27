@@ -9,10 +9,10 @@ namespace SugarCreamly.Infrastructure.Repositories
     {
         private readonly IMongoCollection<NotificationLog> _collection;
 
-        public NotificationRepository(MongoDbContext ctx)
-        {
-            _collection = ctx.NotificationLogs;
-        }
+        //public NotificationRepository(MongoDbContext ctx)
+        //{
+        //    _collection = ctx.NotificationLog;
+        //}
 
         public async Task CreateAsync(NotificationLog log)
         {
