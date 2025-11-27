@@ -1,0 +1,47 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Error - Sweet Creamly";
+}
+
+<div class="px-4 sm:px-6 lg:px-8 py-10 md:py-16">
+    <div class="mx-auto max-w-2xl">
+        <div class="bg-card-light dark:bg-card-dark border border-card-border-light dark:border-card-border-dark rounded-xl p-8 text-center shadow-lg shadow-primary/10">
+            <div class="bg-accent-pink/20 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
+                <span class="material-symbols-outlined text-accent-pink text-5xl">error</span>
+            </div>
+
+            <h1 class="text-4xl font-bold mb-4">¡Ups! Algo salió mal</h1>
+
+            <p class="text-lg text-text-light/80 dark:text-text-dark/80 mb-6">
+                Lo sentimos, hemos encontrado un error inesperado. Nuestro equipo ha sido notificado y está trabajando para solucionarlo.
+            </p>
+
+            @if (Model.ShowRequestId)
+            {
+                <div class="bg-background-light dark:bg-background-dark rounded-lg p-4 mb-6">
+                    <p class="text-sm font-mono text-text-light/60 dark:text-text-dark/60">
+                        <strong>ID de Solicitud:</strong> <code>@Model.RequestId</code>
+                    </p>
+                </div>
+            }
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="/" class="inline-flex items-center gap-2 py-3 px-6 bg-accent-pink text-white font-bold rounded-lg transition-transform duration-300 hover:scale-105 shadow-md shadow-accent-pink/30">
+                    <span class="material-symbols-outlined">home</span>
+                    Volver al Inicio
+                </a>
+
+                <a href="/Home/Contact" class="inline-flex items-center gap-2 py-3 px-6 bg-primary text-text-light font-bold rounded-lg transition-transform duration-300 hover:scale-105">
+                    <span class="material-symbols-outlined">support_agent</span>
+                    Contactar Soporte
+                </a>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-card-border-light dark:border-card-border-dark">
+                <p class="text-text-light/60 dark:text-text-dark/60 text-sm">
+                    Si el problema persiste, por favor contacta a nuestro equipo de soporte y menciona el ID de solicitud.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
