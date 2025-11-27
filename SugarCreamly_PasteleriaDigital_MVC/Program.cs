@@ -4,6 +4,8 @@ using SugarCreamly.Domain.Interfaces;
 using SugarCreamly.Domain.Services;
 using SugarCreamly.Infrastructure.Configuration;
 using SugarCreamly.Infrastructure.Data;
+using SugarCreamly.Infrastructure.ExternalServices;
+using SugarCreamly.Infrastructure.Messaging;
 using SugarCreamly.Infrastructure.Repositories;
 
 
@@ -26,6 +28,11 @@ builder.Services.AddScoped<Func<string, string, string, Task>>(provider =>
         await Task.CompletedTask;
     };
 });
+// Leer SendGrid
+builder.Services.Configure<SendGridSettings>(
+    builder.Configuration.GetSection("SendGrid")
+);
+
 
 // Services
 builder.Services.AddScoped<IProductService, ProductService>();
@@ -40,8 +47,15 @@ builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 builder.Services.AddScoped<IInventoryRepository, InventoryRepository>();
 builder.Services.AddScoped<IRecipeRepository, RecipeRepository>();
 builder.Services.AddScoped<INotificationRepository, NotificationRepository>();
+// Email & SMS Providers
+builder.Services.AddSingleton<SendGridEmailClient>();
 
 
+//  Email Provider (SendGrid)
+builder.Services.AddSingleton<SendGridEmailClient>();
+
+// Notification Gateway
+builder.Services.AddScoped<NotificationGateway>();
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();

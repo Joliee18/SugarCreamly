@@ -1,28 +1,36 @@
-﻿using SugarCreamly.Infrastructure.ExternalServices;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using SendGrid;
+using SendGrid.Helpers.Mail;
+using Microsoft.Extensions.Options;
+using SugarCreamly.Domain.Interfaces;
+using SugarCreamly.Infrastructure.Configuration;
 
 namespace SugarCreamly.Infrastructure.Messaging
 {
-    public interface IEmailProvider
+    public class EmailProvider : INotificationService
     {
-        Task SendEmailAsync(string to, string subject, string body);
-    }
-    public class EmailProvider: IEmailProvider
-    {
-        private readonly SendGridEmailClient _client;
+        private readonly SendGridSettings _settings;
+        private readonly SendGridClient _client;
 
-        public EmailProvider(SendGridEmailClient client)
+        public EmailProvider(IOptions<SendGridSettings> settings)
         {
-            _client = client;
+            _settings = settings.Value;
+            _client = new SendGridClient(_settings.ApiKey);
         }
 
-        public async Task SendEmailAsync(string to, string subject, string body)
+        public async Task SendEmailAsync(string to, string subject, string message)
         {
-            await _client.SendAsync(to, subject, body);
+            var from = new EmailAddress(_settings.FromEmail, _settings.FromName);
+            var toEmail = new EmailAddress(to);
+
+            var msg = MailHelper.CreateSingleEmail(
+                from,
+                toEmail,
+                subject,
+                message,
+                $"<p>{message}</p>"
+            );
+
+            await _client.SendEmailAsync(msg);
         }
     }
 }
