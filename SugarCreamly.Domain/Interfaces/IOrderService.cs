@@ -1,0 +1,16 @@
+﻿using SugarCreamly.Domain.Entities;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace SugarCreamly.Domain.Interfaces
+{
+    public interface IOrderService
+    {
+        Task<Order> CreateOrderAsync(Order order);
+        Task<Order?> GetByIdAsync(string id);
+        Task UpdateStatusAsync(string orderId, string newStatus);
+    }
+}
