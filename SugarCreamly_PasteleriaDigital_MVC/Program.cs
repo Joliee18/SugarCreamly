@@ -1,5 +1,4 @@
 using Microsoft.Extensions.Options;
-using Microsoft.Extensions.Options;
 using MongoDB.Driver;
 using SugarCreamly.Domain.Interfaces;
 using SugarCreamly.Domain.Services;
@@ -10,22 +9,23 @@ using SugarCreamly.Infrastructure.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Mongo Settings
+// Leer Settings
 builder.Services.Configure<MongoSettings>(
-    builder.Configuration.GetSection("MongoSettings"));
+    builder.Configuration.GetSection("MongoSettings")
+);
 
-builder.Services.AddSingleton<IMongoClient>(sp =>
+// Registrar Contexto
+builder.Services.AddSingleton<MongoDbContext>();
+
+builder.Services.AddScoped<Func<string, string, string, Task>>(provider =>
 {
-    var settings = sp.GetRequiredService<IOptions<MongoSettings>>().Value;
-    return new MongoClient(settings.ConnectionString);
+    return async (channel, dest, message) =>
+    {
+        // Simulación / Gateway real
+        Console.WriteLine($"[{channel.ToUpper()}] -> {dest}: {message}");
+        await Task.CompletedTask;
+    };
 });
-
-// Repos
-builder.Services.AddScoped<ProductRepository>();
-builder.Services.AddScoped<OrderRepository>();
-builder.Services.AddScoped<InventoryRepository>();
-builder.Services.AddScoped<RecipeRepository>();
-builder.Services.AddScoped<NotificationRepository>();
 
 // Services
 builder.Services.AddScoped<IProductService, ProductService>();
@@ -33,6 +33,14 @@ builder.Services.AddScoped<IOrderService, OrderService>();
 builder.Services.AddScoped<IInventoryService, InventoryService>();
 builder.Services.AddScoped<INotificationService, NotificationService>();
 builder.Services.AddScoped<IRecommendationService, RecommendationService>();
+
+// Repositorios (correcto)
+builder.Services.AddScoped<IProductRepository, ProductRepository>();
+builder.Services.AddScoped<IOrderRepository, OrderRepository>();
+builder.Services.AddScoped<IInventoryRepository, InventoryRepository>();
+builder.Services.AddScoped<IRecipeRepository, RecipeRepository>();
+builder.Services.AddScoped<INotificationRepository, NotificationRepository>();
+
 
 
 // Add services to the container.
@@ -54,7 +62,7 @@ app.UseRouting();
 app.UseAuthorization();
 
 app.MapStaticAssets();
-
+app.MapControllers();
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")
