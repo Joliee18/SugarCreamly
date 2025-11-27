@@ -1,8 +1,109 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Inicio - Sweet Creamly";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="px-4 sm:px-6 lg:px-8 py-10 md:py-16">
+    <div class="mx-auto max-w-7xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-8 space-y-12">
+                <div class="bg-card-light dark:bg-card-dark border border-card-border-light dark:border-card-border-dark rounded-xl p-8 flex flex-col md:flex-row items-center gap-8 shadow-lg shadow-primary/10">
+                    <div class="flex-grow">
+                        <h1 class="text-4xl md:text-5xl font-bold tracking-tight pb-3 leading-tight">Tu lienzo de repostería te espera</h1>
+                        <p class="text-lg text-text-light/80 dark:text-text-dark/80 max-w-2xl">¡Es hora de diseñar algo delicioso! Da rienda suelta a tu creatividad y hornea el pastel de tus sueños.</p>
+                        <button class="mt-6 flex min-w-[180px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg h-12 px-6 bg-accent-pink text-white text-base font-bold transition-transform duration-300 hover:scale-105 shadow-md shadow-accent-pink/30">
+                            <span class="material-symbols-outlined">add</span>
+                            <span class="truncate">Crear Pastel</span>
+                        </button>
+                    </div>
+                    <div class="hidden md:block flex-shrink-0 relative">
+                        <img class="h-48 w-48 object-cover rounded-full border-4 border-white shadow-xl" alt="A delicious cake being decorated" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHbgudFIxYNDx60eunczvnC6e8iSKopzKu_anMXL29hff4hX51XzjnVvoWLJU_PCp-7xfzD_N4vjzmj-iA6o5yUynV3Cq7rFzm5XOFPkRjY9XV8jea8YEz-KNUGQb-PwGhdD0mjdPUc9C77utkWcFXfvunGzIKCSKo8Ju2XBa1BibA8RkwvrBQB4c_pFWIIM9hrdBmcX4FRrcdxXixR76sxNbmJFrFsyIWfruP9B8t-fdfJVexD_1838l4GVi6Grxe_1KsVnnqJb8" />
+                        <div class="absolute -bottom-4 -right-4 h-16 w-16 bg-accent-yellow/20 text-accent-yellow rounded-full flex items-center justify-center">
+                            <span class="material-symbols-outlined text-4xl">cake</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold mb-4">Pasteles Ya Creados</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="group flex items-center gap-4 rounded-xl border border-card-border-light dark:border-card-border-dark bg-card-light dark:bg-card-dark p-4 transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+                            <img class="h-20 w-20 object-cover rounded-lg flex-shrink-0" alt="Pastel de chocolate y fresas" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHbgudFIxYNDx60eunczvnC6e8iSKopzKu_anMXL29hff4hX51XzjnVvoWLJU_PCp-7xfzD_N4vjzmj-iA6o5yUynV3Cq7rFzm5XOFPkRjY9XV8jea8YEz-KNUGQb-PwGhdD0mjdPUc9C77utkWcFXfvunGzIKCSKo8Ju2XBa1BibA8RkwvrBQB4c_pFWIIM9hrdBmcX4FRrcdxXixR76sxNbmJFrFsyIWfruP9B8t-fdfJVexD_1838l4GVi6Grxe_1KsVnnqJb8" />
+                            <div>
+                                <h3 class="font-bold text-lg">Pastel de Chocolate</h3>
+                                <p class="text-sm text-text-light/70 dark:text-text-dark/70">Un clásico con bizcocho de chocolate y fresas frescas.</p>
+                            </div>
+                        </div>
+                        <div class="group flex items-center gap-4 rounded-xl border border-card-border-light dark:border-card-border-dark bg-card-light dark:bg-card-dark p-4 transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+                            <img class="h-20 w-20 object-cover rounded-lg flex-shrink-0" alt="Pastel de vainilla con temática de unicornio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVHdgzP7X3UgcHs9OQNuLzdRGRZDDoDwI3-1hUgZvrAdxmcJThfuhzCK4lwgRMYHGQaw-tYCiGyg8tI0jHTTcPw_a1KUfNr9c9vaJ0caDRtMRA06ALPzQvBLdB6zdcpmUlsUX7LiO6in_sIBMtYaE9BJTsZCnIhwOv5YE5vYy97Op1vhIbZq9WVRjPu9QE828SW84irz9cVQt6WfKORVW5lPYDdpxdNoH35ZWx_QabnHN80ZWP3zt2lfdTDN1czYAgg5zm-KTYI1E" />
+                            <div>
+                                <h3 class="font-bold text-lg">Pastel de Unicornio</h3>
+                                <p class="text-sm text-text-light/70 dark:text-text-dark/70">Fantasía de vainilla con buttercream de colores.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold mb-4">Propuestas para ti</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="group flex flex-col rounded-xl border border-card-border-light dark:border-card-border-dark bg-card-light dark:bg-card-dark overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+                            <img class="w-full h-32 object-cover" alt="Pastel de zanahoria con frosting de queso crema" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHbgudFIxYNDx60eunczvnC6e8iSKopzKu_anMXL29hff4hX51XzjnVvoWLJU_PCp-7xfzD_N4vjzmj-iA6o5yUynV3Cq7rFzm5XOFPkRjY9XV8jea8YEz-KNUGQb-PwGhdD0mjdPUc9C77utkWcFXfvunGzIKCSKo8Ju2XBa1BibA8RkwvrBQB4c_pFWIIM9hrdBmcX4FRrcdxXixR76sxNbmJFrFsyIWfruP9B8t-fdfJVexD_1838l4GVi6Grxe_1KsVnnqJb8" />
+                            <div class="p-4">
+                                <h3 class="font-bold">Pastel de Zanahoria</h3>
+                                <p class="text-sm text-text-light/70 dark:text-text-dark/70 mt-1">Esponjoso y especiado, ideal para una tarde.</p>
+                            </div>
+                        </div>
+                        <div class="group flex flex-col rounded-xl border border-card-border-light dark:border-card-border-dark bg-card-light dark:bg-card-dark overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+                            <img class="w-full h-32 object-cover" alt="Pastel Red Velvet con un intenso color rojo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVHdgzP7X3UgcHs9OQNuLzdRGRZDDoDwI3-1hUgZvrAdxmcJThfuhzCK4lwgRMYHGQaw-tYCiGyg8tI0jHTTcPw_a1KUfNr9c9vaJ0caDRtMRA06ALPzQvBLdB6zdcpmUlsUX7LiO6in_sIBMtYaE9BJTsZCnIhwOv5YE5vYy97Op1vhIbZq9WVRjPu9QE828SW84irz9cVQt6WfKORVW5lPYDdpxdNoH35ZWx_QabnHN80ZWP3zt2lfdTDN1czYAgg5zm-KTYI1E" />
+                            <div class="p-4">
+                                <h3 class="font-bold">Red Velvet</h3>
+                                <p class="text-sm text-text-light/70 dark:text-text-dark/70 mt-1">El equilibrio perfecto entre cacao y acidez.</p>
+                            </div>
+                        </div>
+                        <div class="group flex flex-col rounded-xl border border-card-border-light dark:border-card-border-dark bg-card-light dark:bg-card-dark overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+                            <img class="w-full h-32 object-cover" alt="Pastel de limón con merengue" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHbgudFIxYNDx60eunczvnC6e8iSKopzKu_anMXL29hff4hX51XzjnVvoWLJU_PCp-7xfzD_N4vjzmj-iA6o5yUynV3Cq7rFzm5XOFPkRjY9XV8jea8YEz-KNUGQb-PwGhdD0mjdPUc9C77utkWcFXfvunGzIKCSKo8Ju2XBa1BibA8RkwvrBQB4c_pFWIIM9hrdBmcX4FRrcdxXixR76sxNbmJFrFsyIWfruP9B8t-fdfJVexD_1838l4GVi6Grxe_1KsVnnqJb8" />
+                            <div class="p-4">
+                                <h3 class="font-bold">Tarta de Limón</h3>
+                                <p class="text-sm text-text-light/70 dark:text-text-dark/70 mt-1">Refrescante y dulce, cubierto de merengue.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <aside class="lg:col-span-4 space-y-6">
+                <div class="bg-card-light dark:bg-card-dark border border-card-border-light dark:border-card-border-dark rounded-xl p-6 space-y-4 shadow-lg shadow-primary/10">
+                    <a class="group flex items-center gap-4 p-4 rounded-lg transition-colors hover:bg-accent-mint/20" href="#">
+                        <div class="flex h-12 w-12 items-center justify-center rounded-full bg-accent-mint/30 text-accent-mint group-hover:bg-accent-mint group-hover:text-white">
+                            <span class="material-symbols-outlined text-3xl">menu_book</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg">Recetas</h3>
+                            <p class="text-sm text-text-light/70 dark:text-text-dark/70">Inspírate con nuestras mejores creaciones.</p>
+                        </div>
+                    </a>
+                    <div class="border-t border-card-border-light dark:border-card-border-dark"></div>
+                    <a class="group flex items-center gap-4 p-4 rounded-lg transition-colors hover:bg-accent-lavender/20" href="#">
+                        <div class="flex h-12 w-12 items-center justify-center rounded-full bg-accent-lavender/30 text-accent-lavender group-hover:bg-accent-lavender group-hover:text-white">
+                            <span class="material-symbols-outlined text-3xl">account_circle</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg">Perfil</h3>
+                            <p class="text-sm text-text-light/70 dark:text-text-dark/70">Gestiona tu información personal.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="bg-accent-green/20 dark:bg-accent-green/10 border border-accent-green/30 rounded-xl p-6">
+                    <h3 class="font-bold text-lg mb-2">Consejo del día</h3>
+                    <p class="text-text-light/80 dark:text-text-dark/80">Para un bizcocho más húmedo, prueba añadir un poco de yogur natural a la masa. ¡Hace maravillas!</p>
+                </div>
+                <div class="bg-card-light dark:bg-card-dark border border-card-border-light dark:border-card-border-dark rounded-xl p-6">
+                    <h3 class="font-bold text-lg mb-4 text-center">Elementos populares</h3>
+                    <div class="flex justify-center flex-wrap gap-4">
+                        <span class="flex items-center gap-2 bg-primary/20 text-sm py-2 px-3 rounded-full"><span class="material-symbols-outlined text-base">icecream</span>Buttercream</span>
+                        <span class="flex items-center gap-2 bg-accent-pink/20 text-sm py-2 px-3 rounded-full"><span class="material-symbols-outlined text-base">scatter_plot</span>Sprinkles</span>
+                        <span class="flex items-center gap-2 bg-accent-yellow/20 text-sm py-2 px-3 rounded-full"><span class="material-symbols-outlined text-base">local_florist</span>Flores</span>
+                        <span class="flex items-center gap-2 bg-accent-mint/20 text-sm py-2 px-3 rounded-full"><span class="material-symbols-outlined text-base">ac_unit</span>Fondant</span>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
 </div>
