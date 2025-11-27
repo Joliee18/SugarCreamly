@@ -6,4 +6,12 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Folder Include="CompositePattern\" />
+    <Folder Include="FlyweightPattern\" />
+    <Folder Include="Interfaces\" />
+    <Folder Include="Services\" />
+    <Folder Include="SingletonPattern\" />
+  </ItemGroup>
+
 </Project>
