@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.Options;
 using MongoDB.Driver;
+using SugarCreamly.Domain.Entities;
 using SugarCreamly.Infrastructure.Configuration;
 using System;
 using System.Collections.Generic;
@@ -23,5 +24,12 @@ namespace SugarCreamly.Infrastructure.Data
         {
             return _database.GetCollection<T>(name);
         }
+        // Colecciones existentes
+        public IMongoCollection<Product> Products => _database.GetCollection<Product>("Products");
+        public IMongoCollection<Order> Orders => _database.GetCollection<Order>("Orders");
+        public IMongoCollection<InventoryItem> InventoryItems => _database.GetCollection<InventoryItem>("InventoryItems");
+
+        // 🔹 Agrega esta línea
+        public IMongoCollection<NotificationLog> NotificationLogs => _database.GetCollection<NotificationLog>("NotificationLogs");
     }
 }

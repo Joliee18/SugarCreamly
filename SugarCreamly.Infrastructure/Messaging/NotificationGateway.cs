@@ -1,4 +1,5 @@
 ﻿using SugarCreamly.Domain.Entities;
+using SugarCreamly.Domain.Interfaces;
 using SugarCreamly.Infrastructure.Repositories;
 using System;
 using System.Collections.Generic;
@@ -10,12 +11,12 @@ namespace SugarCreamly.Infrastructure.Messaging
 {
     public class NotificationGateway
     {
-        private readonly IEmailProvider _email;
+        private readonly INotificationService _email;
         private readonly ISmsProvider _sms;
         private readonly NotificationRepository _logRepository;
 
         public NotificationGateway(
-            IEmailProvider email,
+            INotificationService email,
             ISmsProvider sms,
             NotificationRepository logRepository)
         {

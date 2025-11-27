@@ -6,7 +6,7 @@ namespace SugarCreamly.Domain.Interfaces
     {
         Task NotifyOrderStatusChangeAsync(Order order, string newStatus);
         Task SendEmailAsync(string to, string subject, string body);
-        Task SendSmsAsync(string phone, string message);
+        //Task SendSmsAsync(string phone, string message);
         Task<List<NotificationLog>> GetSentNotificationsAsync();
     }
 }
