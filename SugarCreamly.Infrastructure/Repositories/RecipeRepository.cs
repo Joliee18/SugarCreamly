@@ -1,5 +1,6 @@
 ﻿using MongoDB.Driver;
 using SugarCreamly.Domain.Entities;
+using SugarCreamly.Domain.Interfaces;
 using SugarCreamly.Infrastructure.Data;
 using System;
 using System.Collections.Generic;
@@ -9,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace SugarCreamly.Infrastructure.Repositories
 {
-    public class RecipeRepository
+    public class RecipeRepository:IRecipeRepository
     {
         private readonly IMongoCollection<Recipe> _collection;
 
