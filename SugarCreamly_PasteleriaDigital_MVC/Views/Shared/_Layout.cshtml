@@ -1,50 +1,96 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html class="light" lang="es">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - SugarCreamly_PasteleriaDigital_MVC</title>
-    <script type="importmap"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/SugarCreamly_PasteleriaDigital_MVC.styles.css" asp-append-version="true" />
+    <title>@ViewData["Title"] - Sweet Creamly</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#FFCDB2",
+                        "background-light": "#FFFBF7",
+                        "background-dark": "#211811",
+                        "text-light": "#4A4A4A",
+                        "text-dark": "#F0EBE6",
+                        "accent-pink": "#E8A0BF",
+                        "accent-mint": "#A2D2FF",
+                        "accent-lavender": "#BDE0FE",
+                        "accent-yellow": "#FFDF70",
+                        "accent-green": "#C1E1C1",
+                        "card-light": "#FFFFFF",
+                        "card-dark": "#2d231a",
+                        "card-border-light": "#F0EBE6",
+                        "card-border-dark": "#40352a"
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
 </head>
-<body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">SugarCreamly_PasteleriaDigital_MVC</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
+<body class="font-display bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark">
+    <div class="relative flex min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+        <div class="layout-container flex h-full grow flex-col">
+            <!-- Header -->
+            <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-card-border-light dark:border-card-border-dark px-6 md:px-10 lg:px-20 py-4">
+                <div class="flex items-center gap-4 text-text-light dark:text-text-dark">
+                    <div class="size-6 text-primary">
+                        <svg fill="currentColor" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                            <path clip-rule="evenodd" d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z" fill-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-xl font-bold tracking-tight">Sweet Creations</h2>
                 </div>
-            </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
+                <div class="flex items-center gap-4">
+                    <nav class="flex items-center gap-6">
+                        <a class="hover:text-primary font-medium" href="/">Inicio</a>
+                        <a class="hover:text-primary font-medium" href="/Home/About">Nosotros</a>
+                        <a class="hover:text-primary font-medium" href="/Home/Contact">Contacto</a>
+                        <a class="hover:text-primary font-medium" href="/Home/Privacy">Privacidad</a>
+                    </nav>
+                    <span class="hidden sm:block font-medium">¡Hola, Maria!</span>
+                    <button class="flex items-center justify-center overflow-hidden rounded-full h-10 w-10 bg-accent-pink/20 text-accent-pink/80 dark:bg-accent-pink/30 dark:text-accent-pink/90 text-sm font-bold">
+                        <span class="material-symbols-outlined text-2xl">person</span>
+                    </button>
+                </div>
+            </header>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2025 - SugarCreamly_PasteleriaDigital_MVC - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            <!-- Contenido Principal -->
+            <main class="flex-1">
+                @RenderBody()
+            </main>
+
+            <!-- Footer -->
+            <footer class="w-full border-t border-solid border-card-border-light dark:border-card-border-dark mt-16">
+                <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between text-sm text-text-light/60 dark:text-text-dark/60">
+                    <p>© 2024 Sweet Creations. All Rights Reserved.</p>
+                    <div class="flex items-center gap-6 mt-4 sm:mt-0">
+                        <a class="hover:text-primary" href="/Home/About">About Us</a>
+                        <a class="hover:text-primary" href="/Home/Contact">Contact</a>
+                        <a class="hover:text-primary" href="/Home/Privacy">Privacy</a>
+                    </div>
+                </div>
+            </footer>
         </div>
-    </footer>
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
-    @await RenderSectionAsync("Scripts", required: false)
+    </div>
 </body>
 </html>
