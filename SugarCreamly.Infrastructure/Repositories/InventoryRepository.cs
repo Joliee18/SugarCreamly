@@ -1,5 +1,6 @@
 ﻿using MongoDB.Driver;
 using SugarCreamly.Domain.Entities;
+using SugarCreamly.Domain.Interfaces;
 using SugarCreamly.Infrastructure.Data;
 using System;
 using System.Collections.Generic;
@@ -9,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace SugarCreamly.Infrastructure.Repositories
 {
-    public class InventoryRepository
+    public class InventoryRepository:IInventoryRepository
     {
         private readonly IMongoCollection<InventoryItem> _collection;
 
@@ -22,6 +23,13 @@ namespace SugarCreamly.Infrastructure.Repositories
         {
             return await _collection.Find(_ => true).ToListAsync();
         }
+        public async Task<InventoryItem?> GetByIngredientIdAsync(string ingredientId)
+        {
+            return await _collection
+                .Find(item => item.IngredientId == ingredientId)
+                .FirstOrDefaultAsync();
+        }
+
 
         public async Task<InventoryItem?> GetByIdAsync(string id)
         {
