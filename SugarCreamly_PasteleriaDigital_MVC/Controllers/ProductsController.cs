@@ -64,5 +64,38 @@ namespace SugarCreamly_PasteleriaDigital_MVC.Controllers
 
             return View(vm);
         }
+
+//        public async Task<IActionResult> Customize(string id)
+//{
+//    var product = await _productService.GetProductByIdAsync(id);
+
+//    if (product == null)
+//        return NotFound();
+
+//    var ingredients = await _productService.GetAllIngredientsAsync();
+
+//    var vm = new CustomizeProductViewModel
+//    {
+//        Product = new ProductViewModel
+//        {
+//            Id = product.Id,
+//            Name = product.Name,
+//            BasePrice = product.BasePrice,
+//            Description = product.Description
+//        },
+
+//        Bases = ingredients.Where(i => i.Category == "Base").ToList(),
+//        Fillings = ingredients.Where(i => i.Category == "Relleno").ToList(),
+//        Decorations = ingredients.Where(i => i.Category == "Decoración").ToList(),
+//        Toppings = ingredients.Where(i => i.Category == "Topping").ToList(),
+
+//        SelectedIngredientIds = new List<string>(),
+//        TotalPrice = product.BasePrice,
+//        PreparationTime = 30
+//    };
+
+//    return View(vm);
+//}
+
     }
 }

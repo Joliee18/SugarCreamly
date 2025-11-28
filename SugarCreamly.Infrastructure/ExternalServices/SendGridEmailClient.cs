@@ -1,5 +1,7 @@
-﻿using SendGrid;
+﻿using Microsoft.Extensions.Options;
+using SendGrid;
 using SendGrid.Helpers.Mail;
+using SugarCreamly.Infrastructure.Configuration;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,11 +16,12 @@ namespace SugarCreamly.Infrastructure.ExternalServices
         private readonly string _apiKey;
         private readonly string _from;
 
-        public SendGridEmailClient(string apiKey, string from)
+        public SendGridEmailClient(IOptions<SendGridSettings> settings)
         {
-            _apiKey = apiKey;
-            _from = from;
+            _apiKey = settings.Value.ApiKey;
+            _from = settings.Value.FromEmail;
         }
+
 
         public async Task SendAsync(string to, string subject, string message)
         {
