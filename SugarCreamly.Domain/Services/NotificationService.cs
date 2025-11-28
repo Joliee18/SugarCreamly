@@ -51,7 +51,7 @@ namespace SugarCreamly.Domain.Services
         //    await _sendDelegate("sms", phone, message);
         //    await _logRepo.CreateAsync(new NotificationLog { Channel = "SMS", Destination = phone, Message = message });
         //}
-       
+
 
 
     }

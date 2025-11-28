@@ -42,12 +42,12 @@ namespace SugarCreamly.Domain.SingletonPattern
             await Task.CompletedTask;
         }
 
-        public async Task SendSmsAsync(string phoneNumber, string message)
-        {
-            Console.WriteLine($"[SMS] To: {phoneNumber} | Message: {message}");
+        //public async Task SendSmsAsync(string phoneNumber, string message)
+        //{
+        //    Console.WriteLine($"[SMS] To: {phoneNumber} | Message: {message}");
 
-            await Task.CompletedTask;
-        }
+        //    await Task.CompletedTask;
+        //}
 
         public async Task NotifyOrderStatusChangeAsync(Order order, string newStatus)
         {
@@ -57,8 +57,8 @@ namespace SugarCreamly.Domain.SingletonPattern
             if (!string.IsNullOrWhiteSpace(order.CustomerEmail))
                 await SendEmailAsync(order.CustomerEmail, "Actualización de Pedido", emailMsg);
 
-            if (!string.IsNullOrWhiteSpace(order.CustomerPhone))
-                await SendSmsAsync(order.CustomerPhone, smsMsg);
+            //if (!string.IsNullOrWhiteSpace(order.CustomerPhone))
+            //    await SendSmsAsync(order.CustomerPhone, smsMsg);
 
             await Task.CompletedTask;
         }

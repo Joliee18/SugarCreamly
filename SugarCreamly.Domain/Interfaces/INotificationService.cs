@@ -8,5 +8,6 @@ namespace SugarCreamly.Domain.Interfaces
         Task SendEmailAsync(string to, string subject, string body);
         //Task SendSmsAsync(string phone, string message);
         Task<List<NotificationLog>> GetSentNotificationsAsync();
+
     }
 }
