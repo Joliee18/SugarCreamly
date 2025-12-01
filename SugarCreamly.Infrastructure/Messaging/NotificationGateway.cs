@@ -12,16 +12,13 @@ namespace SugarCreamly.Infrastructure.Messaging
     public class NotificationGateway
     {
         private readonly INotificationService _email;
-        private readonly ISmsProvider _sms;
-        private readonly NotificationRepository _logRepository;
+        private readonly INotificationRepository _logRepository;
 
         public NotificationGateway(
             INotificationService email,
-            ISmsProvider sms,
-            NotificationRepository logRepository)
+            INotificationRepository logRepository)
         {
             _email = email;
-            _sms = sms;
             _logRepository = logRepository;
         }
 
@@ -33,19 +30,6 @@ namespace SugarCreamly.Infrastructure.Messaging
             {
                 Channel = "Email",
                 Destination = to,
-                Message = message,
-                SentAt = DateTime.UtcNow
-            });
-        }
-
-        public async Task NotifySms(string phone, string message)
-        {
-            await _sms.SendSmsAsync(phone, message);
-
-            await _logRepository.CreateAsync(new NotificationLog
-            {
-                Channel = "SMS",
-                Destination = phone,
                 Message = message,
                 SentAt = DateTime.UtcNow
             });

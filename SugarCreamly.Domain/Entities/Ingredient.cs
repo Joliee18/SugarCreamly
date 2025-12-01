@@ -27,5 +27,14 @@ namespace SugarCreamly.Domain.Entities
         public decimal CostPerUnit { get; set; }
 
         public DateTime LastUpdated { get; set; } = DateTime.UtcNow;
+
+        public string Category { get; set; }
+
+        // Opcional pero recomendable
+        public decimal Price { get; set; }
+
+        public int PrepTime { get; set; }
+        public string Type { get; set; }
+
     }
 }

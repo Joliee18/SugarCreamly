@@ -30,8 +30,9 @@ builder.Services.AddScoped<Func<string, string, string, Task>>(provider =>
 });
 // Leer SendGrid
 builder.Services.Configure<SendGridSettings>(
-    builder.Configuration.GetSection("SendGrid")
-);
+    builder.Configuration.GetSection("SendGrid"));
+
+builder.Services.AddSingleton<SendGridEmailClient>();
 
 
 // Services
@@ -47,12 +48,17 @@ builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 builder.Services.AddScoped<IInventoryRepository, InventoryRepository>();
 builder.Services.AddScoped<IRecipeRepository, RecipeRepository>();
 builder.Services.AddScoped<INotificationRepository, NotificationRepository>();
+builder.Services.AddScoped<IIngredientRepository, IngredientRepository>();
+
+
+builder.Services.AddScoped<IEmailProvider, EmailProvider>();
+//builder.Services.AddScoped<ISmsProvider, SmsProvider>();
+
+
+
 // Email & SMS Providers
 builder.Services.AddSingleton<SendGridEmailClient>();
-
-
-//  Email Provider (SendGrid)
-builder.Services.AddSingleton<SendGridEmailClient>();
+//builder.Services.AddSingleton<TwilioSmsClient>();
 
 // Notification Gateway
 builder.Services.AddScoped<NotificationGateway>();

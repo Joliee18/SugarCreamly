@@ -5,58 +5,96 @@
     ViewData["Title"] = "Personalizar Pastel - " + Model.Product.Name;
 }
 
-<div class="px-4 sm:px-6 lg:px-8 py-10 max-w-7xl mx-auto">
-    <h1 class="text-3xl font-bold mb-8">@ViewData["Title"]</h1>
+<form asp-action="Customize" method="post">
+    <input type="hidden" name="Product.Id" value="@Model.Product.Id" />
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <!-- Panel de selección -->
-        <div class="lg:col-span-2 space-y-6">
-            @foreach (var category in new[] { ("Bases", Model.Bases), ("Rellenos", Model.Fillings), ("Decoraciones", Model.Decorations), ("Toppings", Model.Toppings) })
-            {
-                <div class="bg-card-light dark:bg-card-dark border border-card-border-light dark:border-card-border-dark rounded-xl p-6 shadow-md">
-                    <h2 class="text-xl font-semibold mb-4">@category.Item1</h2>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        @foreach (var ingredient in category.Item2)
-                        {
-                            <label class="flex items-center gap-2 p-2 border rounded-lg cursor-pointer hover:bg-accent-pink/10">
-                                <input type="checkbox" name="SelectedIngredientIds" value="@ingredient.Id"
-                                       class="form-checkbox text-accent-pink" />
-                                <span>@ingredient.Name (@ingredient.Price.ToString("C"))</span>
-                            </label>
-                        }
+    <div class="px-4 sm:px-6 lg:px-8 py-10 max-w-7xl mx-auto">
+        <h1 class="text-3xl font-bold mb-8">@ViewData["Title"]</h1>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Panel de selección -->
+            <div class="lg:col-span-2 space-y-6">
+
+                @foreach (var category in new[] {
+                                ("Bases", Model.Bases),
+                                ("Rellenos", Model.Fillings),
+                                ("Decoraciones", Model.Decorations),
+                                ("Toppings", Model.Toppings)
+                                })
+                {
+                    <div class="bg-white dark:bg-gray-800 border rounded-xl p-6 shadow-md">
+                        <h2 class="text-xl font-semibold mb-4">@category.Item1</h2>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            @foreach (var ing in category.Item2)
+                            {
+                                <label class="flex items-center gap-3 p-3 border rounded-lg cursor-pointer hover:bg-pink-200/20">
+
+                                    <input type="checkbox"
+                                           name="SelectedIngredientIds"
+                                           value="@ing.Id"
+                                           data-price="@ing.Price"
+                                           data-preptime="@ing.PrepTime"
+                                           class="ingredient-checkbox" />
+
+                                    <span>@ing.Name (@ing.Price.ToString("C"))</span>
+                                </label>
+                            }
+                        </div>
                     </div>
-                </div>
-            }
-        </div>
+                }
 
-        <!-- Panel lateral: resumen -->
-        <div class="bg-card-light dark:bg-card-dark border border-card-border-light dark:border-card-border-dark rounded-xl p-6 shadow-md sticky top-10">
-            <h2 class="text-xl font-semibold mb-4">Resumen del pastel</h2>
-            <p><strong>Producto:</strong> @Model.Product.Name</p>
-            <p><strong>Precio Total:</strong> $<span id="totalPrice">@Model.TotalPrice.ToString("N2")</span></p>
-            <p><strong>Tiempo estimado:</strong> <span id="prepTime">@Model.PreparationTime</span> min</p>
+            </div>
 
-            <button type="submit" class="mt-6 w-full bg-accent-pink text-white px-6 py-3 rounded-lg font-semibold hover:scale-105 transition-transform">
-                Agregar al carrito
-            </button>
+            <!-- Panel lateral -->
+            <div class="bg-white dark:bg-gray-800 border rounded-xl p-6 shadow-md sticky top-10">
+                <h2 class="text-xl font-semibold mb-4">Resumen del pastel</h2>
+
+                <p><strong>Producto:</strong> @Model.Product.Name</p>
+
+                <p>
+                    <strong>Precio Total:</strong>
+                    $<span id="totalPrice">@Model.TotalPrice.ToString("N2")</span>
+                </p>
+
+                <p>
+                    <strong>Tiempo estimado:</strong>
+                    <span id="prepTime">@Model.PreparationTime</span> min
+                </p>
+
+                <button type="submit"
+                        class="mt-6 w-full bg-pink-500 text-white px-6 py-3 rounded-lg font-semibold hover:scale-105 transition-transform">
+                    Agregar al carrito
+                </button>
+            </div>
+
         </div>
     </div>
-</div>
+</form>
 
 @section Scripts {
     <script>
-        // Ejemplo: actualizar precio dinámico
-        const checkboxes = document.querySelectorAll('input[name="SelectedIngredientIds"]');
-        const totalPriceEl = document.getElementById('totalPrice');
+        const checkboxes = document.querySelectorAll(".ingredient-checkbox");
+        const totalPriceEl = document.getElementById("totalPrice");
+        const prepTimeEl = document.getElementById("prepTime");
 
-        checkboxes.forEach(cb => {
-            cb.addEventListener('change', () => {
-                let total = @Model.Product.BasePrice;
-                checkboxes.forEach(c => {
-                    if(c.checked) total += parseFloat(c.nextElementSibling.innerText.match(/\d+(\.\d+)?/)[0]);
-                });
-                totalPriceEl.innerText = total.toFixed(2);
+        const basePrice = @Model.Product.BasePrice;
+
+        function updateSummary() {
+            let total = basePrice;
+            let prep = 0;
+
+            checkboxes.forEach(cb => {
+                if (cb.checked) {
+                    total += parseFloat(cb.dataset.price);
+                    prep += parseInt(cb.dataset.preptime);
+                }
             });
-        });
+
+            totalPriceEl.innerText = total.toFixed(2);
+            prepTimeEl.innerText = prep;
+        }
+
+        checkboxes.forEach(c => c.addEventListener("change", updateSummary));
     </script>
 }
