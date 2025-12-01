@@ -48,6 +48,8 @@ builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 builder.Services.AddScoped<IInventoryRepository, InventoryRepository>();
 builder.Services.AddScoped<IRecipeRepository, RecipeRepository>();
 builder.Services.AddScoped<INotificationRepository, NotificationRepository>();
+builder.Services.AddScoped<IIngredientRepository, IngredientRepository>();
+
 
 builder.Services.AddScoped<IEmailProvider, EmailProvider>();
 //builder.Services.AddScoped<ISmsProvider, SmsProvider>();

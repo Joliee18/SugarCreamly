@@ -12,7 +12,8 @@
         public List<IngredientViewModel> Toppings { get; set; } = new List<IngredientViewModel>();
 
         // Ingredientes seleccionados por el usuario (IDs)
-        public List<int> SelectedIngredientIds { get; set; } = new List<int>();
+        public List<string> SelectedIngredientIds { get; set; } = new List<string>();
+
 
         // Precio total del pastel personalizado
         public decimal TotalPrice { get; set; }

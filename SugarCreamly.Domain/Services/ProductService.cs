@@ -10,14 +10,22 @@ namespace SugarCreamly.Domain.Services
 {
     public class ProductService:IProductService
     {
-        //private readonly IIngredientRepository _ingredientRepo;
+        private readonly IIngredientRepository _ingredientRepo;
         private readonly IProductRepository _products;
         private readonly IRecipeRepository _recipes;
 
-        public ProductService(IProductRepository products, IRecipeRepository recipes)
+        public ProductService(IProductRepository products,
+                              IRecipeRepository recipes,
+                              IIngredientRepository ingredientRepo)
         {
             _products = products;
             _recipes = recipes;
+            _ingredientRepo = ingredientRepo; // ⭐ lo agregamos
+        }
+
+        public async Task<List<Ingredient>> GetAllIngredientsAsync()
+        {
+            return await _ingredientRepo.GetAllAsync();
         }
 
         public async Task CreateProductAsync(Product product) => await _products.CreateAsync(product);
@@ -40,9 +48,5 @@ namespace SugarCreamly.Domain.Services
 
             return result;
         }
-        //public async Task<List<Ingredient>> GetAllIngredientsAsync()
-        //{
-        //    return await _ingredientRepo.GetAllAsync();
-        //}
     }
 }
