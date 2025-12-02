@@ -16,6 +16,21 @@ builder.Services.Configure<MongoSettings>(
     builder.Configuration.GetSection("MongoSettings")
 );
 
+// ?? Registrar MongoClient y IMongoDatabase
+builder.Services.AddSingleton<IMongoClient>(sp =>
+{
+    var settings = builder.Configuration.GetSection("MongoSettings").Get<MongoSettings>();
+    return new MongoClient(settings.ConnectionString);
+});
+
+builder.Services.AddSingleton<IMongoDatabase>(sp =>
+{
+    var settings = builder.Configuration.GetSection("MongoSettings").Get<MongoSettings>();
+    var client = sp.GetRequiredService<IMongoClient>();
+    return client.GetDatabase(settings.Database);
+});
+
+
 // Registrar Contexto
 builder.Services.AddSingleton<MongoDbContext>();
 
@@ -32,7 +47,6 @@ builder.Services.AddScoped<Func<string, string, string, Task>>(provider =>
 builder.Services.Configure<SendGridSettings>(
     builder.Configuration.GetSection("SendGrid"));
 
-builder.Services.AddSingleton<SendGridEmailClient>();
 
 
 // Services
@@ -54,7 +68,8 @@ builder.Services.AddScoped<IIngredientRepository, IngredientRepository>();
 builder.Services.AddScoped<IEmailProvider, EmailProvider>();
 //builder.Services.AddScoped<ISmsProvider, SmsProvider>();
 
-
+// Agregar Seeder
+builder.Services.AddTransient<DatabaseSeeder>();
 
 // Email & SMS Providers
 builder.Services.AddSingleton<SendGridEmailClient>();
@@ -67,6 +82,13 @@ builder.Services.AddScoped<NotificationGateway>();
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var seeder = scope.ServiceProvider.GetRequiredService<DatabaseSeeder>();
+    await seeder.SeedAsync();
+}
+
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
