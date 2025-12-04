@@ -5,8 +5,10 @@
     ViewData["Title"] = "Personalizar Pastel - " + Model.Product.Name;
 }
 
-<form asp-action="Customize" method="post">
-    <input type="hidden" name="Product.Id" value="@Model.Product.Id" />
+<form asp-action="Customize" asp-controller="Products" method="post">
+    <input type="hidden" asp-for="Product.Id" />
+    <input type="hidden" asp-for="TotalPrice" id="hiddenTotalPrice" />
+    <input type="hidden" asp-for="PreparationTime" id="hiddenPrepTime" />
 
     <div class="px-4 sm:px-6 lg:px-8 py-10 max-w-7xl mx-auto">
         <h1 class="text-3xl font-bold mb-8">@ViewData["Title"]</h1>
@@ -62,13 +64,21 @@
                     <span id="prepTime">@Model.PreparationTime</span> min
                 </p>
 
+                <input type="hidden" asp-for="Product.Id" />
+                <input type="hidden" asp-for="Product.Name" />
+                <input type="hidden" asp-for="Product.BasePrice" />
+                <input type="hidden" asp-for="Product.Description" />
+                <input type="hidden" asp-for="Product.ImageFile" />
+
                 <input type="hidden" asp-for="TotalPrice" id="hiddenTotalPrice" />
                 <input type="hidden" asp-for="PreparationTime" id="hiddenPrepTime" />
 
-                <button type="submit"
-                        class="mt-6 w-full bg-pink-500 text-white px-6 py-3 rounded-lg font-semibold hover:scale-105 transition-transform">
-                    Agregar al carrito
-                </button>
+                
+                    <button type="submit"
+                            class="mt-6 w-full bg-pink-500 text-white px-6 py-3 rounded-lg font-semibold hover:scale-105 transition-transform">
+                        Agregar al carrito
+                    </button>
+
             </div>
 
         </div>
@@ -104,13 +114,5 @@
 
         checkboxes.forEach(c => c.addEventListener("change", updateSummary));
     </script>
-   @*  <script>
-        const form = document.querySelector("form");
-        const loading = document.getElementById("loadingScreen");
-
-        form.addEventListener("submit", () => {
-            loading.classList.remove("hidden");
-        });
-    </script> *@
-
+  
 }

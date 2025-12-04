@@ -10,9 +10,8 @@ namespace SugarCreamly.Domain.Entities
 {
     public class Ingredient
     {
-        [BsonId]
-        [BsonRepresentation(BsonType.ObjectId)]
-        public string Id { get; set; }
+       
+        public string Id { get; set; } = Guid.NewGuid().ToString();
 
         public string Name { get; set; } = string.Empty;
 

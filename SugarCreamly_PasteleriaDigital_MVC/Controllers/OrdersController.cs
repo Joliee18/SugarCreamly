@@ -70,21 +70,26 @@ namespace SugarCreamly_PasteleriaDigital_MVC.Controllers
         }
 
 
-
+        [HttpGet]
         public async Task<IActionResult> OrderSummary(string id)
         {
+            if (id == null)
+                return BadRequest("El id es requerido.");
+
             var order = await _orderService.GetOrderByIdAsync(id);
 
             if (order == null)
                 return NotFound();
 
-            TempData["ProductName"] = order.Item?.FirstOrDefault()?.Name ?? "Pastel personalizado";
-            TempData["TotalPrice"] = order.TotalPrice.ToString("N2");
-            TempData["PrepTime"] = order.PrepTime;
-            TempData["Ingredients"] = string.Join(", ", order.Item.Select(i => i.Name));
-
-            return View("OrderSummary");
+            return View(order);
+            
         }
+        [HttpPost]
+        public IActionResult OrderSummary(List<string> selectedIngredients)
+        {
+            return View();
+        }
+
 
 
     }
