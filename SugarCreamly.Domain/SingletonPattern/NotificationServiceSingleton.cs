@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace SugarCreamly.Domain.SingletonPattern
 {
-    public sealed class NotificationServiceSingleton:INotificationService
+    public sealed class NotificationServiceSingleton
     {
         private static readonly Lazy<NotificationServiceSingleton> _instance = new(() => new NotificationServiceSingleton());
 
