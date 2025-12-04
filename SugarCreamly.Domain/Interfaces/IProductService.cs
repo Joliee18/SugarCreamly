@@ -15,6 +15,6 @@ namespace SugarCreamly.Domain.Interfaces
         Task UpdateProductAsync(Product product);
         Task<List<Ingredient>> GetAllIngredientsAsync();
         Task<List<Product>> GetProductsByIdsAsync(List<string> ids);
-
+        Task<string> CreateCustomizedProductAsync(string productId, List<string> ingredientIds);
     }
 }

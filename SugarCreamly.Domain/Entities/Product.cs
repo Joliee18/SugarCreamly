@@ -17,6 +17,8 @@ namespace SugarCreamly.Domain.Entities
         public string Name { get; set; }
         public string Description { get; set; }
         public decimal BasePrice { get; set; }
+        public List<Ingredient> Ingredients { get; set; } = new();
+        public int PreparationTime { get; set; }
 
         // Componentes del Composite (capas, decoraciones, etc.)
         public IList<string> RecipeIds { get; set; } = new List<string>();

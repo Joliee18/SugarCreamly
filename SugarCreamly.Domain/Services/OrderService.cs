@@ -12,13 +12,13 @@ namespace SugarCreamly.Domain.Services
     {
         private readonly IOrderRepository _orders;
         private readonly IInventoryService _inventory;
-        private readonly INotificationService _notification;
+        //private readonly INotificationService _notification;
 
-        public OrderService(IOrderRepository orders, IInventoryService inventory, INotificationService notification)
+        public OrderService(IOrderRepository orders, IInventoryService inventory )//, INotificationService notification)
         {
             _orders = orders;
             _inventory = inventory;
-            _notification = notification;
+            //_notification = notification;
         }
 
         // Crea la orden: reserva inventario y persiste
@@ -68,7 +68,7 @@ namespace SugarCreamly.Domain.Services
             order.Status = newStatus;
             await _orders.UpdateAsync(order);
 
-            await _notification.NotifyOrderStatusChangeAsync(order, newStatus);
+            //await _notification.NotifyOrderStatusChangeAsync(order, newStatus);
         }
     }
 }

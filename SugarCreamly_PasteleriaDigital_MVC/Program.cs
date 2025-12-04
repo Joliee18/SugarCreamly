@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;
+using Resend;
 using SugarCreamly.Domain.Interfaces;
 using SugarCreamly.Domain.Services;
 using SugarCreamly.Infrastructure.Configuration;
@@ -30,23 +31,13 @@ builder.Services.AddSingleton<IMongoDatabase>(sp =>
     return client.GetDatabase(settings.Database);
 });
 
-
 // Registrar Contexto
 builder.Services.AddSingleton<MongoDbContext>();
 
-builder.Services.AddScoped<Func<string, string, string, Task>>(provider =>
-{
-    return async (channel, dest, message) =>
-    {
-        // Simulación / Gateway real
-        Console.WriteLine($"[{channel.ToUpper()}] -> {dest}: {message}");
-        await Task.CompletedTask;
-    };
-});
-// Leer SendGrid
-builder.Services.Configure<SendGridSettings>(
-    builder.Configuration.GetSection("SendGrid"));
 
+builder.Services.Configure<ResendClientOptions>(builder.Configuration.GetSection("Resend"));
+
+builder.Services.AddHttpClient<ResendClient>();
 
 
 // Services
@@ -63,18 +54,21 @@ builder.Services.AddScoped<IInventoryRepository, InventoryRepository>();
 builder.Services.AddScoped<IRecipeRepository, RecipeRepository>();
 builder.Services.AddScoped<INotificationRepository, NotificationRepository>();
 builder.Services.AddScoped<IIngredientRepository, IngredientRepository>();
-
-
 builder.Services.AddScoped<IEmailProvider, EmailProvider>();
-//builder.Services.AddScoped<ISmsProvider, SmsProvider>();
+
 
 // Agregar Seeder
 builder.Services.AddTransient<DatabaseSeeder>();
 
 // Email & SMS Providers
-builder.Services.AddSingleton<SendGridEmailClient>();
-//builder.Services.AddSingleton<TwilioSmsClient>();
+builder.Services.Configure<SendGridSettings>(
+    builder.Configuration.GetSection("ResendSettings"));
 
+builder.Services.AddSingleton(sp =>
+{
+    var settings = sp.GetRequiredService<IOptions<SendGridSettings>>().Value;
+    return new SendGridEmailClient(settings);
+});
 // Notification Gateway
 builder.Services.AddScoped<NotificationGateway>();
 

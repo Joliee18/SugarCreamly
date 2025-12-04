@@ -45,5 +45,16 @@ namespace SugarCreamly.Infrastructure.Repositories
         {
             await _collection.DeleteOneAsync(i => i.Id == id);
         }
+
+        public async Task<List<Ingredient>> GetByIdsAsync(List<string> ids)
+        {
+            if (ids == null || ids.Count == 0)
+                return new List<Ingredient>();
+
+            var filter = Builders<Ingredient>.Filter.In(i => i.Id, ids);
+
+            return await _collection.Find(filter).ToListAsync();
+        }
+
     }
 }

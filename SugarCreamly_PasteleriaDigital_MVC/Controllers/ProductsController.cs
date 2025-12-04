@@ -107,5 +107,21 @@ namespace SugarCreamly_PasteleriaDigital_MVC.Controllers
             return View(vm);
         }
 
+        [HttpPost]
+        public async Task<IActionResult> Customize(CustomizeProductViewModel model)
+        {
+            if (!ModelState.IsValid)
+                return View(model);
+
+            // Crear el pedido personalizado
+            var ticketId = await _productService.CreateCustomizedProductAsync(
+                model.Product.Id,
+                model.SelectedIngredientIds
+            );
+
+            // Redirigir a la vista Ticket
+            return RedirectToAction("OrderSummary", "Products", new { id = ticketId });
+        }
+
     }
 }

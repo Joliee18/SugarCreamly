@@ -19,17 +19,23 @@ namespace SugarCreamly.Web.Controllers
             return View();
         }
 
-        // POST: Enviar correo
+        // POST: Enviar notificación
         [HttpPost]
-        public async Task<IActionResult> SendEmail(string toEmail, string subject, string message)
+        public async Task<IActionResult> SendEmail(string Destino, string TituloMensaje, string Mensaje, string Canal)
         {
-            if (string.IsNullOrWhiteSpace(toEmail))
+            if (string.IsNullOrWhiteSpace(Destino))
             {
                 ViewBag.Error = "El correo destino es obligatorio.";
                 return View();
             }
 
-            if (string.IsNullOrWhiteSpace(message))
+            if (string.IsNullOrWhiteSpace(TituloMensaje))
+            {
+                ViewBag.Error = "El título es obligatorio.";
+                return View();
+            }
+
+            if (string.IsNullOrWhiteSpace(Mensaje))
             {
                 ViewBag.Error = "Debes escribir un mensaje.";
                 return View();
@@ -37,16 +43,28 @@ namespace SugarCreamly.Web.Controllers
 
             try
             {
-                await _notificationService.SendEmailAsync(toEmail, subject, message);
+                switch (Canal)
+                {
+                    case "Email":
+                        await _notificationService.SendEmailAsync(Destino, TituloMensaje, Mensaje);
+                        break;
 
-                ViewBag.Success = "Correo enviado correctamente.";
+                    default:
+                        ViewBag.Error = "Canal no soportado.";
+                        return View();
+                }
+
+                ViewBag.Success = $"Notificación enviada correctamente por {Canal}.";
+
+                // Limpia formulario enviando un objeto vacío
+                ModelState.Clear();
+                return View();
             }
             catch (Exception ex)
             {
-                ViewBag.Error = "Error al enviar correo: " + ex.Message;
+                ViewBag.Error = "Error al enviar notificación: " + ex.Message;
+                return View();
             }
-
-            return View();
         }
     }
 }
