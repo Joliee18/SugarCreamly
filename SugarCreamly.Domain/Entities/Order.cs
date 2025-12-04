@@ -19,12 +19,10 @@ namespace SugarCreamly.Domain.Entities
         public string CustomerEmail { get; set; } = string.Empty;
         public string CustomerPhone { get; set; } = string.Empty;
 
-        // Items: snapshot de cakes/productos pedidos
-        public List<Cake> Items { get; set; } = new();
         public List<OrderItem> Item { get; set; } = new();
 
         public decimal TotalPrice { get; set; }
-
+        public int PrepTime { get; set; }
         public string Status { get; set; } = "Recibido";
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
