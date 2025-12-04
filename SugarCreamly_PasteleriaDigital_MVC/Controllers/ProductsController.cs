@@ -110,18 +110,30 @@ namespace SugarCreamly_PasteleriaDigital_MVC.Controllers
         [HttpPost]
         public async Task<IActionResult> Customize(CustomizeProductViewModel model)
         {
-            if (!ModelState.IsValid)
-                return View(model);
+            // En lugar de validar TODO el modelo
+            if (string.IsNullOrEmpty(model.Product?.Id))
+            {
+                TempData["Error"] = "El producto es inválido.";
+                return RedirectToAction("Index");
+            }
 
-            // Crear el pedido personalizado
+            // SelectedIngredientIds puede venir null si no eligió ninguno
+            model.SelectedIngredientIds ??= new List<string>();
+
             var ticketId = await _productService.CreateCustomizedProductAsync(
                 model.Product.Id,
                 model.SelectedIngredientIds
             );
 
-            // Redirigir a la vista Ticket
+            if (string.IsNullOrEmpty(ticketId))
+            {
+                TempData["Error"] = "No se pudo crear el ticket.";
+                return View(model);
+            }
+
             return RedirectToAction("OrderSummary", "Orders", new { id = ticketId });
         }
+
 
     }
 }

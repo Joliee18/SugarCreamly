@@ -10,10 +10,8 @@ namespace SugarCreamly.Domain.Entities
 {
     public class Order
     {
-        [BsonId]
-        [BsonRepresentation(BsonType.ObjectId)]
-        public string Id { get; set; }
-
+        
+        public string Id { get; set; } = Guid.NewGuid().ToString();
         public string CustomerId { get; set; } = string.Empty;
         public string CustomerName { get; set; } = string.Empty;
         public string CustomerEmail { get; set; } = string.Empty;
