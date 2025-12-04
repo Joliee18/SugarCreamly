@@ -1,4 +1,5 @@
-﻿using SugarCreamly.Domain.Entities;
+﻿using SendGrid.Helpers.Mail;
+using SugarCreamly.Domain.Entities;
 using SugarCreamly.Domain.Interfaces;
 using System;
 using System.Collections.Generic;
@@ -70,5 +71,11 @@ namespace SugarCreamly.Domain.Services
 
             //await _notification.NotifyOrderStatusChangeAsync(order, newStatus);
         }
+
+        public async Task<Order?> GetOrderByIdAsync(string id)
+        {
+            return await _orders.GetByIdAsync(id);
+        }
+
     }
 }

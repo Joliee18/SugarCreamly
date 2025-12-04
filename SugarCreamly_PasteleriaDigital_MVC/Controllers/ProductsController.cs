@@ -120,7 +120,7 @@ namespace SugarCreamly_PasteleriaDigital_MVC.Controllers
             );
 
             // Redirigir a la vista Ticket
-            return RedirectToAction("OrderSummary", "Products", new { id = ticketId });
+            return RedirectToAction("OrderSummary", "Orders", new { id = ticketId });
         }
 
     }
