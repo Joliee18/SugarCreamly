@@ -48,5 +48,40 @@ namespace SugarCreamly.Domain.Services
 
             return result;
         }
+
+        public async Task<string> CreateCustomizedProductAsync(string productId, List<string> ingredientIds)
+        {
+            // 1. Obtener producto base
+            var baseProduct = await _products.GetByIdAsync(productId);
+            if (baseProduct == null)
+                throw new Exception("Producto base no encontrado.");
+
+            // 2. Obtener ingredientes seleccionados
+            var ingredients = await _ingredientRepo.GetByIdsAsync(ingredientIds);
+
+            // 3. Calcular precio total
+            decimal totalPrice = baseProduct.BasePrice + ingredients.Sum(i => i.Price);
+
+            // 4. Calcular tiempo de preparación
+            int prepTime = ingredients.Sum(i => i.PrepTime);
+
+            // 5. Crear un nuevo PRODUCTO personalizado (tu “ticket”)
+            var customizedProduct = new Product
+            {
+                Id = Guid.NewGuid().ToString(),
+                Name = $"{baseProduct.Name} Personalizado",
+                Description = $"Producto personalizado basado en {baseProduct.Name}",
+                BasePrice = totalPrice,
+                Ingredients = ingredients,
+                PreparationTime = prepTime
+            };
+
+            // 6. Guardarlo en BD
+            await _products.CreateAsync(customizedProduct);
+
+            // 7. Devolver ID del "ticket"
+            return customizedProduct.Id;
+        }
+
     }
 }
