@@ -2,6 +2,7 @@
 using SugarCreamly.Domain.Interfaces;
 using SugarCreamly_PasteleriaDigital_MVC.Models;
 using System.Security.Claims;
+using System.Xml.Linq;
 
 namespace SugarCreamly_PasteleriaDigital_MVC.Controllers
 {
@@ -16,8 +17,9 @@ namespace SugarCreamly_PasteleriaDigital_MVC.Controllers
             _recommendationService = recommendationService;
         }
 
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string name)
         {
+            // Obtener todos los productos del servicio
             var products = await _productService.GetAllProductsAsync();
 
             var viewModel = products.Select(p => new ProductViewModel
@@ -26,10 +28,51 @@ namespace SugarCreamly_PasteleriaDigital_MVC.Controllers
                 Name = p.Name,
                 BasePrice = p.BasePrice,
                 Description = p.Description
-            });
+            }).ToList();
 
+            
             return View(viewModel);
         }
+        public IActionResult Pasteles()
+        {
+            var productos = new List<ProductViewModel>
+    {
+        new(){ Id="P01", Name="Pastel Chocolate", BasePrice=120, Description="Delicioso pastel de chocolate."},
+        new(){ Id="P02", Name="Pastel Vainilla", BasePrice=100, Description="Pastel clásico de vainilla."}
+    };
+            return View("Pasteles", productos);
+        }
+
+        public IActionResult Cupcakes()
+        {
+            var productos = new List<ProductViewModel>
+    {
+        new(){ Id="C01", Name="Cupcake Chocolate", BasePrice=25, Description="Mini pastel de chocolate."},
+        new(){ Id="C02", Name="Cupcake Vainilla", BasePrice=20, Description="Cupcake clásico de vainilla."}
+    };
+            return View("Cupcakes", productos);
+        }
+
+        public IActionResult Galletas()
+        {
+            var productos = new List<ProductViewModel>
+    {
+        new(){ Id="G01", Name="Galleta Choco Chips", BasePrice=15, Description="Galleta con chispas de chocolate."},
+        new(){ Id="G02", Name="Galleta Avena", BasePrice=18, Description="Galleta de avena y frutos secos."}
+    };
+            return View("Galletas", productos);
+        }
+
+        public IActionResult Postres()
+        {
+            var productos = new List<ProductViewModel>
+    {
+        new(){ Id="D01", Name="Cheesecake", BasePrice=45, Description="Delicioso cheesecake con frutos rojos."},
+        new(){ Id="D02", Name="Brownie", BasePrice=30, Description="Brownie clásico de chocolate."}
+    };
+            return View("Postres", productos);
+        }
+
 
         public async Task<IActionResult> Details(string id)
         {
@@ -110,14 +153,12 @@ namespace SugarCreamly_PasteleriaDigital_MVC.Controllers
         [HttpPost]
         public async Task<IActionResult> Customize(CustomizeProductViewModel model)
         {
-            // En lugar de validar TODO el modelo
-            if (string.IsNullOrEmpty(model.Product?.Id))
+            if (string.IsNullOrEmpty(model.Product.Id))
             {
                 TempData["Error"] = "El producto es inválido.";
                 return RedirectToAction("Index");
             }
 
-            // SelectedIngredientIds puede venir null si no eligió ninguno
             model.SelectedIngredientIds ??= new List<string>();
 
             var ticketId = await _productService.CreateCustomizedProductAsync(

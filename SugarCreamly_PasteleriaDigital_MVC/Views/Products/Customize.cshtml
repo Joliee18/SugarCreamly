@@ -6,7 +6,10 @@
 }
 
 <form asp-action="Customize" asp-controller="Products" method="post">
+    <!-- Campos ocultos del producto -->
     <input type="hidden" asp-for="Product.Id" />
+    
+    <!-- Campos ocultos del resumen -->
     <input type="hidden" asp-for="TotalPrice" id="hiddenTotalPrice" />
     <input type="hidden" asp-for="PreparationTime" id="hiddenPrepTime" />
 
@@ -14,9 +17,9 @@
         <h1 class="text-3xl font-bold mb-8">@ViewData["Title"]</h1>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <!-- Panel de selección -->
-            <div class="lg:col-span-2 space-y-6">
 
+            <!-- Panel de selección de ingredientes -->
+            <div class="lg:col-span-2 space-y-6">
                 @foreach (var category in new[] {
                                 ("Bases", Model.Bases),
                                 ("Rellenos", Model.Fillings),
@@ -31,60 +34,37 @@
                             @foreach (var ing in category.Item2)
                             {
                                 <label class="flex items-center gap-3 p-3 border rounded-lg cursor-pointer hover:bg-pink-200/20">
-
                                     <input type="checkbox"
                                            name="SelectedIngredientIds"
                                            value="@ing.Id"
                                            data-price="@ing.Price"
                                            data-preptime="@ing.PrepTime"
                                            class="ingredient-checkbox" />
-
                                     <span>@ing.Name (@ing.Price.ToString("C"))</span>
                                 </label>
                             }
                         </div>
                     </div>
                 }
-
             </div>
 
-            <!-- Panel lateral -->
+            <!-- Panel lateral con resumen -->
             <div class="bg-white dark:bg-gray-800 border rounded-xl p-6 shadow-md sticky top-10">
                 <h2 class="text-xl font-semibold mb-4">Resumen del pastel</h2>
 
                 <p><strong>Producto:</strong> @Model.Product.Name</p>
+                <p><strong>Precio Total:</strong> $<span id="totalPrice">@Model.TotalPrice.ToString("N2")</span></p>
+                <p><strong>Tiempo estimado:</strong> <span id="prepTime">@Model.PreparationTime</span> min</p>
 
-                <p>
-                    <strong>Precio Total:</strong>
-                    $<span id="totalPrice">@Model.TotalPrice.ToString("N2")</span>
-                </p>
-
-                <p>
-                    <strong>Tiempo estimado:</strong>
-                    <span id="prepTime">@Model.PreparationTime</span> min
-                </p>
-
-                <input type="hidden" asp-for="Product.Id" />
-                <input type="hidden" asp-for="Product.Name" />
-                <input type="hidden" asp-for="Product.BasePrice" />
-                <input type="hidden" asp-for="Product.Description" />
-                <input type="hidden" asp-for="Product.ImageFile" />
-
-                <input type="hidden" asp-for="TotalPrice" id="hiddenTotalPrice" />
-                <input type="hidden" asp-for="PreparationTime" id="hiddenPrepTime" />
-
-                
-                    <button type="submit"
-                            class="mt-6 w-full bg-pink-500 text-white px-6 py-3 rounded-lg font-semibold hover:scale-105 transition-transform">
-                        Agregar al carrito
-                    </button>
-
+                <button type="submit"
+                        class="mt-6 w-full bg-pink-500 text-white px-6 py-3 rounded-lg font-semibold hover:scale-105 transition-transform">
+                    Agregar al carrito
+                </button>
             </div>
 
         </div>
     </div>
 </form>
-
 
 @section Scripts {
     <script>
@@ -114,5 +94,4 @@
 
         checkboxes.forEach(c => c.addEventListener("change", updateSummary));
     </script>
-  
 }

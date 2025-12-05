@@ -17,8 +17,4 @@
 	<ProjectReference Include="..\SugarCreamly.Infrastructure\SugarCreamly.Infrastructure.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Views\Ingredients\" />
-  </ItemGroup>
-
 </Project>
