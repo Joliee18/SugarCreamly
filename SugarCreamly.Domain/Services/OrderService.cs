@@ -77,5 +77,40 @@ namespace SugarCreamly.Domain.Services
             return await _orders.GetByIdAsync(id);
         }
 
+        public async Task<Ticket?> GetTicketByIdAsync(string id)
+        {
+            if (string.IsNullOrEmpty(id))
+                return null;
+
+            var order = await _orders.GetByIdAsync(id);
+            if (order == null) return null;
+
+            // Si solo tiene 1 item, ese es el producto del ticket
+            string productName = order.Item.Count == 1
+                ? order.Item[0].Name
+                : "Pedido Personalizado";
+
+            // Lista de items (cada uno es un producto dentro de la orden)
+            var itemNames = order.Item
+                .Select(i => $"{i.Name} x{i.Quantity}")
+                .ToList();
+
+            var ticket = new Ticket
+            {
+                Id = order.Id,
+                ProductName = productName,
+                TotalPrice = order.TotalPrice,
+                PreparationTime = order.PrepTime,
+                Items = itemNames
+            };
+
+            return ticket;
+        }
+
+        public async Task UpdateAsync(Order order)
+        {
+            await _orders.UpdateAsync(order);
+        }
+
     }
 }

@@ -13,6 +13,8 @@ namespace SugarCreamly.Domain.Interfaces
         Task<List<Order>> GetAllOrdersAsync();
         Task<Order?> GetByIdAsync(string id);
         Task<Order?> GetOrderByIdAsync(string id);
+        Task<Ticket?> GetTicketByIdAsync(string id);
+        Task UpdateAsync(Order order);
         Task UpdateStatusAsync(string orderId, string newStatus);
     }
 }

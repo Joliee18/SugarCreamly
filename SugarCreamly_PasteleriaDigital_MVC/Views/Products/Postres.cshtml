@@ -1,0 +1,30 @@
+﻿@model IEnumerable<SugarCreamly_PasteleriaDigital_MVC.Models.ProductViewModel>
+
+@{
+    ViewData["Title"] = "Postres";
+}
+
+@{
+    var productos = Model ?? new List<SugarCreamly_PasteleriaDigital_MVC.Models.ProductViewModel>
+    {
+        new() { Id = "D01", Name = "Cheesecake", Description = "Delicioso cheesecake con frutos rojos.", BasePrice = 45.00m },
+        new() { Id = "D02", Name = "Tiramisu", Description = "Postre italiano de café y mascarpone.", BasePrice = 50.00m },
+        new() { Id = "D03", Name = "Brownie", Description = "Brownie clásico de chocolate con nueces.", BasePrice = 30.00m }
+    };
+}
+
+<h1 class="text-4xl font-bold mb-8">Postres</h1>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    @foreach (var product in productos)
+    {
+        <div class="bg-card-light dark:bg-card-dark border border-card-border-light dark:border-card-border-dark rounded-xl p-6">
+            <h3 class="font-bold text-xl mb-2">@product.Name</h3>
+            <p class="text-text-light/70 dark:text-text-dark/70 mb-4">@product.Description</p>
+            <div class="flex items-center justify-between">
+                <span class="text-2xl font-bold text-accent-pink">$@product.BasePrice.ToString("N2")</span>
+                <a href="@Url.Action("Details", "Products", new { id = product.Id })" class="bg-accent-pink text-white px-4 py-2 rounded-lg font-semibold">Ver Detalles</a>
+            </div>
+        </div>
+    }
+</div>

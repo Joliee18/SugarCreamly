@@ -2,6 +2,7 @@
 {
     public class CustomizeProductViewModel
     {
+        #region
         // Producto base que se está personalizando
         public ProductViewModel Product { get; set; }
 
@@ -20,6 +21,8 @@
 
         // Tiempo estimado de preparación en minutos
         public int PreparationTime { get; set; }
+        #endregion
+
     }
 
 }

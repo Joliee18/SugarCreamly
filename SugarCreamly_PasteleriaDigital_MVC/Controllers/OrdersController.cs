@@ -69,21 +69,44 @@ namespace SugarCreamly_PasteleriaDigital_MVC.Controllers
             return RedirectToAction("Index");
         }
 
-
-
-        public async Task<IActionResult> OrderSummary(string id)
+        public async Task<IActionResult> Ticket(string id)
         {
-            var order = await _orderService.GetOrderByIdAsync(id);
+            var ticket = await _orderService.GetTicketByIdAsync(id);
 
-            if (order == null)
+            if (ticket == null)
                 return NotFound();
 
-            TempData["ProductName"] = order.Item?.FirstOrDefault()?.Name ?? "Pastel personalizado";
-            TempData["TotalPrice"] = order.TotalPrice.ToString("N2");
-            TempData["PrepTime"] = order.PrepTime;
-            TempData["Ingredients"] = string.Join(", ", order.Item.Select(i => i.Name));
+            var model = new TicketViewModel
+            {
+                TicketId = ticket.Id,
+                ProductName = ticket.ProductName,
+                TotalPrice = ticket.TotalPrice,
+                PreparationTime = ticket.PreparationTime,
+                Ingredients = ticket.Items
+            };
 
-            return View("OrderSummary");
+            return View(model);
+        }
+        [HttpPost]
+        public async Task<IActionResult> Ticket(TicketViewModel model)
+        {
+            if (!ModelState.IsValid)
+                return View(model);
+
+            // Traemos la orden
+            var order = await _orderService.GetOrderByIdAsync(model.TicketId);
+            if (order == null) return NotFound();
+
+            // Guardamos los datos del comprador
+            order.CustomerName = model.BuyerName;
+            order.CustomerEmail = model.BuyerEmail;
+            order.CustomerPhone = model.BuyerPhone;
+            order.CustomerId = model.TicketId;
+            order.PrepTime = model.PreparationTime;
+
+            await _orderService.UpdateAsync(order); // DEBE EXISTIR EN IOrderService & Repo
+
+            return RedirectToAction("OrderCompleted", new { id = model.TicketId });
         }
 
 
