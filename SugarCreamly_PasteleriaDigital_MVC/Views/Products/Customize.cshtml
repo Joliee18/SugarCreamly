@@ -7,8 +7,11 @@
 
 <form asp-action="Customize" asp-controller="Products" method="post">
     <!-- Campos ocultos del producto -->
-    <input type="hidden" asp-for="Product.Id" />
-    
+    <input type="hidden" asp-for="Product.Id" value="P01" />
+    <input type="hidden" asp-for="Product.Name" />
+    <input type="hidden" asp-for="Product.BasePrice" />
+    <input type="hidden" asp-for="Product.Description" />
+
     <!-- Campos ocultos del resumen -->
     <input type="hidden" asp-for="TotalPrice" id="hiddenTotalPrice" />
     <input type="hidden" asp-for="PreparationTime" id="hiddenPrepTime" />
@@ -68,9 +71,12 @@
 
 @section Scripts {
     <script>
+        const form = document.querySelector('form[asp-action="Customize"]') || document.querySelector('form[action$="/Customize"]') || document.querySelector('form');
         const checkboxes = document.querySelectorAll(".ingredient-checkbox");
         const totalPriceEl = document.getElementById("totalPrice");
         const prepTimeEl = document.getElementById("prepTime");
+        const hiddenTotalPrice = document.getElementById("hiddenTotalPrice");
+        const hiddenPrepTime = document.getElementById("hiddenPrepTime");
 
         const basePrice = @Model.Product.BasePrice;
 
@@ -88,10 +94,21 @@
             totalPriceEl.innerText = total.toFixed(2);
             prepTimeEl.innerText = prep;
 
-            document.getElementById("hiddenTotalPrice").value = total;
-            document.getElementById("hiddenPrepTime").value = prep;
+            hiddenTotalPrice.value = total;
+            hiddenPrepTime.value = prep;
         }
 
+        // inicializa valores al cargar (por si no interactúa)
+        updateSummary();
+
         checkboxes.forEach(c => c.addEventListener("change", updateSummary));
+
+        // antes de submit, asegurar datos y mostrar por consola
+        form.addEventListener("submit", function (e) {
+            updateSummary();
+            const selected = Array.from(checkboxes).filter(c => c.checked).map(c => c.value);
+            console.log("Submitting Customize form. ProductId=", document.querySelector('[name="Product.Id"]').value, "SelectedIds=", selected, "Total=", hiddenTotalPrice.value);
+        });
     </script>
+
 }

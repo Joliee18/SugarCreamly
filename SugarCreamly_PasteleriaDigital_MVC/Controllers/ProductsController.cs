@@ -1,5 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using SugarCreamly.Domain.Entities;
 using SugarCreamly.Domain.Interfaces;
+using SugarCreamly.Domain.Services;
 using SugarCreamly_PasteleriaDigital_MVC.Models;
 using System.Security.Claims;
 using System.Xml.Linq;
@@ -10,11 +12,16 @@ namespace SugarCreamly_PasteleriaDigital_MVC.Controllers
     {
         private readonly IProductService _productService;
         private readonly IRecommendationService _recommendationService;
+        private readonly IOrderService _orderService;
+        private readonly ILogger<ProductsController> _logger;
 
-        public ProductsController(IProductService productService, IRecommendationService recommendationService)
+
+        public ProductsController(IProductService productService, IRecommendationService recommendationService, IOrderService orderService, ILogger<ProductsController> logger)
         {
             _productService = productService;
             _recommendationService = recommendationService;
+            _orderService = orderService;
+            _logger = logger;
         }
 
         public async Task<IActionResult> Index(string name)
@@ -151,30 +158,51 @@ namespace SugarCreamly_PasteleriaDigital_MVC.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Customize(CustomizeProductViewModel model)
         {
-            if (string.IsNullOrEmpty(model.Product.Id))
+            _logger.LogInformation("POST Customize invoked. Product.Id={ProductId}", model?.Product?.Id);
+
+            if (model == null)
             {
+                _logger.LogWarning("Customize model null");
+                return RedirectToAction("Index");
+            }
+
+            if (string.IsNullOrEmpty(model.Product?.Id))
+            {
+                _logger.LogWarning("Product.Id missing in Customize POST");
                 TempData["Error"] = "El producto es inválido.";
                 return RedirectToAction("Index");
             }
 
             model.SelectedIngredientIds ??= new List<string>();
 
-            var ticketId = await _productService.CreateCustomizedProductAsync(
-                model.Product.Id,
-                model.SelectedIngredientIds
+            // obtener ingredientes reales para calcular precio final
+            var allIngredients = await _productService.GetAllIngredientsAsync();
+            var selectedIngredients = allIngredients.Where(i => model.SelectedIngredientIds.Contains(i.Id)).ToList();
+            decimal finalPrice = model.Product.BasePrice + selectedIngredients.Sum(i => i.Price);
+
+            var order = await _orderService.CreateOrderAsync(
+                customerId: "TEMP",
+                items: new List<OrderItem>
+                {
+            new OrderItem
+            {
+                ProductId = model.Product.Id,
+                Name = model.Product.Name,
+                Quantity = 1,
+                UnitPrice = finalPrice
+            }
+                },
+                paymentMethod: "Pendiente",
+                notes: ""
             );
 
-            if (string.IsNullOrEmpty(ticketId))
-            {
-                TempData["Error"] = "No se pudo crear el ticket.";
-                return View(model);
-            }
+            _logger.LogInformation("Order created with Id={OrderId}", order.Id);
 
-            return RedirectToAction("OrderSummary", "Orders", new { id = ticketId });
+            return RedirectToAction("Ticket", "Orders", new { id = order.Id });
         }
-
 
     }
 }

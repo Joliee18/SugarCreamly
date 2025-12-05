@@ -69,27 +69,45 @@ namespace SugarCreamly_PasteleriaDigital_MVC.Controllers
             return RedirectToAction("Index");
         }
 
-
-        [HttpGet]
-        public async Task<IActionResult> OrderSummary(string id)
+        public async Task<IActionResult> Ticket(string id)
         {
-            if (id == null)
-                return BadRequest("El id es requerido.");
+            var ticket = await _orderService.GetTicketByIdAsync(id);
 
-            var order = await _orderService.GetOrderByIdAsync(id);
-
-            if (order == null)
+            if (ticket == null)
                 return NotFound();
 
-            return View(order);
-            
+            var model = new TicketViewModel
+            {
+                TicketId = ticket.Id,
+                ProductName = ticket.ProductName,
+                TotalPrice = ticket.TotalPrice,
+                PreparationTime = ticket.PreparationTime,
+                Ingredients = ticket.Items
+            };
+
+            return View(model);
         }
         [HttpPost]
-        public IActionResult OrderSummary(List<string> selectedIngredients)
+        public async Task<IActionResult> Ticket(TicketViewModel model)
         {
-            return View();
-        }
+            if (!ModelState.IsValid)
+                return View(model);
 
+            // Traemos la orden
+            var order = await _orderService.GetOrderByIdAsync(model.TicketId);
+            if (order == null) return NotFound();
+
+            // Guardamos los datos del comprador
+            order.CustomerName = model.BuyerName;
+            order.CustomerEmail = model.BuyerEmail;
+            order.CustomerPhone = model.BuyerPhone;
+            order.CustomerId = model.TicketId;
+            order.PrepTime = model.PreparationTime;
+
+            await _orderService.UpdateAsync(order); // DEBE EXISTIR EN IOrderService & Repo
+
+            return RedirectToAction("OrderCompleted", new { id = model.TicketId });
+        }
 
 
     }
