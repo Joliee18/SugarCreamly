@@ -36,8 +36,8 @@ builder.Services.AddSingleton<MongoDbContext>();
 
 
 builder.Services.Configure<ResendClientOptions>(builder.Configuration.GetSection("Resend"));
-
 builder.Services.AddHttpClient<ResendClient>();
+builder.Services.AddTransient<IResend>(sp => sp.GetRequiredService<ResendClient>());
 
 
 // Services
@@ -54,21 +54,14 @@ builder.Services.AddScoped<IInventoryRepository, InventoryRepository>();
 builder.Services.AddScoped<IRecipeRepository, RecipeRepository>();
 builder.Services.AddScoped<INotificationRepository, NotificationRepository>();
 builder.Services.AddScoped<IIngredientRepository, IngredientRepository>();
-builder.Services.AddScoped<IEmailProvider, EmailProvider>();
+
+// Proveedor de Email usando Resend
+builder.Services.AddScoped<IEmailProvider, SugarCreamly.Infrastructure.ExternalServices.ResendEmailProvider>();
 
 
 // Agregar Seeder
 builder.Services.AddTransient<DatabaseSeeder>();
 
-// Email & SMS Providers
-builder.Services.Configure<SendGridSettings>(
-    builder.Configuration.GetSection("ResendSettings"));
-
-builder.Services.AddSingleton(sp =>
-{
-    var settings = sp.GetRequiredService<IOptions<SendGridSettings>>().Value;
-    return new SendGridEmailClient(settings);
-});
 // Notification Gateway
 builder.Services.AddScoped<NotificationGateway>();
 
@@ -77,10 +70,18 @@ builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
 
-using (var scope = app.Services.CreateScope())
+try 
 {
-    var seeder = scope.ServiceProvider.GetRequiredService<DatabaseSeeder>();
-    await seeder.SeedAsync();
+    using (var scope = app.Services.CreateScope())
+    {
+        var seeder = scope.ServiceProvider.GetRequiredService<DatabaseSeeder>();
+        await seeder.SeedAsync();
+    }
+}
+catch (Exception ex)
+{
+    Console.WriteLine($"[WARNING] No se pudo conectar a la base de datos para sembrar datos: {ex.Message}");
+    // El logger formal aún no está disponible o configurado para errores de nivel Program
 }
 
 

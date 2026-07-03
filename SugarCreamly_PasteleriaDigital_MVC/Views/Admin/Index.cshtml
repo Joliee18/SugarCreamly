@@ -1,0 +1,70 @@
+@{
+    ViewData["Title"] = "Panel de Administración - SugarCreamly";
+}
+
+<div class="px-4 sm:px-6 lg:px-8 py-10">
+    <div class="mx-auto max-w-7xl">
+        <h1 class="text-3xl font-bold mb-8">Panel de Administración</h1>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Gestión de Inventario -->
+            <a asp-controller="Inventory" asp-action="Index" class="group bg-card-light dark:bg-card-dark border border-card-border-light dark:border-card-border-dark rounded-xl p-6 transition-all duration-300 hover:shadow-lg hover:-translate-y-1 hover:border-accent-pink">
+                <div class="bg-accent-pink/20 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+                    <span class="material-symbols-outlined text-accent-pink">inventory_2</span>
+                </div>
+                <h3 class="text-xl font-bold mb-2 group-hover:text-accent-pink transition-colors">Inventario</h3>
+                <p class="text-text-light/70 dark:text-text-dark/70 text-sm">Gestiona el stock de ingredientes y suministros de la pastelería.</p>
+            </a>
+
+            <!-- Log de Notificaciones -->
+            <a asp-controller="Admin" asp-action="NotificationsLog" class="group bg-card-light dark:bg-card-dark border border-card-border-light dark:border-card-border-dark rounded-xl p-6 transition-all duration-300 hover:shadow-lg hover:-translate-y-1 hover:border-accent-mint">
+                <div class="bg-accent-mint/20 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+                    <span class="material-symbols-outlined text-accent-mint">notifications</span>
+                </div>
+                <h3 class="text-xl font-bold mb-2 group-hover:text-accent-mint transition-colors">Log de Notificaciones</h3>
+                <p class="text-text-light/70 dark:text-text-dark/70 text-sm">Revisa el historial de correos y alertas enviadas a los clientes.</p>
+            </a>
+
+            <!-- Estado del Sistema -->
+            <a asp-controller="Admin" asp-action="SystemStatus" class="group bg-card-light dark:bg-card-dark border border-card-border-light dark:border-card-border-dark rounded-xl p-6 transition-all duration-300 hover:shadow-lg hover:-translate-y-1 hover:border-accent-yellow">
+                <div class="bg-accent-yellow/20 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+                    <span class="material-symbols-outlined text-accent-yellow">analytics</span>
+                </div>
+                <h3 class="text-xl font-bold mb-2 group-hover:text-accent-yellow transition-colors">Estado del Sistema</h3>
+                <p class="text-text-light/70 dark:text-text-dark/70 text-sm">Monitoriza la salud técnica y el rendimiento de la plataforma.</p>
+            </a>
+        </div>
+
+        <div class="mt-12 bg-card-light dark:bg-card-dark border border-card-border-light dark:border-card-border-dark rounded-xl p-8">
+            <h2 class="text-2xl font-bold mb-6">Resumen de Actividad</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead class="border-b border-card-border-light dark:border-card-border-dark text-text-light/60 dark:text-text-dark/60 text-sm">
+                        <tr>
+                            <th class="pb-3 font-medium">Módulo</th>
+                            <th class="pb-3 font-medium">Última Acción</th>
+                            <th class="pb-3 font-medium">Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-card-border-light dark:divide-card-border-dark">
+                        <tr>
+                            <td class="py-4 font-semibold">Pedidos</td>
+                            <td class="py-4">Venta registrada #1024</td>
+                            <td class="py-4"><span class="bg-accent-green/20 text-accent-green px-2 py-1 rounded text-xs font-bold uppercase">Activo</span></td>
+                        </tr>
+                        <tr>
+                            <td class="py-4 font-semibold">Notificaciones</td>
+                            <td class="py-4">Envío masivo completado</td>
+                            <td class="py-4"><span class="bg-accent-green/20 text-accent-green px-2 py-1 rounded text-xs font-bold uppercase">Activo</span></td>
+                        </tr>
+                        <tr>
+                            <td class="py-4 font-semibold">Inventario</td>
+                            <td class="py-4">Alerta de stock bajo (Harina)</td>
+                            <td class="py-4"><span class="bg-accent-yellow/20 text-accent-yellow px-2 py-1 rounded text-xs font-bold uppercase">Revisión</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

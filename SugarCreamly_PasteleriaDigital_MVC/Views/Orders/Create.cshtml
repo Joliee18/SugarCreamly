@@ -1,4 +1,4 @@
-﻿@model SugarCreamly_PasteleriaDigital_MVC.Models.OrderViewModel
+@model SugarCreamly_PasteleriaDigital_MVC.Models.OrderViewModel
 
 @{
     ViewData["Title"] = "Nueva Orden - Sweet Creamly";
@@ -12,6 +12,7 @@
             <p class="text-lg text-text-light/80 dark:text-text-dark/80 mb-6">Completa la información para crear una nueva orden.</p>
 
             <form asp-action="Create" method="post" id="orderForm">
+                <input type="hidden" asp-for="TotalPrice" id="hiddenTotalPrice" />
                 <div class="space-y-8">
                     <!-- Información del Cliente -->
                     <div class="bg-primary/10 rounded-xl p-6">
@@ -188,7 +189,7 @@
                 totalPrice.textContent = '$' + total.toFixed(2);
 
                 // Actualizar el modelo (para enviar al servidor)
-                document.querySelector('input[name="TotalPrice"]').value = total;
+                document.getElementById('hiddenTotalPrice').value = total;
             }
 
             // Inicializar el summary

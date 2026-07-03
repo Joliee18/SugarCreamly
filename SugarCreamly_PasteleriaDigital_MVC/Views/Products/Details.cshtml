@@ -1,0 +1,77 @@
+@model SugarCreamly_PasteleriaDigital_MVC.Models.ProductViewModel
+
+@{
+    ViewData["Title"] = $"{Model.Name} - SugarCreamly";
+}
+
+<div class="px-4 sm:px-6 lg:px-8 py-10 md:py-16">
+    <div class="mx-auto max-w-7xl">
+        <div class="flex items-center gap-4 mb-8">
+            <a asp-action="Index" class="bg-card-light dark:bg-card-dark border border-card-border-light dark:border-card-border-dark p-2 rounded-full hover:bg-primary/10 transition-colors">
+                <span class="material-symbols-outlined">arrow_back</span>
+            </a>
+            <span class="text-text-light/50">Volver al catálogo</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+            <!-- Imagen del Producto -->
+            <div class="relative group">
+                <div class="aspect-square bg-gradient-to-br from-primary/20 to-accent-pink/20 rounded-3xl flex items-center justify-center overflow-hidden border border-card-border-light dark:border-card-border-dark shadow-xl">
+                    <span class="material-symbols-outlined text-[10rem] text-accent-pink/40 group-hover:scale-110 transition-transform duration-500">cake</span>
+                </div>
+                <div class="absolute top-6 right-6">
+                    <button class="bg-white/90 dark:bg-card-dark/90 rounded-full p-4 shadow-lg hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-accent-pink text-3xl">favorite</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Información del Producto -->
+            <div class="space-y-8">
+                <div>
+                    <span class="bg-primary/20 text-primary px-3 py-1 rounded-full text-sm font-bold uppercase tracking-wider">Destacado</span>
+                    <h1 class="text-4xl md:text-5xl font-extrabold mt-4 mb-2">@Model.Name</h1>
+                    <p class="text-3xl font-bold text-accent-pink">$@Model.BasePrice.ToString("N2")</p>
+                </div>
+
+                <div class="bg-card-light dark:bg-card-dark border border-card-border-light dark:border-card-border-dark rounded-2xl p-6">
+                    <h3 class="font-bold text-lg mb-3">Descripción</h3>
+                    <p class="text-text-light/70 dark:text-text-dark/70 leading-relaxed">
+                        @Model.Description
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-accent-mint/10 border border-accent-mint/20 rounded-xl p-4 flex items-center gap-3">
+                        <span class="material-symbols-outlined text-accent-mint">timer</span>
+                        <div>
+                            <p class="text-xs text-text-light/50 font-bold uppercase">Preparación</p>
+                            <p class="font-bold">45-60 min</p>
+                        </div>
+                    </div>
+                    <div class="bg-accent-yellow/10 border border-accent-yellow/20 rounded-xl p-4 flex items-center gap-3">
+                        <span class="material-symbols-outlined text-accent-yellow">group</span>
+                        <div>
+                            <p class="text-xs text-text-light/50 font-bold uppercase">Porciones</p>
+                            <p class="font-bold">8-10 Personas</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-6 flex flex-col sm:flex-row gap-4">
+                    <a asp-action="Customize" asp-route-id="@Model.Id" class="flex-1 bg-accent-pink text-white text-center py-4 rounded-xl font-bold text-lg transition-all hover:scale-[1.02] shadow-lg shadow-accent-pink/30 flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined">auto_fix_high</span>
+                        Personalizar y Comprar
+                    </a>
+                    <button class="flex-1 bg-card-light dark:bg-card-dark border border-card-border-light dark:border-card-border-dark py-4 rounded-xl font-bold text-lg hover:bg-primary/5 transition-colors">
+                        Saber más
+                    </button>
+                </div>
+                
+                <p class="text-center text-sm text-text-light/50 italic">
+                    * Todos nuestros productos son horneados diariamente con ingredientes orgánicos.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

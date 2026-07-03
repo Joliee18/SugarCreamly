@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using SugarCreamly.Domain.Entities;
 using SugarCreamly.Domain.Interfaces;
 using SugarCreamly.Domain.Services;
@@ -115,9 +115,19 @@ namespace SugarCreamly_PasteleriaDigital_MVC.Controllers
             return View(vm);
         }
 
-        public async Task<IActionResult> Customize(string id)
+        public async Task<IActionResult> Customize(string? id)
         {
-            var product = await _productService.GetProductByIdAsync(id);
+            Product? product;
+            if (string.IsNullOrEmpty(id))
+            {
+                // Si no hay ID, tomamos el primero (útil para el botón "Crear Pastel" del Home)
+                var allProducts = await _productService.GetAllProductsAsync();
+                product = allProducts.FirstOrDefault();
+            }
+            else
+            {
+                product = await _productService.GetProductByIdAsync(id);
+            }
 
             if (product == null)
                 return NotFound();

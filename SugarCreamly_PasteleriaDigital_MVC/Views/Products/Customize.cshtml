@@ -1,4 +1,4 @@
-﻿@model SugarCreamly_PasteleriaDigital_MVC.Models.CustomizeProductViewModel
+@model SugarCreamly_PasteleriaDigital_MVC.Models.CustomizeProductViewModel
 @using SugarCreamly_PasteleriaDigital_MVC.Models
 
 @{
@@ -7,7 +7,7 @@
 
 <form asp-action="Customize" asp-controller="Products" method="post">
     <!-- Campos ocultos del producto -->
-    <input type="hidden" asp-for="Product.Id" value="P01" />
+    <input type="hidden" asp-for="Product.Id" />
     <input type="hidden" asp-for="Product.Name" />
     <input type="hidden" asp-for="Product.BasePrice" />
     <input type="hidden" asp-for="Product.Description" />

@@ -1,0 +1,72 @@
+@model IEnumerable<SugarCreamly.Domain.Entities.NotificationLog>
+
+@{
+    ViewData["Title"] = "Log de Notificaciones - SugarCreamly";
+}
+
+<div class="px-4 sm:px-6 lg:px-8 py-10">
+    <div class="mx-auto max-w-7xl">
+        <div class="flex items-center gap-4 mb-8">
+            <a asp-action="Index" class="bg-card-light dark:bg-card-dark border border-card-border-light dark:border-card-border-dark p-2 rounded-full hover:bg-primary/10 transition-colors">
+                <span class="material-symbols-outlined">arrow_back</span>
+            </a>
+            <h1 class="text-3xl font-bold">Historial de Notificaciones</h1>
+        </div>
+
+        <div class="bg-card-light dark:bg-card-dark border border-card-border-light dark:border-card-border-dark rounded-xl overflow-hidden shadow-lg shadow-primary/5">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead class="bg-primary/5 border-b border-card-border-light dark:border-card-border-dark text-text-light/60 dark:text-text-dark/60 text-sm">
+                        <tr>
+                            <th class="px-6 py-4 font-medium">Fecha y Hora</th>
+                            <th class="px-6 py-4 font-medium">Canal</th>
+                            <th class="px-6 py-4 font-medium">Destino</th>
+                            <th class="px-6 py-4 font-medium">Mensaje</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-card-border-light dark:divide-card-border-dark">
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var log in Model.OrderByDescending(l => l.SentAt))
+                            {
+                                <tr class="hover:bg-primary/5 transition-colors">
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                        @log.SentAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="flex items-center gap-2">
+                                            @if (log.Channel == "Email")
+                                            {
+                                                <span class="material-symbols-outlined text-accent-pink text-sm">mail</span>
+                                                <span>Email</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="material-symbols-outlined text-accent-mint text-sm">sms</span>
+                                                <span>SMS</span>
+                                            }
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        @log.Destination
+                                    </td>
+                                    <td class="px-6 py-4 text-sm max-w-xs truncate">
+                                        @log.Message
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="4" class="px-6 py-12 text-center text-text-light/50 dark:text-text-dark/50 italic">
+                                    No se han enviado notificaciones recientemente.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

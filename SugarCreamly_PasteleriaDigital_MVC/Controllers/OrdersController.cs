@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using SugarCreamly.Domain.Entities;
 using SugarCreamly.Domain.Interfaces;
 using SugarCreamly_PasteleriaDigital_MVC.Models;
@@ -107,6 +107,22 @@ namespace SugarCreamly_PasteleriaDigital_MVC.Controllers
             await _orderService.UpdateAsync(order); // DEBE EXISTIR EN IOrderService & Repo
 
             return RedirectToAction("OrderCompleted", new { id = model.TicketId });
+        }
+
+        public async Task<IActionResult> OrderCompleted(string id)
+        {
+            var order = await _orderService.GetOrderByIdAsync(id);
+            if (order == null) return NotFound();
+
+            var vm = new OrderViewModel
+            {
+                Id = order.Id,
+                CustomerName = order.CustomerName,
+                TotalPrice = order.TotalPrice,
+                Status = order.Status
+            };
+
+            return View(vm);
         }
 
 

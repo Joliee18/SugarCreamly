@@ -1,8 +1,7 @@
-﻿using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;
 using Resend;
-using SendGrid.Helpers.Mail;
 using SugarCreamly.Domain.Entities;
 using SugarCreamly.Domain.Interfaces;
 using SugarCreamly.Infrastructure.Data;
@@ -10,39 +9,35 @@ using SugarCreamly.Infrastructure.ExternalServices;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
-using Twilio;
 
 namespace SugarCreamly.Domain.Services
 {
     public class NotificationService : INotificationService
     {
         private readonly MongoDbContext _context;
-        private readonly ResendClient _client;
-        private readonly string _from;
+        private readonly IEmailProvider _emailProvider;
 
-        public NotificationService(ResendClient client, IConfiguration config)
+        public NotificationService(MongoDbContext context, IEmailProvider emailProvider)
         {
-            _client = client;
-
-            _from = config["Resend:From"];
-            if (string.IsNullOrWhiteSpace(_from))
-                throw new Exception("El campo 'From' no está configurado.");
+            _context = context;
+            _emailProvider = emailProvider;
         }
 
         public async Task SendEmailAsync(string to, string subject, string message)
         {
-            var resp = await _client.EmailSendAsync(new EmailMessage
-            {
-                From = _from,
-                To = to,
-                Subject = subject,
-                HtmlBody = message
-            });
+            // Enviamos el correo usando el proveedor configurado
+            await _emailProvider.SendEmailAsync(to, subject, message);
 
-            if (resp?.Content == null)
-                throw new Exception("Resend no devolvió un ID de mensaje.");
+            // Guardamos registro en el historial
+            var log = new NotificationLog
+            {
+                Channel = "Email",
+                Destination = to,
+                Message = message,
+                SentAt = DateTime.UtcNow
+            };
+            await _context.NotificationLogs.InsertOneAsync(log);
         }
 
         // ---------------- HISTORIAL ----------------

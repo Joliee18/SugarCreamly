@@ -1,56 +1,111 @@
-﻿@model TicketViewModel
+@model SugarCreamly_PasteleriaDigital_MVC.Models.TicketViewModel
 
 @{
-    ViewData["Title"] = "Resumen de tu compra";
+    ViewData["Title"] = "Resumen de tu compra - SugarCreamly";
 }
 
-<div class="max-w-3xl mx-auto bg-white p-8 rounded-xl shadow-md mt-10">
+<div class="px-4 sm:px-6 lg:px-8 py-10 md:py-16">
+    <div class="mx-auto max-w-4xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Columna Resumen (Izquierda) -->
+            <div class="lg:col-span-7 space-y-8">
+                <div class="bg-card-light dark:bg-card-dark border border-card-border-light dark:border-card-border-dark rounded-2xl p-8 shadow-xl shadow-primary/5">
+                    <h1 class="text-3xl font-extrabold mb-6">Confirmación de Pedido</h1>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 bg-primary/10 p-4 rounded-xl">
+                            <span class="material-symbols-outlined text-primary text-3xl">cake</span>
+                            <div>
+                                <p class="text-xs text-text-light/50 font-bold uppercase tracking-wider">Producto Base</p>
+                                <p class="text-xl font-bold">@Model.ProductName</p>
+                            </div>
+                        </div>
 
-    <h1 class="text-3xl font-bold mb-6">Ticket de Compra</h1>
+                        <div class="border-t border-dashed border-card-border-light dark:border-card-border-dark pt-6">
+                            <h3 class="font-bold mb-4 flex items-center gap-2">
+                                <span class="material-symbols-outlined text-accent-pink">extension</span>
+                                Extras Seleccionados
+                            </h3>
+                            <ul class="space-y-2">
+                                @foreach (var ing in Model.Ingredients ?? new List<string>())
+                                {
+                                    <li class="flex items-center gap-2 text-text-light/80 dark:text-text-dark/80">
+                                        <span class="material-symbols-outlined text-accent-green text-sm">check_circle</span>
+                                        @ing
+                                    </li>
+                                }
+                                @if (Model.Ingredients == null || !Model.Ingredients.Any())
+                                {
+                                    <li class="text-text-light/50 italic text-sm">Sin ingredientes adicionales</li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                </div>
 
-    <p><strong>Producto:</strong> @Model.ProductName</p>
-    <p><strong>Ingredientes seleccionados:</strong></p>
+                <div class="bg-accent-mint/10 border border-accent-mint/20 rounded-2xl p-6 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-accent-mint text-3xl">timer</span>
+                        <span class="font-bold">Estimado de preparación:</span>
+                    </div>
+                    <span class="text-xl font-bold">@Model.PreparationTime min</span>
+                </div>
+            </div>
 
-    <ul class="list-disc ml-6">
-        @foreach (var ing in Model.Ingredients)
-        {
-            <li>@ing</li>
-        }
-    </ul>
+            <!-- Columna Formulario (Derecha) -->
+            <div class="lg:col-span-5">
+                <div class="bg-card-light dark:bg-card-dark border border-card-border-light dark:border-card-border-dark rounded-2xl p-8 shadow-xl sticky top-10">
+                    <h2 class="text-2xl font-bold mb-6">Tus Datos</h2>
+                    
+                    <form asp-action="Ticket" asp-controller="Orders" method="post" class="space-y-5">
+                        <input type="hidden" asp-for="TicketId" />
+                        <input type="hidden" asp-for="ProductName" />
+                        <input type="hidden" asp-for="TotalPrice" />
+                        <input type="hidden" asp-for="PreparationTime" />
+                        
+                        @if (Model.Ingredients != null)
+                        {
+                            for (int i = 0; i < Model.Ingredients.Count; i++)
+                            {
+                                <input type="hidden" name="Ingredients[@i]" value="@Model.Ingredients[i]" />
+                            }
+                        }
 
-    <p class="mt-3"><strong>Tiempo de preparación:</strong> @Model.PreparationTime min</p>
-    <p><strong>Total:</strong> @Model.TotalPrice.ToString("C")</p>
+                        <div>
+                            <label asp-for="BuyerName" class="block text-sm font-bold mb-2">Nombre Completo</label>
+                            <input asp-for="BuyerName" class="w-full px-4 py-3 rounded-lg border border-card-border-light dark:border-card-border-dark bg-background-light dark:bg-background-dark focus:outline-none focus:ring-2 focus:ring-accent-pink" placeholder="Tu nombre" required />
+                        </div>
 
-    <hr class="my-6" />
+                        <div>
+                            <label asp-for="BuyerEmail" class="block text-sm font-bold mb-2">Correo Electrónico</label>
+                            <input asp-for="BuyerEmail" type="email" class="w-full px-4 py-3 rounded-lg border border-card-border-light dark:border-card-border-dark bg-background-light dark:bg-background-dark focus:outline-none focus:ring-2 focus:ring-accent-pink" placeholder="tu@email.com" required />
+                        </div>
 
-    <h2 class="text-2xl font-semibold mb-4">Datos del comprador</h2>
+                        <div>
+                            <label asp-for="BuyerPhone" class="block text-sm font-bold mb-2">Teléfono</label>
+                            <input asp-for="BuyerPhone" class="w-full px-4 py-3 rounded-lg border border-card-border-light dark:border-card-border-dark bg-background-light dark:bg-background-dark focus:outline-none focus:ring-2 focus:ring-accent-pink" placeholder="Tu número" required />
+                        </div>
 
-    <form asp-action="ConfirmTicket" asp-controller="Orders" method="post">
-        <input type="hidden" name="TicketId" value="@Model.TicketId" />
+                        <div>
+                            <label asp-for="BuyerAddress" class="block text-sm font-bold mb-2">Dirección de Entrega</label>
+                            <textarea asp-for="BuyerAddress" rows="3" class="w-full px-4 py-3 rounded-lg border border-card-border-light dark:border-card-border-dark bg-background-light dark:bg-background-dark focus:outline-none focus:ring-2 focus:ring-accent-pink" placeholder="¿Dónde lo entregamos?" required></textarea>
+                        </div>
 
-        <div class="mb-4">
-            <label class="block font-semibold">Nombre completo:</label>
-            <input type="text" name="BuyerName" class="w-full border rounded p-2" required />
+                        <div class="pt-4 border-t border-card-border-light dark:border-card-border-dark mt-6">
+                            <div class="flex justify-between items-baseline mb-6">
+                                <span class="font-bold">Total a pagar:</span>
+                                <span class="text-3xl font-extrabold text-accent-pink">$@Model.TotalPrice.ToString("N2")</span>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-accent-pink text-white font-bold py-4 rounded-xl transition-all hover:scale-[1.03] shadow-lg shadow-accent-pink/30 flex items-center justify-center gap-2">
+                                <span class="material-symbols-outlined">shopping_bag</span>
+                                Confirmar y Pagar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
         </div>
-
-        <div class="mb-4">
-            <label class="block font-semibold">Correo electrónico:</label>
-            <input type="email" name="BuyerEmail" class="w-full border rounded p-2" required />
-        </div>
-
-        <div class="mb-4">
-            <label class="block font-semibold">Teléfono:</label>
-            <input type="text" name="BuyerPhone" class="w-full border rounded p-2" required />
-        </div>
-
-        <div class="mb-4">
-            <label class="block font-semibold">Dirección de entrega:</label>
-            <textarea name="BuyerAddress" class="w-full border rounded p-2" required></textarea>
-        </div>
-
-        <button class="w-full bg-pink-500 text-white py-3 rounded-lg font-semibold hover:scale-105 transition">
-            Confirmar Pedido
-        </button>
-    </form>
-
+    </div>
 </div>

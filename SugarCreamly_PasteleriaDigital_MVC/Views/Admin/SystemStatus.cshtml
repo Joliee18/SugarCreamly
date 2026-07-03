@@ -1,0 +1,109 @@
+@{
+    ViewData["Title"] = "Estado del Sistema - SugarCreamly";
+}
+
+<div class="px-4 sm:px-6 lg:px-8 py-10">
+    <div class="mx-auto max-w-7xl">
+        <div class="flex items-center gap-4 mb-8">
+            <a asp-action="Index" class="bg-card-light dark:bg-card-dark border border-card-border-light dark:border-card-border-dark p-2 rounded-full hover:bg-primary/10 transition-colors">
+                <span class="material-symbols-outlined">arrow_back</span>
+            </a>
+            <h1 class="text-3xl font-bold">Estado del Sistema</h1>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+            <!-- Conectividad BD -->
+            <div class="bg-card-light dark:bg-card-dark border border-card-border-light dark:border-card-border-dark rounded-xl p-6 shadow-sm">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-text-light/60 dark:text-text-dark/60 font-medium">Base de Datos</span>
+                    <span class="flex h-3 w-3 rounded-full bg-accent-green"></span>
+                </div>
+                <div class="flex items-baseline gap-2">
+                    <span class="text-2xl font-bold">MongoDB</span>
+                    <span class="text-xs text-accent-green font-bold">ONLINE</span>
+                </div>
+                <p class="text-xs mt-2 text-text-light/50">Latencia: 12ms</p>
+            </div>
+
+            <!-- Servicio Email -->
+            <div class="bg-card-light dark:bg-card-dark border border-card-border-light dark:border-card-border-dark rounded-xl p-6 shadow-sm">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-text-light/60 dark:text-text-dark/60 font-medium">Email Provider</span>
+                    <span class="flex h-3 w-3 rounded-full bg-accent-green"></span>
+                </div>
+                <div class="flex items-baseline gap-2">
+                    <span class="text-2xl font-bold">Resend</span>
+                    <span class="text-xs text-accent-green font-bold">OK</span>
+                </div>
+                <p class="text-xs mt-2 text-text-light/50">Cuota: 1/1000 hoy</p>
+            </div>
+
+            <!-- Rendimiento CPU -->
+            <div class="bg-card-light dark:bg-card-dark border border-card-border-light dark:border-card-border-dark rounded-xl p-6 shadow-sm">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-text-light/60 dark:text-text-dark/60 font-medium">Carga CPU</span>
+                    <span class="flex h-3 w-3 rounded-full bg-accent-green"></span>
+                </div>
+                <div class="flex items-baseline gap-2">
+                    <span class="text-2xl font-bold">14%</span>
+                    <span class="text-xs text-text-light/50">Normal</span>
+                </div>
+                <p class="text-xs mt-2 text-text-light/50">Instancia: Sugar-Worker-01</p>
+            </div>
+
+            <!-- Tiempo de Actividad -->
+            <div class="bg-card-light dark:bg-card-dark border border-card-border-light dark:border-card-border-dark rounded-xl p-6 shadow-sm">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-text-light/60 dark:text-text-dark/60 font-medium">Uptime</span>
+                    <span class="flex h-3 w-3 rounded-full bg-accent-green"></span>
+                </div>
+                <div class="flex items-baseline gap-2">
+                    <span class="text-2xl font-bold">99.9%</span>
+                </div>
+                <p class="text-xs mt-2 text-text-light/50">Desde el último reinicio: 14d 6h</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2 space-y-8">
+                <div class="bg-card-light dark:bg-card-dark border border-card-border-light dark:border-card-border-dark rounded-xl p-8">
+                    <h2 class="text-xl font-bold mb-6">Tráfico en Tiempo Real</h2>
+                    <div class="h-64 flex items-end gap-2">
+                        @for (int i = 0; i < 24; i++)
+                        {
+                            var h = (new Random()).Next(20, 100);
+                            <div class="flex-1 bg-accent-mint/30 rounded-t hover:bg-accent-mint transition-colors" style="height: @h%"></div>
+                        }
+                    </div>
+                    <div class="flex justify-between mt-4 text-xs text-text-light/50">
+                        <span>00h</span>
+                        <span>06h</span>
+                        <span>12h</span>
+                        <span>18h</span>
+                        <span>23h</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <div class="bg-card-light dark:bg-card-dark border border-card-border-light dark:border-card-border-dark rounded-xl p-6">
+                    <h3 class="font-bold mb-4">Alertas Recientes</h3>
+                    <div class="space-y-4">
+                        <div class="flex gap-3 items-start border-l-4 border-accent-yellow pl-3">
+                            <div class="flex-grow">
+                                <p class="text-sm font-bold">Latencia DB Pico</p>
+                                <p class="text-xs text-text-light/70">Hace 45 min</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3 items-start border-l-4 border-accent-green pl-3">
+                            <div class="flex-grow">
+                                <p class="text-sm font-bold">Copia de Seguridad OK</p>
+                                <p class="text-xs text-text-light/70">Hace 3 horas</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

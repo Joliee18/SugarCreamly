@@ -1,0 +1,56 @@
+@model SugarCreamly_PasteleriaDigital_MVC.Models.OrderViewModel
+
+@{
+    ViewData["Title"] = "¡Pedido Completado! - SugarCreamly";
+}
+
+<div class="px-4 sm:px-6 lg:px-8 py-20 text-center">
+    <div class="mx-auto max-w-2xl">
+        <div class="mb-8 relative inline-block">
+            <div class="size-24 bg-accent-green/20 rounded-full flex items-center justify-center animate-bounce">
+                <span class="material-symbols-outlined text-accent-green text-6xl">check_circle</span>
+            </div>
+            <div class="absolute -top-2 -right-2 size-8 bg-accent-yellow rounded-full flex items-center justify-center animate-pulse">
+                <span class="material-symbols-outlined text-white text-sm">celebration</span>
+            </div>
+        </div>
+
+        <h1 class="text-4xl font-extrabold mb-4">¡Gracias por tu pedido, @Model.CustomerName!</h1>
+        <p class="text-lg text-text-light/60 dark:text-text-dark/60 mb-10">Tu solicitud ha sido procesada con éxito. Ya estamos preparando todo para que disfrutes de tu dulce creación.</p>
+
+        <div class="bg-card-light dark:bg-card-dark border border-card-border-light dark:border-card-border-dark rounded-3xl p-10 shadow-xl shadow-primary/5 text-left mb-10">
+            <h2 class="text-xl font-bold mb-6 flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary">receipt_long</span>
+                Resumen de la Orden
+            </h2>
+            
+            <div class="space-y-4">
+                <div class="flex justify-between border-b border-dashed border-card-border-light dark:border-card-border-dark pb-3">
+                    <span class="text-text-light/50">Número de Pedido</span>
+                    <span class="font-mono font-bold">@Model.Id.ToUpper()</span>
+                </div>
+                <div class="flex justify-between border-b border-dashed border-card-border-light dark:border-card-border-dark pb-3">
+                    <span class="text-text-light/50">Estado</span>
+                    <span class="bg-accent-green/20 text-accent-green px-2 py-0.5 rounded text-xs font-bold uppercase">@Model.Status</span>
+                </div>
+                <div class="flex justify-between pt-2">
+                    <span class="text-xl font-bold">Total Pagado</span>
+                    <span class="text-2xl font-extrabold text-accent-pink">$@Model.TotalPrice.ToString("N2")</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4">
+            <a href="/" class="flex-1 bg-primary text-white py-4 rounded-xl font-bold transition-transform hover:scale-[1.02] shadow-lg shadow-primary/30">
+                Volver al Inicio
+            </a>
+            <a asp-controller="Products" asp-action="Index" class="flex-1 bg-card-light dark:bg-card-dark border border-card-border-light dark:border-card-border-dark py-4 rounded-xl font-bold hover:bg-primary/5 transition-colors">
+                Seguir Comprando
+            </a>
+        </div>
+        
+        <p class="mt-12 text-sm text-text-light/40">
+            Te hemos enviado un correo de confirmación con los detalles del retiro/envío.
+        </p>
+    </div>
+</div>
