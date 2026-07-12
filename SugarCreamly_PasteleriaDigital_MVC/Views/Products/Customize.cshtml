@@ -79,10 +79,11 @@
         const hiddenPrepTime = document.getElementById("hiddenPrepTime");
 
         const basePrice = @Model.Product.BasePrice;
+        const basePrepTime = @Model.PreparationTime;
 
         function updateSummary() {
             let total = basePrice;
-            let prep = 0;
+            let prep = basePrepTime;
 
             checkboxes.forEach(cb => {
                 if (cb.checked) {

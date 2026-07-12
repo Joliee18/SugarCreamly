@@ -1,0 +1,6 @@
+@SugarCreamly.Products.API_HostAddress = http://localhost:5270
+
+GET {{SugarCreamly.Products.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

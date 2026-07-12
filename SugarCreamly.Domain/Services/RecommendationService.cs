@@ -1,4 +1,4 @@
-﻿using SugarCreamly.Domain.Entities;
+using SugarCreamly.Domain.Entities;
 using SugarCreamly.Domain.Interfaces;
 using System;
 using System.Collections.Generic;
@@ -13,9 +13,10 @@ namespace SugarCreamly.Domain.Services
         private readonly IRecipeRepository _recipeRepo;
         private readonly IProductRepository _productRepo;
 
-        public RecommendationService(IRecipeRepository recipeRepo)
+        public RecommendationService(IRecipeRepository recipeRepo, IProductRepository productRepo)
         {
             _recipeRepo = recipeRepo;
+            _productRepo = productRepo;
         }
 
         public async Task<List<string>> RecommendRecipeIdsAsync(string customerId, int maxResults = 5)

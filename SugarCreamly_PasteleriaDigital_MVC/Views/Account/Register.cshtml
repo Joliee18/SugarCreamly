@@ -1,0 +1,59 @@
+@model dynamic
+@{
+    ViewData["Title"] = "Crear Cuenta";
+}
+
+<div class="flex min-h-[70vh] items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
+    <div class="w-full max-w-md space-y-8 bg-card-light dark:bg-card-dark border border-card-border-light dark:border-card-border-dark p-8 rounded-2xl shadow-xl">
+        <div class="text-center">
+            <span class="material-symbols-outlined text-accent-pink text-5xl">person_add</span>
+            <h2 class="mt-6 text-3xl font-bold tracking-tight text-text-light dark:text-text-dark">Registra tu Cuenta</h2>
+            <p class="mt-2 text-sm text-text-light/70 dark:text-text-dark/70">
+                Únete a la pastelería digital y diseña tus creaciones
+            </p>
+        </div>
+        <form class="mt-8 space-y-6" asp-action="Register" method="post">
+            @Html.AntiForgeryToken()
+            
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="rounded-md bg-red-500/10 border border-red-500/20 p-4 text-sm text-red-500">
+                    <div asp-validation-summary="All" class="list-disc list-inside"></div>
+                </div>
+            }
+
+            <div class="space-y-4 rounded-md shadow-sm">
+                <div>
+                    <label for="username" class="block text-sm font-medium text-text-light dark:text-text-dark pb-1">Nombre Completo</label>
+                    <input id="username" name="username" type="text" required class="relative block w-full rounded-lg border border-card-border-light dark:border-card-border-dark px-3 py-2 bg-transparent text-text-light dark:text-text-dark focus:border-accent-pink focus:outline-none focus:ring-1 focus:ring-accent-pink sm:text-sm" placeholder="María García" />
+                </div>
+                <div>
+                    <label for="email" class="block text-sm font-medium text-text-light dark:text-text-dark pb-1">Correo Electrónico</label>
+                    <input id="email" name="email" type="email" required class="relative block w-full rounded-lg border border-card-border-light dark:border-card-border-dark px-3 py-2 bg-transparent text-text-light dark:text-text-dark focus:border-accent-pink focus:outline-none focus:ring-1 focus:ring-accent-pink sm:text-sm" placeholder="tu@email.com" />
+                </div>
+                <div>
+                    <label for="password" class="block text-sm font-medium text-text-light dark:text-text-dark pb-1">Contraseña</label>
+                    <input id="password" name="password" type="password" required class="relative block w-full rounded-lg border border-card-border-light dark:border-card-border-dark px-3 py-2 bg-transparent text-text-light dark:text-text-dark focus:border-accent-pink focus:outline-none focus:ring-1 focus:ring-accent-pink sm:text-sm" placeholder="••••••••" />
+                </div>
+                <div>
+                    <label for="role" class="block text-sm font-medium text-text-light dark:text-text-dark pb-1">Rol de Usuario</label>
+                    <select id="role" name="role" class="relative block w-full rounded-lg border border-card-border-light dark:border-card-border-dark px-3 py-2 bg-transparent text-text-light dark:text-text-dark focus:border-accent-pink focus:outline-none focus:ring-1 focus:ring-accent-pink sm:text-sm">
+                        <option class="bg-card-light dark:bg-card-dark text-text-light dark:text-text-dark" value="Cliente">Cliente (Comprador de Pasteles)</option>
+                        <option class="bg-card-light dark:bg-card-dark text-text-light dark:text-text-dark" value="Trabajador">Trabajador (Administrador de Inventario)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <button type="submit" class="group relative flex w-full justify-center rounded-lg bg-accent-pink px-3 py-2 text-sm font-semibold text-white hover:bg-accent-pink/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-pink transition-colors">
+                    Crear Cuenta e Ingresar
+                </button>
+            </div>
+            
+            <div class="text-center pt-2 text-sm">
+                <span class="text-text-light/60 dark:text-text-dark/60">¿Ya tienes cuenta?</span>
+                <a asp-action="Login" class="text-accent-pink font-semibold hover:underline">Inicia sesión aquí</a>
+            </div>
+        </form>
+    </div>
+</div>

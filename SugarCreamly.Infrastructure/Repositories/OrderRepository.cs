@@ -1,47 +1,55 @@
-﻿using MongoDB.Driver;
+using Microsoft.EntityFrameworkCore;
 using SugarCreamly.Domain.Entities;
 using SugarCreamly.Domain.Interfaces;
 using SugarCreamly.Infrastructure.Data;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace SugarCreamly.Infrastructure.Repositories
 {
-    public class OrderRepository: IOrderRepository
+    public class OrderRepository : IOrderRepository
     {
-        private readonly IMongoCollection<Order> _collection;
+        private readonly SugarCreamlyDbContext _context;
 
-        public OrderRepository(MongoDbContext context)
+        public OrderRepository(SugarCreamlyDbContext context)
         {
-            _collection = context.GetCollection<Order>(MongoCollections.Orders);
+            _context = context;
         }
 
         public async Task<List<Order>> GetAllAsync()
         {
-            return await _collection.Find(_ => true).ToListAsync();
+            return await _context.Orders
+                .Include(o => o.Item)
+                .ToListAsync();
         }
 
         public async Task<Order?> GetByIdAsync(string id)
         {
-            return await _collection.Find(o => o.Id == id).FirstOrDefaultAsync();
+            return await _context.Orders
+                .Include(o => o.Item)
+                .FirstOrDefaultAsync(o => o.Id == id);
         }
 
         public async Task CreateAsync(Order order)
         {
-            await _collection.InsertOneAsync(order);
+            await _context.Orders.AddAsync(order);
+            await _context.SaveChangesAsync();
         }
 
         public async Task UpdateAsync(Order order)
         {
-            await _collection.ReplaceOneAsync(o => o.Id == order.Id, order);
+            _context.Orders.Update(order);
+            await _context.SaveChangesAsync();
         }
 
         public async Task DeleteAsync(string id)
         {
-            await _collection.DeleteOneAsync(o => o.Id == id);
+            var order = await GetByIdAsync(id);
+            if (order != null)
+            {
+                _context.Orders.Remove(order);
+                await _context.SaveChangesAsync();
+            }
         }
     }
 }

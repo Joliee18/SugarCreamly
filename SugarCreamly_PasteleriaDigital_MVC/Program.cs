@@ -1,88 +1,46 @@
-using Microsoft.Extensions.Options;
-using MongoDB.Driver;
-using Resend;
 using SugarCreamly.Domain.Interfaces;
-using SugarCreamly.Domain.Services;
-using SugarCreamly.Infrastructure.Configuration;
-using SugarCreamly.Infrastructure.Data;
-using SugarCreamly.Infrastructure.ExternalServices;
-using SugarCreamly.Infrastructure.Messaging;
-using SugarCreamly.Infrastructure.Repositories;
-
+using SugarCreamly_PasteleriaDigital_MVC.HttpServices;
+using Microsoft.AspNetCore.Authentication.Cookies;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Leer Settings
-builder.Services.Configure<MongoSettings>(
-    builder.Configuration.GetSection("MongoSettings")
-);
-
-// ?? Registrar MongoClient y IMongoDatabase
-builder.Services.AddSingleton<IMongoClient>(sp =>
+// Registrar clientes HTTP que consumen los microservicios a través del API Gateway YARP (puerto 5000 - HTTP para evitar errores SSL)
+builder.Services.AddHttpClient<IProductService, HttpProductService>(client =>
 {
-    var settings = builder.Configuration.GetSection("MongoSettings").Get<MongoSettings>();
-    return new MongoClient(settings.ConnectionString);
+    client.BaseAddress = new Uri("http://localhost:5000/");
+});
+builder.Services.AddHttpClient<IOrderService, HttpOrderService>(client =>
+{
+    client.BaseAddress = new Uri("http://localhost:5000/");
+});
+builder.Services.AddHttpClient<IInventoryService, HttpInventoryService>(client =>
+{
+    client.BaseAddress = new Uri("http://localhost:5000/");
+});
+builder.Services.AddHttpClient<INotificationService, HttpNotificationService>(client =>
+{
+    client.BaseAddress = new Uri("http://localhost:5000/");
+});
+builder.Services.AddHttpClient<IUserService, HttpUserService>(client =>
+{
+    client.BaseAddress = new Uri("http://localhost:5000/");
 });
 
-builder.Services.AddSingleton<IMongoDatabase>(sp =>
-{
-    var settings = builder.Configuration.GetSection("MongoSettings").Get<MongoSettings>();
-    var client = sp.GetRequiredService<IMongoClient>();
-    return client.GetDatabase(settings.Database);
-});
-
-// Registrar Contexto
-builder.Services.AddSingleton<MongoDbContext>();
-
-
-builder.Services.Configure<ResendClientOptions>(builder.Configuration.GetSection("Resend"));
-builder.Services.AddHttpClient<ResendClient>();
-builder.Services.AddTransient<IResend>(sp => sp.GetRequiredService<ResendClient>());
-
-
-// Services
-builder.Services.AddScoped<IProductService, ProductService>();
-builder.Services.AddScoped<IOrderService, OrderService>();
-builder.Services.AddScoped<IInventoryService, InventoryService>();
-builder.Services.AddScoped<INotificationService, NotificationService>();
-builder.Services.AddScoped<IRecommendationService, RecommendationService>();
-
-// Repositorios (correcto)
-builder.Services.AddScoped<IProductRepository, ProductRepository>();
-builder.Services.AddScoped<IOrderRepository, OrderRepository>();
-builder.Services.AddScoped<IInventoryRepository, InventoryRepository>();
-builder.Services.AddScoped<IRecipeRepository, RecipeRepository>();
-builder.Services.AddScoped<INotificationRepository, NotificationRepository>();
-builder.Services.AddScoped<IIngredientRepository, IngredientRepository>();
-
-// Proveedor de Email usando Resend
-builder.Services.AddScoped<IEmailProvider, SugarCreamly.Infrastructure.ExternalServices.ResendEmailProvider>();
-
-
-// Agregar Seeder
-builder.Services.AddTransient<DatabaseSeeder>();
-
-// Notification Gateway
-builder.Services.AddScoped<NotificationGateway>();
+// Servicio de recomendaciones
+builder.Services.AddScoped<IRecommendationService, HttpRecommendationService>();
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
-var app = builder.Build();
-
-try 
-{
-    using (var scope = app.Services.CreateScope())
+// Autenticación por cookies
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
     {
-        var seeder = scope.ServiceProvider.GetRequiredService<DatabaseSeeder>();
-        await seeder.SeedAsync();
-    }
-}
-catch (Exception ex)
-{
-    Console.WriteLine($"[WARNING] No se pudo conectar a la base de datos para sembrar datos: {ex.Message}");
-    // El logger formal aún no está disponible o configurado para errores de nivel Program
-}
+        options.LoginPath = "/Account/Login";
+        options.AccessDeniedPath = "/Account/AccessDenied";
+    });
+
+var app = builder.Build();
 
 
 // Configure the HTTP request pipeline.
@@ -96,6 +54,7 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();

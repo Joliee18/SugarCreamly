@@ -161,7 +161,7 @@ namespace SugarCreamly_PasteleriaDigital_MVC.Controllers
 
                 SelectedIngredientIds = new List<string>(),
                 TotalPrice = product.BasePrice,
-                PreparationTime = 30
+                PreparationTime = product.PreparationTime
             };
 
             return View(vm);
@@ -193,23 +193,31 @@ namespace SugarCreamly_PasteleriaDigital_MVC.Controllers
             var selectedIngredients = allIngredients.Where(i => model.SelectedIngredientIds.Contains(i.Id)).ToList();
             decimal finalPrice = model.Product.BasePrice + selectedIngredients.Sum(i => i.Price);
 
+            // Calcular el tiempo de preparación sumando el del producto base y el de los ingredientes seleccionados
+            var baseProduct = await _productService.GetProductByIdAsync(model.Product.Id);
+            int totalPrepTime = (baseProduct?.PreparationTime ?? 30) + selectedIngredients.Sum(i => i.PrepTime);
+
             var order = await _orderService.CreateOrderAsync(
                 customerId: "TEMP",
                 items: new List<OrderItem>
                 {
-            new OrderItem
-            {
-                ProductId = model.Product.Id,
-                Name = model.Product.Name,
-                Quantity = 1,
-                UnitPrice = finalPrice
-            }
+                    new OrderItem
+                    {
+                        ProductId = model.Product.Id,
+                        Name = model.Product.Name,
+                        Quantity = 1,
+                        UnitPrice = finalPrice
+                    }
                 },
                 paymentMethod: "Pendiente",
                 notes: ""
             );
 
-            _logger.LogInformation("Order created with Id={OrderId}", order.Id);
+            // Asignar el tiempo de preparación calculado a la orden y guardar
+            order.PrepTime = totalPrepTime;
+            await _orderService.UpdateAsync(order);
+
+            _logger.LogInformation("Order created with Id={OrderId} and PrepTime={PrepTime}", order.Id, order.PrepTime);
 
             return RedirectToAction("Ticket", "Orders", new { id = order.Id });
         }

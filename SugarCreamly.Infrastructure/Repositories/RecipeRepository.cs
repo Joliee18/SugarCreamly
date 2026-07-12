@@ -1,47 +1,51 @@
-﻿using MongoDB.Driver;
+using Microsoft.EntityFrameworkCore;
 using SugarCreamly.Domain.Entities;
 using SugarCreamly.Domain.Interfaces;
 using SugarCreamly.Infrastructure.Data;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace SugarCreamly.Infrastructure.Repositories
 {
-    public class RecipeRepository:IRecipeRepository
+    public class RecipeRepository : IRecipeRepository
     {
-        private readonly IMongoCollection<Recipe> _collection;
+        private readonly SugarCreamlyDbContext _context;
 
-        public RecipeRepository(MongoDbContext context)
+        public RecipeRepository(SugarCreamlyDbContext context)
         {
-            _collection = context.GetCollection<Recipe>(MongoCollections.Recipes);
+            _context = context;
         }
 
         public async Task<List<Recipe>> GetAllAsync()
         {
-            return await _collection.Find(_ => true).ToListAsync();
+            return await _context.Recipes.ToListAsync();
         }
 
         public async Task<Recipe?> GetByIdAsync(string id)
         {
-            return await _collection.Find(r => r.Id == id).FirstOrDefaultAsync();
+            return await _context.Recipes.FirstOrDefaultAsync(r => r.Id == id);
         }
 
         public async Task CreateAsync(Recipe recipe)
         {
-            await _collection.InsertOneAsync(recipe);
+            await _context.Recipes.AddAsync(recipe);
+            await _context.SaveChangesAsync();
         }
 
         public async Task UpdateAsync(Recipe recipe)
         {
-            await _collection.ReplaceOneAsync(r => r.Id == recipe.Id, recipe);
+            _context.Recipes.Update(recipe);
+            await _context.SaveChangesAsync();
         }
 
         public async Task DeleteAsync(string id)
         {
-            await _collection.DeleteOneAsync(r => r.Id == id);
+            var recipe = await GetByIdAsync(id);
+            if (recipe != null)
+            {
+                _context.Recipes.Remove(recipe);
+                await _context.SaveChangesAsync();
+            }
         }
     }
 }

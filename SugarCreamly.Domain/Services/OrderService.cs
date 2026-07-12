@@ -1,4 +1,3 @@
-﻿using SendGrid.Helpers.Mail;
 using SugarCreamly.Domain.Entities;
 using SugarCreamly.Domain.Interfaces;
 using System;

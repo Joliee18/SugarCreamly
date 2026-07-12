@@ -1,5 +1,8 @@
 using System.Diagnostics;
+using System.Linq;
+using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
+using SugarCreamly.Domain.Interfaces;
 using SugarCreamly_PasteleriaDigital_MVC.Models;
 
 namespace SugarCreamly_PasteleriaDigital_MVC.Controllers
@@ -7,15 +10,26 @@ namespace SugarCreamly_PasteleriaDigital_MVC.Controllers
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
+        private readonly IProductService _productService;
 
-        public HomeController(ILogger<HomeController> logger)
+        public HomeController(ILogger<HomeController> logger, IProductService productService)
         {
             _logger = logger;
+            _productService = productService;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            return View();
+            var products = await _productService.GetAllProductsAsync();
+            var viewModel = products.Select(p => new ProductViewModel
+            {
+                Id = p.Id,
+                Name = p.Name,
+                BasePrice = p.BasePrice,
+                Description = p.Description
+            }).ToList();
+
+            return View(viewModel);
         }
         public IActionResult About()
         {

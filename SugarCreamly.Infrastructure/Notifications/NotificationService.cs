@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Options;
-using MongoDB.Driver;
+using Microsoft.EntityFrameworkCore;
 using Resend;
 using SugarCreamly.Domain.Entities;
 using SugarCreamly.Domain.Interfaces;
@@ -15,10 +15,10 @@ namespace SugarCreamly.Domain.Services
 {
     public class NotificationService : INotificationService
     {
-        private readonly MongoDbContext _context;
+        private readonly SugarCreamlyDbContext _context;
         private readonly IEmailProvider _emailProvider;
 
-        public NotificationService(MongoDbContext context, IEmailProvider emailProvider)
+        public NotificationService(SugarCreamlyDbContext context, IEmailProvider emailProvider)
         {
             _context = context;
             _emailProvider = emailProvider;
@@ -37,15 +37,15 @@ namespace SugarCreamly.Domain.Services
                 Message = message,
                 SentAt = DateTime.UtcNow
             };
-            await _context.NotificationLogs.InsertOneAsync(log);
+            await _context.NotificationLogs.AddAsync(log);
+            await _context.SaveChangesAsync();
         }
 
         // ---------------- HISTORIAL ----------------
         public async Task<IEnumerable<NotificationLog>> GetSentNotificationsAsync()
         {
             return await _context.NotificationLogs
-                .Find(_ => true)
-                .SortByDescending(n => n.SentAt)
+                .OrderByDescending(n => n.SentAt)
                 .ToListAsync();
         }
     }

@@ -1,0 +1,22 @@
+@model dynamic
+@{
+    ViewData["Title"] = "Acceso Denegado";
+}
+
+<div class="flex min-h-[70vh] items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
+    <div class="w-full max-w-md space-y-6 bg-card-light dark:bg-card-dark border border-red-500/20 p-8 rounded-2xl shadow-xl text-center">
+        <span class="material-symbols-outlined text-red-500 text-6xl">gpp_bad</span>
+        <h2 class="text-3xl font-bold tracking-tight text-text-light dark:text-text-dark">Acceso Denegado</h2>
+        <p class="text-base text-text-light/80 dark:text-text-dark/80 leading-relaxed">
+            Lo sentimos, esta sección (<strong>Inventario y Stock</strong>) está reservada exclusivamente para el **personal de la pastelería (Trabajadores)**.
+        </p>
+        <div class="pt-4 flex flex-col gap-3">
+            <a href="/" class="flex w-full justify-center rounded-lg bg-primary text-text-light dark:text-text-dark px-3 py-2 text-sm font-semibold hover:bg-primary/90 transition-colors">
+                Regresar al Inicio
+            </a>
+            <a asp-action="Login" class="flex w-full justify-center rounded-lg border border-card-border-light dark:border-card-border-dark px-3 py-2 text-sm font-semibold text-text-light dark:text-text-dark hover:bg-card-border-light/20 transition-colors">
+                Cambiar de Cuenta / Iniciar Sesión
+            </a>
+        </div>
+    </div>
+</div>

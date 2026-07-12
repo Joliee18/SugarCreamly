@@ -1,49 +1,52 @@
-﻿using MongoDB.Driver;
-using SugarCreamly.Domain.CompositePattern;
+using Microsoft.EntityFrameworkCore;
 using SugarCreamly.Domain.Entities;
 using SugarCreamly.Domain.Interfaces;
 using SugarCreamly.Infrastructure.Data;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace SugarCreamly.Infrastructure.Repositories
 {
-    public class IngredientRepository:IIngredientRepository
+    public class IngredientRepository : IIngredientRepository
     {
+        private readonly SugarCreamlyDbContext _context;
 
-        private readonly IMongoCollection<Ingredient> _collection;
-
-        public IngredientRepository(MongoDbContext db)
+        public IngredientRepository(SugarCreamlyDbContext context)
         {
-            _collection = db.GetCollection<Ingredient>("Ingredients");
+            _context = context;
         }
 
         public async Task<List<Ingredient>> GetAllAsync()
         {
-            return await _collection.Find(_ => true).ToListAsync();
+            return await _context.Ingredients.ToListAsync();
         }
 
         public async Task<Ingredient?> GetByIdAsync(string id)
         {
-            return await _collection.Find(i => i.Id == id).FirstOrDefaultAsync();
+            return await _context.Ingredients.FirstOrDefaultAsync(i => i.Id == id);
         }
 
         public async Task CreateAsync(Ingredient ingredient)
         {
-            await _collection.InsertOneAsync(ingredient);
+            await _context.Ingredients.AddAsync(ingredient);
+            await _context.SaveChangesAsync();
         }
 
         public async Task UpdateAsync(Ingredient ingredient)
         {
-            await _collection.ReplaceOneAsync(i => i.Id == ingredient.Id, ingredient);
+            _context.Ingredients.Update(ingredient);
+            await _context.SaveChangesAsync();
         }
 
         public async Task DeleteAsync(string id)
         {
-            await _collection.DeleteOneAsync(i => i.Id == id);
+            var ingredient = await GetByIdAsync(id);
+            if (ingredient != null)
+            {
+                _context.Ingredients.Remove(ingredient);
+                await _context.SaveChangesAsync();
+            }
         }
 
         public async Task<List<Ingredient>> GetByIdsAsync(List<string> ids)
@@ -51,10 +54,7 @@ namespace SugarCreamly.Infrastructure.Repositories
             if (ids == null || ids.Count == 0)
                 return new List<Ingredient>();
 
-            var filter = Builders<Ingredient>.Filter.In(i => i.Id, ids);
-
-            return await _collection.Find(filter).ToListAsync();
+            return await _context.Ingredients.Where(i => ids.Contains(i.Id)).ToListAsync();
         }
-
     }
 }

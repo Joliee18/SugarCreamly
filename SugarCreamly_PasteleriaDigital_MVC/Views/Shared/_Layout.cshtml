@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html class="light" lang="es">
 <head>
     <meta charset="utf-8" />
@@ -63,14 +63,24 @@
                 <div class="flex items-center gap-4">
                     <nav class="flex items-center gap-6">
                         <a class="hover:text-primary font-medium" href="/">Inicio</a>
+                        @if (User.IsInRole("Trabajador"))
+                        {
+                            <a class="hover:text-accent-pink font-medium text-accent-pink" href="/Inventory">Inventario</a>
+                        }
                         <a class="hover:text-primary font-medium" href="/Home/About">Nosotros</a>
                         <a class="hover:text-primary font-medium" href="/Notification/SendEmail">Contacto</a>
                         <a class="hover:text-primary font-medium" href="/Home/Privacy">Privacidad</a>
                     </nav>
-                    <span class="hidden sm:block font-medium">¡Hola, Maria!</span>
-                    <button class="flex items-center justify-center overflow-hidden rounded-full h-10 w-10 bg-accent-pink/20 text-accent-pink/80 dark:bg-accent-pink/30 dark:text-accent-pink/90 text-sm font-bold">
-                        <span class="material-symbols-outlined text-2xl">person</span>
-                    </button>
+
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <span class="hidden sm:block font-medium">¡Hola, @User.Identity.Name! (@(User.IsInRole("Trabajador") ? "Trabajador" : "Cliente"))</span>
+                        <a href="/Account/Logout" class="text-xs bg-red-500/10 hover:bg-red-500/20 text-red-500 px-3 py-1.5 rounded-lg font-semibold transition-colors">Salir</a>
+                    }
+                    else
+                    {
+                        <a href="/Account/Login" class="text-xs bg-accent-pink text-white px-3 py-1.5 rounded-lg font-semibold hover:bg-accent-pink/90 transition-colors">Iniciar Sesión</a>
+                    }
                 </div>
             </header>
 

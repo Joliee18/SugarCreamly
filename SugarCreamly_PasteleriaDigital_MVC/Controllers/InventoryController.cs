@@ -1,9 +1,11 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using SugarCreamly.Domain.Interfaces;
 using SugarCreamly_PasteleriaDigital_MVC.Models;
 
 namespace SugarCreamly_PasteleriaDigital_MVC.Controllers
 {
+    [Authorize(Roles = "Trabajador")]
     public class InventoryController : Controller
     {
         private readonly IInventoryService _inventoryService;
