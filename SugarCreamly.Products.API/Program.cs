@@ -21,6 +21,9 @@ builder.Services.AddScoped<IProductService, ProductService>();
 // Registrar Seeder de base de datos
 builder.Services.AddTransient<DatabaseSeeder>();
 
+// Registrar Health Checks para monitoreo
+builder.Services.AddHealthChecks();
+
 // Agregar soporte para Controladores
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
@@ -47,5 +50,6 @@ _ = Task.Run(async () =>
 app.UseHttpsRedirection();
 app.UseAuthorization();
 app.MapControllers();
+app.MapHealthChecks("/health");
 
 app.Run();

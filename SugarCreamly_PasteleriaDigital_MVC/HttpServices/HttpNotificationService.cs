@@ -30,5 +30,23 @@ namespace SugarCreamly_PasteleriaDigital_MVC.HttpServices
                 Message = body
             });
         }
+
+        public async Task SendSmsAsync(string number, string message)
+        {
+            await _httpClient.PostAsJsonAsync("api/inventoryapi/notify-sms", new
+            {
+                Number = number,
+                Message = message
+            });
+        }
+
+        public async Task SendAdminAlertAsync(string subject, string message)
+        {
+            await _httpClient.PostAsJsonAsync("api/inventoryapi/notify-admin", new
+            {
+                Subject = subject,
+                Message = message
+            });
+        }
     }
 }

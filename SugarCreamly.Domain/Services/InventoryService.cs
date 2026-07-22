@@ -1,4 +1,4 @@
-﻿using SugarCreamly.Domain.Entities;
+using SugarCreamly.Domain.Entities;
 using SugarCreamly.Domain.Interfaces;
 using System;
 using System.Collections.Generic;
@@ -11,10 +11,12 @@ namespace SugarCreamly.Domain.Services
     public class InventoryService:IInventoryService
     {
         private readonly IInventoryRepository _inventoryRepo;
+        private readonly INotificationService _notificationService;
 
-        public InventoryService(IInventoryRepository inventoryRepo)
+        public InventoryService(IInventoryRepository inventoryRepo, INotificationService notificationService)
         {
             _inventoryRepo = inventoryRepo;
+            _notificationService = notificationService;
         }
 
         // Intenta reservar ingredientes: atomico a nivel de aplicación (no transaccional aquí)
@@ -29,7 +31,7 @@ namespace SugarCreamly.Domain.Services
                 if (item == null || item.Quantity < req.quantity) return false;
             }
 
-            // Si ok, decrementar
+            // Si ok, decrementar y alertar si baja del nivel mínimo
             foreach (var req in list)
             {
                 var item = await _inventoryRepo.GetByIngredientIdAsync(req.ingredientId);
@@ -37,6 +39,26 @@ namespace SugarCreamly.Domain.Services
                 item.Quantity -= req.quantity;
                 item.LastUpdated = System.DateTime.UtcNow;
                 await _inventoryRepo.UpdateAsync(item);
+
+                // Validar nivel de stock mínimo
+                if (item.Quantity < item.MinimumStock)
+                {
+                    var subject = $"Alerta de Stock Bajo: {item.IngredientName}";
+                    var message = $"El stock del ingrediente '{item.IngredientName}' ({item.IngredientId}) ha bajado a {item.Quantity} {item.Unit}. El nivel mínimo de reorden es {item.MinimumStock} {item.Unit}.";
+                    
+                    // Disparar alertas de forma asíncrona en segundo plano sin bloquear el hilo principal
+                    _ = Task.Run(async () =>
+                    {
+                        try
+                        {
+                            await _notificationService.SendAdminAlertAsync(subject, message);
+                        }
+                        catch (Exception ex)
+                        {
+                            Console.WriteLine($"[ALERT WARNING] Error enviando alerta: {ex.Message}");
+                        }
+                    });
+                }
             }
 
             return true;

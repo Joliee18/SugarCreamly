@@ -21,13 +21,21 @@ namespace SugarCreamly.Infrastructure.Data
             // Aplica automáticamente cualquier migración pendiente, creando la base de datos y tablas si no existen
             await _context.Database.MigrateAsync();
 
-            await SeedProducts();
             await SeedIngredients();
+            await SeedProducts();
             await SeedInventory();
         }
 
         private async Task SeedProducts()
         {
+            // Buscar ingredientes para asociarlos a los productos estándar
+            var panVainilla = await _context.Ingredients.FirstOrDefaultAsync(i => i.Id == "ing-pan-vainilla");
+            var panRedVelvet = await _context.Ingredients.FirstOrDefaultAsync(i => i.Id == "ing-pan-redvelvet");
+            var cremaVainilla = await _context.Ingredients.FirstOrDefaultAsync(i => i.Id == "ing-crema-vainilla");
+            var mermeladaFresa = await _context.Ingredients.FirstOrDefaultAsync(i => i.Id == "ing-mermelada-fresa");
+            var chispasChocolate = await _context.Ingredients.FirstOrDefaultAsync(i => i.Id == "ing-chispas-chocolate");
+            var fresas = await _context.Ingredients.FirstOrDefaultAsync(i => i.Id == "ing-fresas");
+
             var productsToSeed = new List<Product>
             {
                 new() 
@@ -46,7 +54,8 @@ namespace SugarCreamly.Infrastructure.Data
                     Description = "Deliciosos cupcakes de vainilla esponjosos con betún de mantequilla", 
                     BasePrice = 120, 
                     IsCustomizable = false, 
-                    PreparationTime = 15 
+                    PreparationTime = 15,
+                    Ingredients = new List<Ingredient> { panVainilla, cremaVainilla }.Where(x => x != null).ToList()
                 },
                 new() 
                 { 
@@ -55,7 +64,8 @@ namespace SugarCreamly.Infrastructure.Data
                     Description = "Tarta cremosa de queso fría decorada con mermelada y frutos rojos", 
                     BasePrice = 220, 
                     IsCustomizable = false, 
-                    PreparationTime = 20 
+                    PreparationTime = 20,
+                    Ingredients = new List<Ingredient> { cremaVainilla, mermeladaFresa, fresas }.Where(x => x != null).ToList()
                 },
                 new() 
                 { 
@@ -64,7 +74,8 @@ namespace SugarCreamly.Infrastructure.Data
                     Description = "Crujientes galletas caseras horneadas con chispas de chocolate belga", 
                     BasePrice = 90, 
                     IsCustomizable = false, 
-                    PreparationTime = 10 
+                    PreparationTime = 10,
+                    Ingredients = new List<Ingredient> { panVainilla, chispasChocolate }.Where(x => x != null).ToList()
                 },
                 new() 
                 { 
@@ -73,7 +84,8 @@ namespace SugarCreamly.Infrastructure.Data
                     Description = "Clásico pastel de terciopelo rojo relleno y cubierto de betún de queso crema", 
                     BasePrice = 320, 
                     IsCustomizable = false, 
-                    PreparationTime = 40 
+                    PreparationTime = 40,
+                    Ingredients = new List<Ingredient> { panRedVelvet, cremaVainilla }.Where(x => x != null).ToList()
                 }
             };
 

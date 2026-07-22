@@ -23,10 +23,16 @@ builder.Services.AddHttpClient<ResendClient>();
 builder.Services.AddTransient<IResend>(sp => sp.GetRequiredService<ResendClient>());
 builder.Services.AddScoped<IEmailProvider, ResendEmailProvider>();
 
+// Proveedor de SMS (Twilio)
+builder.Services.AddScoped<ISmsProvider, SmsProvider>();
+
 // Registrar Servicios de Dominio
 builder.Services.AddScoped<IInventoryService, InventoryService>();
 builder.Services.AddScoped<INotificationService, NotificationService>();
 builder.Services.AddScoped<NotificationGateway>();
+
+// Registrar Health Checks para monitoreo
+builder.Services.AddHealthChecks();
 
 // Agregar soporte para Controladores
 builder.Services.AddControllers();
@@ -37,5 +43,6 @@ var app = builder.Build();
 app.UseHttpsRedirection();
 app.UseAuthorization();
 app.MapControllers();
+app.MapHealthChecks("/health");
 
 app.Run();

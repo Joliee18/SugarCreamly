@@ -15,11 +15,24 @@ builder.Services.AddDbContext<SugarCreamlyDbContext>(options =>
 builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 
+// Registrar clientes HTTP para comunicación distribuida (microservicios) con Circuit Breaker (Polly)
+builder.Services.AddHttpClient<IInventoryService, HttpInventoryClient>(client =>
+{
+    client.BaseAddress = new Uri(builder.Configuration["Services:InventoryUri"] ?? "http://localhost:5003/");
+})
+.AddStandardResilienceHandler();
+
+builder.Services.AddHttpClient<IProductService, HttpProductClient>(client =>
+{
+    client.BaseAddress = new Uri(builder.Configuration["Services:ProductsUri"] ?? "http://localhost:5001/");
+})
+.AddStandardResilienceHandler();
+
 // Registrar Servicios de Dominio
 builder.Services.AddScoped<IOrderService, OrderService>();
 
-// Registrar cliente HTTP de inventario (Dependency Resolver para IInventoryService)
-builder.Services.AddScoped<IInventoryService, HttpInventoryClient>();
+// Registrar Health Checks para monitoreo
+builder.Services.AddHealthChecks();
 
 // Agregar soporte para Controladores
 builder.Services.AddControllers();
@@ -30,5 +43,6 @@ var app = builder.Build();
 app.UseHttpsRedirection();
 app.UseAuthorization();
 app.MapControllers();
+app.MapHealthChecks("/health");
 
 app.Run();

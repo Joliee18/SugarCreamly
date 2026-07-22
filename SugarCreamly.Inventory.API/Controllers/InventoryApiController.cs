@@ -102,6 +102,46 @@ namespace SugarCreamly.Inventory.API.Controllers
             }
         }
 
+        // POST: api/inventoryapi/notify-sms
+        [HttpPost("notify-sms")]
+        public async Task<IActionResult> SendSms([FromBody] SendSmsRequest request)
+        {
+            if (request == null || string.IsNullOrEmpty(request.Number))
+            {
+                return BadRequest("Invalid SMS request.");
+            }
+
+            try
+            {
+                await _notificationService.SendSmsAsync(request.Number, request.Message);
+                return Ok();
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"An error occurred while sending SMS: {ex.Message}");
+            }
+        }
+
+        // POST: api/inventoryapi/notify-admin
+        [HttpPost("notify-admin")]
+        public async Task<IActionResult> SendAdminAlert([FromBody] SendAdminAlertRequest request)
+        {
+            if (request == null)
+            {
+                return BadRequest("Invalid admin alert request.");
+            }
+
+            try
+            {
+                await _notificationService.SendAdminAlertAsync(request.Subject ?? "Alerta de Administración", request.Message);
+                return Ok();
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"An error occurred while sending admin alert: {ex.Message}");
+            }
+        }
+
         // GET: api/inventoryapi/notifications
         [HttpGet("notifications")]
         public async Task<ActionResult<IEnumerable<NotificationLog>>> GetSentNotifications()
@@ -127,6 +167,18 @@ namespace SugarCreamly.Inventory.API.Controllers
     public class SendEmailRequest
     {
         public string Destination { get; set; } = string.Empty;
+        public string Subject { get; set; } = string.Empty;
+        public string Message { get; set; } = string.Empty;
+    }
+
+    public class SendSmsRequest
+    {
+        public string Number { get; set; } = string.Empty;
+        public string Message { get; set; } = string.Empty;
+    }
+
+    public class SendAdminAlertRequest
+    {
         public string Subject { get; set; } = string.Empty;
         public string Message { get; set; } = string.Empty;
     }

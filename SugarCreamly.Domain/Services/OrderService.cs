@@ -12,13 +12,13 @@ namespace SugarCreamly.Domain.Services
     {
         private readonly IOrderRepository _orders;
         private readonly IInventoryService _inventory;
-        //private readonly INotificationService _notification;
+        private readonly IProductService _productService;
 
-        public OrderService(IOrderRepository orders, IInventoryService inventory )//, INotificationService notification)
+        public OrderService(IOrderRepository orders, IInventoryService inventory, IProductService productService)
         {
             _orders = orders;
             _inventory = inventory;
-            //_notification = notification;
+            _productService = productService;
         }
 
         // Crea la orden: reserva inventario y persiste
@@ -28,6 +28,26 @@ namespace SugarCreamly.Domain.Services
             string paymentMethod,
             string notes)
         {
+            int totalPrepMinutes = 0;
+            if (_productService != null)
+            {
+                foreach (var item in items)
+                {
+                    try
+                    {
+                        var product = await _productService.GetProductByIdAsync(item.ProductId);
+                        if (product != null)
+                        {
+                            totalPrepMinutes += product.PreparationTime * item.Quantity;
+                        }
+                    }
+                    catch
+                    {
+                        // Fallback si falla la llamada remota HTTP
+                    }
+                }
+            }
+
             var order = new Order
             {
                 CustomerId = customerId,
@@ -35,8 +55,8 @@ namespace SugarCreamly.Domain.Services
                 TotalPrice = CalculateTotal(items),
                 Status = "Recibido",
                 CreatedAt = DateTime.UtcNow,
-                EstimatedReadyAt = DateTime.UtcNow.AddHours(2),
-                
+                PrepTime = totalPrepMinutes > 0 ? totalPrepMinutes : 120,
+                EstimatedReadyAt = DateTime.UtcNow.AddMinutes(totalPrepMinutes > 0 ? totalPrepMinutes : 120),
             };
 
             await _orders.CreateAsync(order);
@@ -65,10 +85,35 @@ namespace SugarCreamly.Domain.Services
             var order = await _orders.GetByIdAsync(orderId);
             if (order == null) throw new System.InvalidOperationException("Orden no encontrada.");
 
+            // Si cambia a en preparación, descontar stock en inventario
+            if (newStatus == "InProgress" || newStatus == "En Preparación" || newStatus == "EnPreparacion")
+            {
+                var requirements = new List<(string ingredientId, double quantity)>();
+
+                foreach (var item in order.Item)
+                {
+                    var product = await _productService.GetProductByIdAsync(item.ProductId);
+                    if (product != null && product.Ingredients != null)
+                    {
+                        foreach (var ing in product.Ingredients)
+                        {
+                            requirements.Add((ing.Id, 1.0 * item.Quantity));
+                        }
+                    }
+                }
+
+                if (requirements.Count > 0)
+                {
+                    var success = await _inventory.TryReserveIngredientsAsync(requirements);
+                    if (!success)
+                    {
+                        throw new System.InvalidOperationException("Stock insuficiente en el inventario para iniciar la preparación de la orden.");
+                    }
+                }
+            }
+
             order.Status = newStatus;
             await _orders.UpdateAsync(order);
-
-            //await _notification.NotifyOrderStatusChangeAsync(order, newStatus);
         }
 
         public async Task<Order?> GetOrderByIdAsync(string id)
@@ -108,6 +153,7 @@ namespace SugarCreamly.Domain.Services
 
         public async Task UpdateAsync(Order order)
         {
+            order.EstimatedReadyAt = order.CreatedAt.AddMinutes(order.PrepTime > 0 ? order.PrepTime : 120);
             await _orders.UpdateAsync(order);
         }
 
