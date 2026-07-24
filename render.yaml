@@ -1,0 +1,197 @@
+services:
+  # Products API - Web Service
+  - type: web
+    name: sugarcreamly-products-api
+    runtime: docker
+    dockerfilePath: ./SugarCreamly.Products.API/Dockerfile
+    dockerContext: .
+    plan: free
+    region: oregon
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ASPNETCORE_URLS
+        value: http://0.0.0.0:8080
+      - key: ConnectionStrings__ProductsConnection
+        fromDatabase:
+          name: sugarcreamly-products-db
+          property: connectionString
+      - key: JwtSettings__SecretKey
+        value: SugarCreamlyPasteleriaDigital2026SecretKeyForJwtTokenSigning!
+      - key: JwtSettings__Issuer
+        value: SugarCreamly
+      - key: JwtSettings__Audience
+        value: SugarCreamlyUsers
+      - key: JwtSettings__ExpiryMinutes
+        value: "60"
+    healthCheckPath: /health
+    autoDeploy: true
+
+  # Orders API - Web Service
+  - type: web
+    name: sugarcreamly-orders-api
+    runtime: docker
+    dockerfilePath: ./SugarCreamly.Orders.API/Dockerfile
+    dockerContext: .
+    plan: free
+    region: oregon
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ASPNETCORE_URLS
+        value: http://0.0.0.0:8080
+      - key: ConnectionStrings__OrdersConnection
+        fromDatabase:
+          name: sugarcreamly-orders-db
+          property: connectionString
+      - key: JwtSettings__SecretKey
+        value: SugarCreamlyPasteleriaDigital2026SecretKeyForJwtTokenSigning!
+      - key: JwtSettings__Issuer
+        value: SugarCreamly
+      - key: JwtSettings__Audience
+        value: SugarCreamlyUsers
+      - key: JwtSettings__ExpiryMinutes
+        value: "60"
+      - key: Services__ProductsUri
+        value: https://sugarcreamly-products-api.onrender.com
+      - key: Services__InventoryUri
+        value: https://sugarcreamly-inventory-api.onrender.com
+    healthCheckPath: /health
+    autoDeploy: true
+
+  # Inventory API - Web Service
+  - type: web
+    name: sugarcreamly-inventory-api
+    runtime: docker
+    dockerfilePath: ./SugarCreamly.Inventory.API/Dockerfile
+    dockerContext: .
+    plan: free
+    region: oregon
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ASPNETCORE_URLS
+        value: http://0.0.0.0:8080
+      - key: ConnectionStrings__InventoryConnection
+        fromDatabase:
+          name: sugarcreamly-inventory-db
+          property: connectionString
+      - key: JwtSettings__SecretKey
+        value: SugarCreamlyPasteleriaDigital2026SecretKeyForJwtTokenSigning!
+      - key: JwtSettings__Issuer
+        value: SugarCreamly
+      - key: JwtSettings__Audience
+        value: SugarCreamlyUsers
+      - key: JwtSettings__ExpiryMinutes
+        value: "60"
+      - key: Resend__ApiToken
+        sync: false
+      - key: Resend__From
+        value: onboarding@resend.dev
+      - key: SendGrid__ApiKey
+        sync: false
+      - key: SendGrid__FromEmail
+        value: mezaarguelles123@gmail.com
+      - key: SendGrid__FromName
+        value: SugarCreamly Pasteleria Digital
+      - key: NotificationSettings__AdminEmail
+        value: admin@sugarcreamly.com
+    healthCheckPath: /health
+    autoDeploy: true
+
+  # Gateway (YARP Reverse Proxy) - Web Service
+  - type: web
+    name: sugarcreamly-gateway
+    runtime: docker
+    dockerfilePath: ./SugarCreamly.Gateway/Dockerfile
+    dockerContext: .
+    plan: free
+    region: oregon
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ASPNETCORE_URLS
+        value: http://0.0.0.0:8080
+      - key: JwtSettings__SecretKey
+        value: SugarCreamlyPasteleriaDigital2026SecretKeyForJwtTokenSigning!
+      - key: JwtSettings__Issuer
+        value: SugarCreamly
+      - key: JwtSettings__Audience
+        value: SugarCreamlyUsers
+      - key: JwtSettings__ExpiryMinutes
+        value: "60"
+      - key: ReverseProxy__Routes__products-route__ClusterId
+        value: products-cluster
+      - key: ReverseProxy__Routes__products-route__Match__Path
+        value: /api/products/{**catch-all}
+      - key: ReverseProxy__Routes__orders-route__ClusterId
+        value: orders-cluster
+      - key: ReverseProxy__Routes__orders-route__Match__Path
+        value: /api/orders/{**catch-all}
+      - key: ReverseProxy__Routes__inventory-route__ClusterId
+        value: inventory-cluster
+      - key: ReverseProxy__Routes__inventory-route__Match__Path
+        value: /api/inventory/{**catch-all}
+      - key: ReverseProxy__Routes__users-route__ClusterId
+        value: orders-cluster
+      - key: ReverseProxy__Routes__users-route__Match__Path
+        value: /api/users/{**catch-all}
+      - key: ReverseProxy__Clusters__products-cluster__Destinations__destination1__Address
+        value: https://sugarcreamly-products-api.onrender.com
+      - key: ReverseProxy__Clusters__orders-cluster__Destinations__destination1__Address
+        value: https://sugarcreamly-orders-api.onrender.com
+      - key: ReverseProxy__Clusters__inventory-cluster__Destinations__destination1__Address
+        value: https://sugarcreamly-inventory-api.onrender.com
+    healthCheckPath: /health
+    autoDeploy: true
+
+  # MVC Frontend - Web Service
+  - type: web
+    name: sugarcreamly-mvc
+    runtime: docker
+    dockerfilePath: ./SugarCreamly_PasteleriaDigital_MVC/Dockerfile
+    dockerContext: .
+    plan: free
+    region: oregon
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ASPNETCORE_URLS
+        value: http://0.0.0.0:8080
+      - key: GatewayUrl
+        value: https://sugarcreamly-gateway.onrender.com
+      - key: JwtSettings__SecretKey
+        value: SugarCreamlyPasteleriaDigital2026SecretKeyForJwtTokenSigning!
+      - key: JwtSettings__Issuer
+        value: SugarCreamly
+      - key: JwtSettings__Audience
+        value: SugarCreamlyUsers
+      - key: JwtSettings__ExpiryMinutes
+        value: "60"
+    healthCheckPath: /health
+    autoDeploy: true
+
+databases:
+  # Products Database
+  - name: sugarcreamly-products-db
+    databaseName: sugarcreamly_products
+    user: postgres
+    plan: free
+    region: oregon
+    postgresMajorVersion: 16
+
+  # Orders Database
+  - name: sugarcreamly-orders-db
+    databaseName: sugarcreamly_orders
+    user: postgres
+    plan: free
+    region: oregon
+    postgresMajorVersion: 16
+
+  # Inventory Database
+  - name: sugarcreamly-inventory-db
+    databaseName: sugarcreamly_inventory
+    user: postgres
+    plan: free
+    region: oregon
+    postgresMajorVersion: 16
