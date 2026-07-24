@@ -4,7 +4,6 @@ using SugarCreamly.Domain.Interfaces;
 using SugarCreamly.Domain.Services;
 using SugarCreamly_PasteleriaDigital_MVC.Models;
 using System.Security.Claims;
-using System.Xml.Linq;
 
 namespace SugarCreamly_PasteleriaDigital_MVC.Controllers
 {

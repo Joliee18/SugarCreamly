@@ -5,7 +5,7 @@ namespace SugarCreamly.Domain.Interfaces
 {
     public interface IUserService
     {
-        Task<UserAccount?> RegisterAsync(string username, string email, string password, string role);
-        Task<UserAccount?> LoginAsync(string email, string password);
+        Task<LoginResponse?> RegisterAsync(string username, string email, string password, string role);
+        Task<LoginResponse?> LoginAsync(string email, string password);
     }
 }

@@ -15,12 +15,12 @@ namespace SugarCreamly.Domain.Services
 {
     public class NotificationService : INotificationService
     {
-        private readonly SugarCreamlyDbContext _context;
+        private readonly InventoryDbContext _context;
         private readonly IEmailProvider _emailProvider;
         private readonly ISmsProvider _smsProvider;
         private readonly IConfiguration _config;
 
-        public NotificationService(SugarCreamlyDbContext context, IEmailProvider emailProvider, ISmsProvider smsProvider, IConfiguration config)
+        public NotificationService(InventoryDbContext context, IEmailProvider emailProvider, ISmsProvider smsProvider, IConfiguration config)
         {
             _context = context;
             _emailProvider = emailProvider;

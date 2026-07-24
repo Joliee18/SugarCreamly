@@ -10,9 +10,9 @@ namespace SugarCreamly.Infrastructure.Repositories
 {
     public class IngredientRepository : IIngredientRepository
     {
-        private readonly SugarCreamlyDbContext _context;
+        private readonly ProductsDbContext _context;
 
-        public IngredientRepository(SugarCreamlyDbContext context)
+        public IngredientRepository(ProductsDbContext context)
         {
             _context = context;
         }

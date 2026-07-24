@@ -21,7 +21,7 @@ namespace SugarCreamly.Orders.API.Clients
         {
             try
             {
-                return await _httpClient.GetFromJsonAsync<Product>($"api/productsapi/{id}");
+                return await _httpClient.GetFromJsonAsync<Product>($"api/products/{id}");
             }
             catch
             {
@@ -31,12 +31,12 @@ namespace SugarCreamly.Orders.API.Clients
 
         public async Task<List<Product>> GetAllProductsAsync()
         {
-            return await _httpClient.GetFromJsonAsync<List<Product>>("api/productsapi") ?? new List<Product>();
+            return await _httpClient.GetFromJsonAsync<List<Product>>("api/products") ?? new List<Product>();
         }
 
         public async Task<List<Ingredient>> GetAllIngredientsAsync()
         {
-            return await _httpClient.GetFromJsonAsync<List<Ingredient>>("api/productsapi/ingredients") ?? new List<Ingredient>();
+            return await _httpClient.GetFromJsonAsync<List<Ingredient>>("api/products/ingredients") ?? new List<Ingredient>();
         }
 
         public async Task<List<Product>> GetProductsByIdsAsync(List<string> ids)
@@ -52,7 +52,7 @@ namespace SugarCreamly.Orders.API.Clients
 
         public async Task<string> CreateCustomizedProductAsync(string productId, List<string> ingredientIds)
         {
-            var response = await _httpClient.PostAsJsonAsync("api/productsapi/custom", new { ProductId = productId, SelectedIngredientIds = ingredientIds });
+            var response = await _httpClient.PostAsJsonAsync("api/products/custom", new { ProductId = productId, SelectedIngredientIds = ingredientIds });
             if (response.IsSuccessStatusCode)
             {
                 return await response.Content.ReadAsStringAsync() ?? string.Empty;

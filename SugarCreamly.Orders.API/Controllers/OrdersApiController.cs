@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SugarCreamly.Domain.Entities;
 using SugarCreamly.Domain.Interfaces;
@@ -8,7 +9,8 @@ using System.Threading.Tasks;
 namespace SugarCreamly.Orders.API.Controllers
 {
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("api/orders")]
+    [Authorize]
     public class OrdersApiController : ControllerBase
     {
         private readonly IOrderService _orderService;
@@ -18,7 +20,7 @@ namespace SugarCreamly.Orders.API.Controllers
             _orderService = orderService;
         }
 
-        // GET: api/ordersapi
+        // GET: api/orders
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Order>>> GetOrders()
         {
@@ -26,7 +28,7 @@ namespace SugarCreamly.Orders.API.Controllers
             return Ok(orders);
         }
 
-        // GET: api/ordersapi/{id}
+        // GET: api/orders/{id}
         [HttpGet("{id}")]
         public async Task<ActionResult<Order>> GetOrder(string id)
         {
@@ -38,7 +40,7 @@ namespace SugarCreamly.Orders.API.Controllers
             return Ok(order);
         }
 
-        // POST: api/ordersapi
+        // POST: api/orders
         [HttpPost]
         public async Task<ActionResult<Order>> CreateOrder([FromBody] CreateOrderRequest request)
         {
@@ -63,7 +65,7 @@ namespace SugarCreamly.Orders.API.Controllers
             }
         }
 
-        // PUT: api/ordersapi
+        // PUT: api/orders
         [HttpPut]
         public async Task<IActionResult> UpdateOrder([FromBody] Order order)
         {
@@ -83,7 +85,7 @@ namespace SugarCreamly.Orders.API.Controllers
             }
         }
 
-        // PUT: api/ordersapi/status
+        // PUT: api/orders/status
         [HttpPut("status")]
         public async Task<IActionResult> UpdateStatus([FromBody] UpdateStatusRequest request)
         {
@@ -97,13 +99,17 @@ namespace SugarCreamly.Orders.API.Controllers
                 await _orderService.UpdateStatusAsync(request.OrderId, request.NewStatus);
                 return NoContent();
             }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(ex.Message);
+            }
             catch (Exception ex)
             {
                 return StatusCode(500, $"An error occurred during status update: {ex.Message}");
             }
         }
 
-        // GET: api/ordersapi/ticket/{id}
+        // GET: api/orders/ticket/{id}
         [HttpGet("ticket/{id}")]
         public async Task<ActionResult<Ticket>> GetTicket(string id)
         {

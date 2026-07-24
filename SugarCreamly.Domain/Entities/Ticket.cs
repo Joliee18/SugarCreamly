@@ -1,18 +1,14 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace SugarCreamly.Domain.Entities
 {
-    public  class Ticket
+    public class Ticket
     {
         public string Id { get; set; } = string.Empty;
-        public string ProductName { get; set; } = string.Empty;
-        public decimal TotalPrice { get; set; }
-        public int PreparationTime { get; set; } // minutos (estimado)
-        //public List<string> Ingredients { get; set; } = new List<string>();        
-        public List<string> Items { get; set; } = new();
+        public string OrderId { get; set; } = string.Empty;
+        public decimal Subtotal { get; set; }
+        public decimal Tax { get; set; }
+        public decimal Total { get; set; }
+        public DateTime IssueDate { get; set; } = DateTime.UtcNow;
     }
 }

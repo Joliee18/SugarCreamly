@@ -12,7 +12,7 @@
                 Inicia sesión con tu correo y contraseña registrados
             </p>
         </div>
-        <form class="mt-8 space-y-6" asp-action="Login" method="post">
+        <form class="mt-8 space-y-6" asp-action="Login" method="post" id="loginForm" novalidate>
             @Html.AntiForgeryToken()
             
             @if (!ViewData.ModelState.IsValid)
@@ -25,11 +25,17 @@
             <div class="space-y-4 rounded-md shadow-sm">
                 <div>
                     <label for="email" class="block text-sm font-medium text-text-light dark:text-text-dark pb-1">Correo Electrónico</label>
-                    <input id="email" name="email" type="email" required class="relative block w-full rounded-lg border border-card-border-light dark:border-card-border-dark px-3 py-2 bg-transparent text-text-light dark:text-text-dark focus:border-accent-pink focus:outline-none focus:ring-1 focus:ring-accent-pink sm:text-sm" placeholder="tu@email.com" />
+                    <input id="email" name="email" type="email" required maxlength="150"
+                           class="relative block w-full rounded-lg border border-card-border-light dark:border-card-border-dark px-3 py-2 bg-transparent text-text-light dark:text-text-dark focus:border-accent-pink focus:outline-none focus:ring-1 focus:ring-accent-pink sm:text-sm"
+                           placeholder="tu@email.com" />
+                    <p class="text-red-500 text-xs mt-1 hidden" id="emailError"></p>
                 </div>
                 <div>
                     <label for="password" class="block text-sm font-medium text-text-light dark:text-text-dark pb-1">Contraseña</label>
-                    <input id="password" name="password" type="password" required class="relative block w-full rounded-lg border border-card-border-light dark:border-card-border-dark px-3 py-2 bg-transparent text-text-light dark:text-text-dark focus:border-accent-pink focus:outline-none focus:ring-1 focus:ring-accent-pink sm:text-sm" placeholder="••••••••" />
+                    <input id="password" name="password" type="password" required maxlength="100"
+                           class="relative block w-full rounded-lg border border-card-border-light dark:border-card-border-dark px-3 py-2 bg-transparent text-text-light dark:text-text-dark focus:border-accent-pink focus:outline-none focus:ring-1 focus:ring-accent-pink sm:text-sm"
+                           placeholder="••••••••" />
+                    <p class="text-red-500 text-xs mt-1 hidden" id="passwordError"></p>
                 </div>
             </div>
 
@@ -46,3 +52,7 @@
         </form>
     </div>
 </div>
+
+@section Scripts {
+<script src="~/js/login-validation.js"></script>
+}

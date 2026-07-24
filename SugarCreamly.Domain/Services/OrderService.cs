@@ -85,8 +85,18 @@ namespace SugarCreamly.Domain.Services
             var order = await _orders.GetByIdAsync(orderId);
             if (order == null) throw new System.InvalidOperationException("Orden no encontrada.");
 
-            // Si cambia a en preparación, descontar stock en inventario
-            if (newStatus == "InProgress" || newStatus == "En Preparación" || newStatus == "EnPreparacion")
+            if (!OrderStatus.IsValid(newStatus))
+                throw new System.InvalidOperationException($"Estado '{newStatus}' no es válido.");
+
+            if (!OrderStatus.CanTransition(order.Status, newStatus))
+            {
+                var allowed = string.Join(", ", OrderStatus.GetAllowedTransitions(order.Status));
+                throw new System.InvalidOperationException(
+                    $"No se puede transicionar de '{order.Status}' a '{newStatus}'. Transiciones permitidas: {allowed}");
+            }
+
+            // Reservar inventario al pasar a EnPreparacion
+            if (newStatus == OrderStatus.EnPreparacion)
             {
                 var requirements = new List<(string ingredientId, double quantity)>();
 
@@ -104,10 +114,10 @@ namespace SugarCreamly.Domain.Services
 
                 if (requirements.Count > 0)
                 {
-                    var success = await _inventory.TryReserveIngredientsAsync(requirements);
-                    if (!success)
+                    var consumeResult = await _inventory.TryReserveIngredientsAsync(requirements);
+                    if (!consumeResult.Success)
                     {
-                        throw new System.InvalidOperationException("Stock insuficiente en el inventario para iniciar la preparación de la orden.");
+                        throw new System.InvalidOperationException($"Stock insuficiente en el inventario: {consumeResult.Message}");
                     }
                 }
             }
@@ -129,23 +139,18 @@ namespace SugarCreamly.Domain.Services
             var order = await _orders.GetByIdAsync(id);
             if (order == null) return null;
 
-            // Si solo tiene 1 item, ese es el producto del ticket
-            string productName = order.Item.Count == 1
-                ? order.Item[0].Name
-                : "Pedido Personalizado";
-
-            // Lista de items (cada uno es un producto dentro de la orden)
-            var itemNames = order.Item
-                .Select(i => $"{i.Name} x{i.Quantity}")
-                .ToList();
+            var subtotal = order.TotalPrice;
+            var tax = Math.Round(subtotal * 0.16m, 2);
+            var total = subtotal + tax;
 
             var ticket = new Ticket
             {
-                Id = order.Id,
-                ProductName = productName,
-                TotalPrice = order.TotalPrice,
-                PreparationTime = order.PrepTime,
-                Items = itemNames
+                Id = Guid.NewGuid().ToString(),
+                OrderId = order.Id,
+                Subtotal = subtotal,
+                Tax = tax,
+                Total = total,
+                IssueDate = DateTime.UtcNow
             };
 
             return ticket;

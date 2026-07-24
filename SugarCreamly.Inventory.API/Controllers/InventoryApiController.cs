@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SugarCreamly.Domain.Entities;
 using SugarCreamly.Domain.Interfaces;
@@ -9,7 +10,8 @@ using System.Threading.Tasks;
 namespace SugarCreamly.Inventory.API.Controllers
 {
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("api/inventory")]
+    [Authorize]
     public class InventoryApiController : ControllerBase
     {
         private readonly IInventoryService _inventoryService;
@@ -21,7 +23,7 @@ namespace SugarCreamly.Inventory.API.Controllers
             _notificationService = notificationService;
         }
 
-        // GET: api/inventoryapi
+        // GET: api/inventory
         [HttpGet]
         public async Task<ActionResult<IEnumerable<InventoryItem>>> GetInventory()
         {
@@ -29,7 +31,7 @@ namespace SugarCreamly.Inventory.API.Controllers
             return Ok(items);
         }
 
-        // GET: api/inventoryapi/{id}
+        // GET: api/inventory/{id}
         [HttpGet("{id}")]
         public async Task<ActionResult<InventoryItem>> GetInventoryItem(string id)
         {
@@ -41,7 +43,7 @@ namespace SugarCreamly.Inventory.API.Controllers
             return Ok(item);
         }
 
-        // PUT: api/inventoryapi
+        // PUT: api/inventory
         [HttpPut]
         public async Task<IActionResult> UpdateInventoryItem([FromBody] UpdateInventoryItemRequest request)
         {
@@ -61,9 +63,9 @@ namespace SugarCreamly.Inventory.API.Controllers
             }
         }
 
-        // POST: api/inventoryapi/consume
+        // POST: api/inventory/consume
         [HttpPost("consume")]
-        public async Task<ActionResult<bool>> ConsumeIngredients([FromBody] List<IngredientRequirement> requirements)
+        public async Task<ActionResult<ConsumeResponse>> ConsumeIngredients([FromBody] List<IngredientRequirement> requirements)
         {
             if (requirements == null || requirements.Count == 0)
             {
@@ -73,16 +75,20 @@ namespace SugarCreamly.Inventory.API.Controllers
             try
             {
                 var formattedRequirements = requirements.Select(r => (r.IngredientId, r.Quantity)).ToList();
-                var success = await _inventoryService.TryReserveIngredientsAsync(formattedRequirements);
-                return Ok(success);
+                var result = await _inventoryService.TryReserveIngredientsAsync(formattedRequirements);
+                return Ok(result);
             }
             catch (Exception ex)
             {
-                return StatusCode(500, $"An error occurred during inventory reservation: {ex.Message}");
+                return StatusCode(500, new ConsumeResponse
+                {
+                    Success = false,
+                    Message = $"Error durante la reserva de inventario: {ex.Message}"
+                });
             }
         }
 
-        // POST: api/inventoryapi/notify
+        // POST: api/inventory/notify
         [HttpPost("notify")]
         public async Task<IActionResult> SendEmail([FromBody] SendEmailRequest request)
         {
@@ -102,7 +108,7 @@ namespace SugarCreamly.Inventory.API.Controllers
             }
         }
 
-        // POST: api/inventoryapi/notify-sms
+        // POST: api/inventory/notify-sms
         [HttpPost("notify-sms")]
         public async Task<IActionResult> SendSms([FromBody] SendSmsRequest request)
         {
@@ -122,7 +128,7 @@ namespace SugarCreamly.Inventory.API.Controllers
             }
         }
 
-        // POST: api/inventoryapi/notify-admin
+        // POST: api/inventory/notify-admin
         [HttpPost("notify-admin")]
         public async Task<IActionResult> SendAdminAlert([FromBody] SendAdminAlertRequest request)
         {
@@ -142,7 +148,7 @@ namespace SugarCreamly.Inventory.API.Controllers
             }
         }
 
-        // GET: api/inventoryapi/notifications
+        // GET: api/inventory/notifications
         [HttpGet("notifications")]
         public async Task<ActionResult<IEnumerable<NotificationLog>>> GetSentNotifications()
         {

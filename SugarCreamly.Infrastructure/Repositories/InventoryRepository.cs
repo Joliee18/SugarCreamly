@@ -9,9 +9,9 @@ namespace SugarCreamly.Infrastructure.Repositories
 {
     public class InventoryRepository : IInventoryRepository
     {
-        private readonly SugarCreamlyDbContext _context;
+        private readonly InventoryDbContext _context;
 
-        public InventoryRepository(SugarCreamlyDbContext context)
+        public InventoryRepository(InventoryDbContext context)
         {
             _context = context;
         }
