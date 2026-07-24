@@ -3,8 +3,8 @@ services:
   - type: web
     name: sugarcreamly-products-api
     runtime: docker
-    dockerfilePath: ./SugarCreamly.Products.API/Dockerfile
-    dockerContext: .
+    dockerfilePath: ./SugarCreamly_PasteleriaDigital_MVC/SugarCreamly.Products.API/Dockerfile
+    dockerContext: ./SugarCreamly_PasteleriaDigital_MVC
     plan: free
     region: oregon
     envVars:
@@ -31,8 +31,8 @@ services:
   - type: web
     name: sugarcreamly-orders-api
     runtime: docker
-    dockerfilePath: ./SugarCreamly.Orders.API/Dockerfile
-    dockerContext: .
+    dockerfilePath: ./SugarCreamly_PasteleriaDigital_MVC/SugarCreamly.Orders.API/Dockerfile
+    dockerContext: ./SugarCreamly_PasteleriaDigital_MVC
     plan: free
     region: oregon
     envVars:
@@ -63,8 +63,8 @@ services:
   - type: web
     name: sugarcreamly-inventory-api
     runtime: docker
-    dockerfilePath: ./SugarCreamly.Inventory.API/Dockerfile
-    dockerContext: .
+    dockerfilePath: ./SugarCreamly_PasteleriaDigital_MVC/SugarCreamly.Inventory.API/Dockerfile
+    dockerContext: ./SugarCreamly_PasteleriaDigital_MVC
     plan: free
     region: oregon
     envVars:
@@ -103,8 +103,8 @@ services:
   - type: web
     name: sugarcreamly-gateway
     runtime: docker
-    dockerfilePath: ./SugarCreamly.Gateway/Dockerfile
-    dockerContext: .
+    dockerfilePath: ./SugarCreamly_PasteleriaDigital_MVC/SugarCreamly.Gateway/Dockerfile
+    dockerContext: ./SugarCreamly_PasteleriaDigital_MVC
     plan: free
     region: oregon
     envVars:
@@ -149,8 +149,8 @@ services:
   - type: web
     name: sugarcreamly-mvc
     runtime: docker
-    dockerfilePath: ./SugarCreamly_PasteleriaDigital_MVC/Dockerfile
-    dockerContext: .
+    dockerfilePath: ./SugarCreamly_PasteleriaDigital_MVC/SugarCreamly_PasteleriaDigital_MVC/Dockerfile
+    dockerContext: ./SugarCreamly_PasteleriaDigital_MVC
     plan: free
     region: oregon
     envVars:
