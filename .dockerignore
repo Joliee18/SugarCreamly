@@ -1,15 +1,53 @@
-.git
-.github
-.vs
-.vscode
-*.user
-*.suo
+# Build artifacts
 **/bin
 **/obj
-**/node_modules
-**/.DS_Store
-docker-compose*.yml
-docker-compose*.yaml
-*.md
+**/out
+**/publish
+
+# IDE and editor files
+.vs
+.vscode
+*.suo
+*.user
+*.sln.docstates
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Docker
+.dockerignore
+Dockerfile*
+docker-compose*
+*.dockerfile
+
+# Logs
+*.log
+logs/
+
+# Test results
+TestResults/
+*.trx
+*.xml
+
+# NuGet
+packages/
+*.nupkg
+
+# Environment files
+.env
+*.Development.json
+*.Local.json
+
+# Database
+*.db
+*.sqlite
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Git
+.git
 .gitignore
-.gitattributes
