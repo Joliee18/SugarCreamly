@@ -17,6 +17,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SugarCreamly.Inventory.API"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SugarCreamly.Gateway", "SugarCreamly.Gateway\SugarCreamly.Gateway.csproj", "{69C10DC8-45E9-424F-A0C2-72F373C31245}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SugarCreamly.Tests", "SugarCreamly.Tests\SugarCreamly.Tests.csproj", "{897D791C-50CD-42F9-8D8E-E2CDB1F2BFAB}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -111,6 +113,18 @@ Global
 		{69C10DC8-45E9-424F-A0C2-72F373C31245}.Release|x64.Build.0 = Release|Any CPU
 		{69C10DC8-45E9-424F-A0C2-72F373C31245}.Release|x86.ActiveCfg = Release|Any CPU
 		{69C10DC8-45E9-424F-A0C2-72F373C31245}.Release|x86.Build.0 = Release|Any CPU
+		{897D791C-50CD-42F9-8D8E-E2CDB1F2BFAB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{897D791C-50CD-42F9-8D8E-E2CDB1F2BFAB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{897D791C-50CD-42F9-8D8E-E2CDB1F2BFAB}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{897D791C-50CD-42F9-8D8E-E2CDB1F2BFAB}.Debug|x64.Build.0 = Debug|Any CPU
+		{897D791C-50CD-42F9-8D8E-E2CDB1F2BFAB}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{897D791C-50CD-42F9-8D8E-E2CDB1F2BFAB}.Debug|x86.Build.0 = Debug|Any CPU
+		{897D791C-50CD-42F9-8D8E-E2CDB1F2BFAB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{897D791C-50CD-42F9-8D8E-E2CDB1F2BFAB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{897D791C-50CD-42F9-8D8E-E2CDB1F2BFAB}.Release|x64.ActiveCfg = Release|Any CPU
+		{897D791C-50CD-42F9-8D8E-E2CDB1F2BFAB}.Release|x64.Build.0 = Release|Any CPU
+		{897D791C-50CD-42F9-8D8E-E2CDB1F2BFAB}.Release|x86.ActiveCfg = Release|Any CPU
+		{897D791C-50CD-42F9-8D8E-E2CDB1F2BFAB}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

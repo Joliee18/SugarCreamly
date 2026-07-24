@@ -14,7 +14,7 @@
         </div>
 
         <div class="bg-card-light dark:bg-card-dark border border-card-border-light dark:border-card-border-dark rounded-xl p-8 shadow-lg shadow-primary/5">
-            <form asp-action="Edit" method="post" class="space-y-6">
+            <form asp-action="Edit" method="post" class="space-y-6" id="inventoryForm" novalidate>
                 <input type="hidden" asp-for="Id" />
                 <input type="hidden" asp-for="IngredientName" />
                 <input type="hidden" asp-for="Unit" />
@@ -29,16 +29,20 @@
                 <div>
                     <label asp-for="Quantity" class="block text-sm font-bold mb-2">Cantidad en Almacén</label>
                     <div class="relative">
-                        <input asp-for="Quantity" type="number" step="0.01" class="w-full px-4 py-3 rounded-lg border border-card-border-light dark:border-card-border-dark bg-background-light dark:bg-background-dark focus:outline-none focus:ring-2 focus:ring-accent-pink" />
+                        <input asp-for="Quantity" type="number" step="0.01" min="0" max="999999"
+                               class="w-full px-4 py-3 rounded-lg border border-card-border-light dark:border-card-border-dark bg-background-light dark:bg-background-dark focus:outline-none focus:ring-2 focus:ring-accent-pink" />
                     </div>
+                    <p class="text-red-500 text-xs mt-1 hidden" id="QuantityError"></p>
                     <span asp-validation-for="Quantity" class="text-accent-pink text-xs"></span>
                 </div>
 
                 <div>
                     <label asp-for="MinimumStock" class="block text-sm font-bold mb-2">Stock Mínimo (Alerta)</label>
                     <div class="relative">
-                        <input asp-for="MinimumStock" type="number" step="0.01" class="w-full px-4 py-3 rounded-lg border border-card-border-light dark:border-card-border-dark bg-background-light dark:bg-background-dark focus:outline-none focus:ring-2 focus:ring-accent-pink" />
+                        <input asp-for="MinimumStock" type="number" step="0.01" min="0" max="999999"
+                               class="w-full px-4 py-3 rounded-lg border border-card-border-light dark:border-card-border-dark bg-background-light dark:bg-background-dark focus:outline-none focus:ring-2 focus:ring-accent-pink" />
                     </div>
+                    <p class="text-red-500 text-xs mt-1 hidden" id="MinimumStockError"></p>
                     <span asp-validation-for="MinimumStock" class="text-accent-pink text-xs"></span>
                 </div>
 

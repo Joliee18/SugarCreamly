@@ -1,41 +1,45 @@
 ﻿using Microsoft.Extensions.Options;
-using SendGrid;
-using SendGrid.Helpers.Mail;
-using SugarCreamly.Domain.Entities;
+using System.Net;
+using System.Net.Mail;
 using SugarCreamly.Domain.Interfaces;
 using SugarCreamly.Infrastructure.Configuration;
-using SugarCreamly.Infrastructure.Repositories;
 
 namespace SugarCreamly.Infrastructure.Messaging
 {
     public class EmailProvider : IEmailProvider
     {
         private readonly SendGridSettings _settings;
-        private readonly SendGridClient _client;
-        
-
 
         public EmailProvider(IOptions<SendGridSettings> settings)
         {
             _settings = settings.Value;
-            _client = new SendGridClient(_settings.ApiKey);            
         }
 
         public async Task SendEmailAsync(string to, string subject, string message)
         {
-            var from = new EmailAddress(_settings.FromEmail, _settings.FromName);
-            var toEmail = new EmailAddress(to);
+            bool isHtml = message.Contains("<") && message.Contains(">");
+            var plainText = isHtml
+                ? System.Net.WebUtility.HtmlDecode(System.Text.RegularExpressions.Regex.Replace(message, "<[^>]*>", ""))
+                : message;
+            var htmlContent = isHtml ? message : $"<p>{message}</p>";
 
-            var msg = MailHelper.CreateSingleEmail(
-                from,
-                toEmail,
-                subject,
-                message,
-                $"<p>{message}</p>"
-            );
+            using var smtpClient = new SmtpClient(_settings.SmtpHost, _settings.SmtpPort)
+            {
+                Credentials = new NetworkCredential("apikey", _settings.ApiKey),
+                EnableSsl = _settings.SmtpUseSsl,
+                Timeout = 30000
+            };
 
-            await _client.SendEmailAsync(msg);
+            using var mailMessage = new MailMessage
+            {
+                From = new MailAddress(_settings.FromEmail, _settings.FromName),
+                Subject = subject,
+                Body = htmlContent,
+                IsBodyHtml = true
+            };
+            mailMessage.To.Add(to);
+
+            await smtpClient.SendMailAsync(mailMessage);
         }
-
     }
 }

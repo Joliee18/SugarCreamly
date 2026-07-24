@@ -9,9 +9,9 @@ namespace SugarCreamly.Infrastructure.Repositories
 {
     public class OrderRepository : IOrderRepository
     {
-        private readonly SugarCreamlyDbContext _context;
+        private readonly OrdersDbContext _context;
 
-        public OrderRepository(SugarCreamlyDbContext context)
+        public OrderRepository(OrdersDbContext context)
         {
             _context = context;
         }

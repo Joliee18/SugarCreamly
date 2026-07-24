@@ -12,7 +12,7 @@
                 Únete a la pastelería digital y diseña tus creaciones
             </p>
         </div>
-        <form class="mt-8 space-y-6" asp-action="Register" method="post">
+        <form class="mt-8 space-y-6" asp-action="Register" method="post" id="registerForm" novalidate>
             @Html.AntiForgeryToken()
             
             @if (!ViewData.ModelState.IsValid)
@@ -25,15 +25,33 @@
             <div class="space-y-4 rounded-md shadow-sm">
                 <div>
                     <label for="username" class="block text-sm font-medium text-text-light dark:text-text-dark pb-1">Nombre Completo</label>
-                    <input id="username" name="username" type="text" required class="relative block w-full rounded-lg border border-card-border-light dark:border-card-border-dark px-3 py-2 bg-transparent text-text-light dark:text-text-dark focus:border-accent-pink focus:outline-none focus:ring-1 focus:ring-accent-pink sm:text-sm" placeholder="María García" />
+                    <input id="username" name="username" type="text" required minlength="2" maxlength="100"
+                           class="relative block w-full rounded-lg border border-card-border-light dark:border-card-border-dark px-3 py-2 bg-transparent text-text-light dark:text-text-dark focus:border-accent-pink focus:outline-none focus:ring-1 focus:ring-accent-pink sm:text-sm"
+                           placeholder="María García" />
+                    <p class="text-red-500 text-xs mt-1 hidden" id="usernameError"></p>
                 </div>
                 <div>
                     <label for="email" class="block text-sm font-medium text-text-light dark:text-text-dark pb-1">Correo Electrónico</label>
-                    <input id="email" name="email" type="email" required class="relative block w-full rounded-lg border border-card-border-light dark:border-card-border-dark px-3 py-2 bg-transparent text-text-light dark:text-text-dark focus:border-accent-pink focus:outline-none focus:ring-1 focus:ring-accent-pink sm:text-sm" placeholder="tu@email.com" />
+                    <input id="email" name="email" type="email" required maxlength="150"
+                           class="relative block w-full rounded-lg border border-card-border-light dark:border-card-border-dark px-3 py-2 bg-transparent text-text-light dark:text-text-dark focus:border-accent-pink focus:outline-none focus:ring-1 focus:ring-accent-pink sm:text-sm"
+                           placeholder="tu@email.com" />
+                    <p class="text-red-500 text-xs mt-1 hidden" id="emailError"></p>
                 </div>
                 <div>
                     <label for="password" class="block text-sm font-medium text-text-light dark:text-text-dark pb-1">Contraseña</label>
-                    <input id="password" name="password" type="password" required class="relative block w-full rounded-lg border border-card-border-light dark:border-card-border-dark px-3 py-2 bg-transparent text-text-light dark:text-text-dark focus:border-accent-pink focus:outline-none focus:ring-1 focus:ring-accent-pink sm:text-sm" placeholder="••••••••" />
+                    <input id="password" name="password" type="password" required minlength="8" maxlength="100"
+                           class="relative block w-full rounded-lg border border-card-border-light dark:border-card-border-dark px-3 py-2 bg-transparent text-text-light dark:text-text-dark focus:border-accent-pink focus:outline-none focus:ring-1 focus:ring-accent-pink sm:text-sm"
+                           placeholder="••••••••" />
+                    <p class="text-red-500 text-xs mt-1 hidden" id="passwordError"></p>
+                    <div class="mt-2 space-y-1">
+                        <p class="text-xs text-text-light/50 dark:text-text-dark/50">La contraseña debe contener:</p>
+                        <div class="grid grid-cols-2 gap-1 text-xs">
+                            <span id="pw-upper" class="text-red-500">✗ Mayúscula</span>
+                            <span id="pw-lower" class="text-red-500">✗ Minúscula</span>
+                            <span id="pw-digit" class="text-red-500">✗ Número</span>
+                            <span id="pw-special" class="text-red-500">✗ Carácter especial (!&#64;#$...)</span>
+                        </div>
+                    </div>
                 </div>
                 <div>
                     <label for="role" class="block text-sm font-medium text-text-light dark:text-text-dark pb-1">Rol de Usuario</label>
@@ -57,3 +75,7 @@
         </form>
     </div>
 </div>
+
+@section Scripts {
+<script src="~/js/register-validation.js"></script>
+}

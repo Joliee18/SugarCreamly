@@ -1,4 +1,4 @@
-﻿using SugarCreamly.Domain.Entities;
+using SugarCreamly.Domain.Entities;
 using SugarCreamly.Domain.Interfaces;
 using System;
 using System.Collections.Generic;
@@ -11,35 +11,79 @@ namespace SugarCreamly.Domain.Services
     public class InventoryService:IInventoryService
     {
         private readonly IInventoryRepository _inventoryRepo;
+        private readonly INotificationService _notificationService;
 
-        public InventoryService(IInventoryRepository inventoryRepo)
+        public InventoryService(IInventoryRepository inventoryRepo, INotificationService notificationService)
         {
             _inventoryRepo = inventoryRepo;
+            _notificationService = notificationService;
         }
 
-        // Intenta reservar ingredientes: atomico a nivel de aplicación (no transaccional aquí)
-        public async Task<bool> TryReserveIngredientsAsync(IEnumerable<(string ingredientId, double quantity)> requirements)
+        public async Task<ConsumeResponse> TryReserveIngredientsAsync(IEnumerable<(string ingredientId, double quantity)> requirements)
         {
             var list = requirements.ToList();
+            var response = new ConsumeResponse();
+            var failedIngredients = new List<string>();
 
             // Validar disponibilidad
             foreach (var req in list)
             {
                 var item = await _inventoryRepo.GetByIngredientIdAsync(req.ingredientId);
-                if (item == null || item.Quantity < req.quantity) return false;
+                if (item == null || item.Quantity < req.quantity)
+                {
+                    failedIngredients.Add(req.ingredientId);
+                }
             }
 
-            // Si ok, decrementar
+            if (failedIngredients.Count > 0)
+            {
+                response.Success = false;
+                response.FailedItems = failedIngredients;
+                response.Message = $"Ingredientes insuficientes: {string.Join(", ", failedIngredients)}";
+                return response;
+            }
+
+            // Decrementar y alertar si baja del nivel mínimo
             foreach (var req in list)
             {
                 var item = await _inventoryRepo.GetByIngredientIdAsync(req.ingredientId);
-                if (item == null) return false;
+                if (item == null) continue;
+
                 item.Quantity -= req.quantity;
                 item.LastUpdated = System.DateTime.UtcNow;
                 await _inventoryRepo.UpdateAsync(item);
+
+                response.ConsumedItems.Add(new ConsumedItem
+                {
+                    IngredientId = item.IngredientId,
+                    IngredientName = item.IngredientName,
+                    QuantityConsumed = req.quantity,
+                    RemainingStock = item.Quantity,
+                    Unit = item.Unit
+                });
+
+                if (item.Quantity < item.MinimumStock)
+                {
+                    var subject = $"Alerta de Stock Bajo: {item.IngredientName}";
+                    var message = $"El stock del ingrediente '{item.IngredientName}' ({item.IngredientId}) ha bajado a {item.Quantity} {item.Unit}. El nivel mínimo de reorden es {item.MinimumStock} {item.Unit}.";
+
+                    _ = Task.Run(async () =>
+                    {
+                        try
+                        {
+                            await _notificationService.SendAdminAlertAsync(subject, message);
+                        }
+                        catch (Exception ex)
+                        {
+                            Console.WriteLine($"[ALERT WARNING] Error enviando alerta: {ex.Message}");
+                        }
+                    });
+                }
             }
 
-            return true;
+            response.Success = true;
+            response.Message = $"Reserva exitosa de {response.ConsumedItems.Count} ingrediente(s)";
+            return response;
         }
 
         public async Task ReplenishAsync(string ingredientId, double quantity)

@@ -4,35 +4,46 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Registrar clientes HTTP que consumen los microservicios a través del API Gateway YARP (puerto 5000 - HTTP para evitar errores SSL)
+// Register IHttpContextAccessor for JWT cookie reading
+builder.Services.AddHttpContextAccessor();
+
+// Register JwtAuthorizationHandler
+builder.Services.AddTransient<JwtAuthorizationHandler>();
+
+// Register HTTP clients with JWT authorization handler
+var gatewayUrl = builder.Configuration["GatewayUrl"] ?? "http://localhost:5000/";
 builder.Services.AddHttpClient<IProductService, HttpProductService>(client =>
 {
-    client.BaseAddress = new Uri("http://localhost:5000/");
-});
+    client.BaseAddress = new Uri(gatewayUrl);
+}).AddHttpMessageHandler<JwtAuthorizationHandler>();
+
 builder.Services.AddHttpClient<IOrderService, HttpOrderService>(client =>
 {
-    client.BaseAddress = new Uri("http://localhost:5000/");
-});
+    client.BaseAddress = new Uri(gatewayUrl);
+}).AddHttpMessageHandler<JwtAuthorizationHandler>();
+
 builder.Services.AddHttpClient<IInventoryService, HttpInventoryService>(client =>
 {
-    client.BaseAddress = new Uri("http://localhost:5000/");
-});
+    client.BaseAddress = new Uri(gatewayUrl);
+}).AddHttpMessageHandler<JwtAuthorizationHandler>();
+
 builder.Services.AddHttpClient<INotificationService, HttpNotificationService>(client =>
 {
-    client.BaseAddress = new Uri("http://localhost:5000/");
-});
+    client.BaseAddress = new Uri(gatewayUrl);
+}).AddHttpMessageHandler<JwtAuthorizationHandler>();
+
 builder.Services.AddHttpClient<IUserService, HttpUserService>(client =>
 {
-    client.BaseAddress = new Uri("http://localhost:5000/");
-});
+    client.BaseAddress = new Uri(gatewayUrl);
+}).AddHttpMessageHandler<JwtAuthorizationHandler>();
 
-// Servicio de recomendaciones
+// Recommendation service
 builder.Services.AddScoped<IRecommendationService, HttpRecommendationService>();
 
-// Add services to the container.
+// Controllers + Views
 builder.Services.AddControllersWithViews();
 
-// Autenticación por cookies
+// Cookie Authentication for MVC frontend
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {
@@ -42,12 +53,9 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
 
 var app = builder.Build();
 
-
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
@@ -63,6 +71,5 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
-
 
 app.Run();

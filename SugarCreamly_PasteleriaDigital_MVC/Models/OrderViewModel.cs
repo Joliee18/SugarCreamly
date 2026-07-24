@@ -6,9 +6,17 @@ namespace SugarCreamly_PasteleriaDigital_MVC.Models
     {
         public string Id { get; set; }
 
-        [Required] public string CustomerName { get; set; }
-        [Required] public string CustomerEmail { get; set; }
-        [Required] public string CustomerPhone { get; set; }
+        [Required(ErrorMessage = "El nombre del cliente es obligatorio.")]
+        [MinLength(2, ErrorMessage = "El nombre debe tener al menos 2 caracteres.")]
+        public string CustomerName { get; set; }
+
+        [Required(ErrorMessage = "El correo electrónico es obligatorio.")]
+        [EmailAddress(ErrorMessage = "El correo electrónico no tiene un formato válido.")]
+        public string CustomerEmail { get; set; }
+
+        [Required(ErrorMessage = "El teléfono es obligatorio.")]
+        [RegularExpression(@"^\d{10}$", ErrorMessage = "El teléfono debe contener exactamente 10 dígitos numéricos.")]
+        public string CustomerPhone { get; set; }
 
         public decimal TotalPrice { get; set; }
         public string Status { get; set; }

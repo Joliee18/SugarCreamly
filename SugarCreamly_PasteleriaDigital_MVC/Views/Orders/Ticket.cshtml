@@ -7,49 +7,58 @@
 <div class="px-4 sm:px-6 lg:px-8 py-10 md:py-16">
     <div class="mx-auto max-w-4xl">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            
+
             <!-- Columna Resumen (Izquierda) -->
             <div class="lg:col-span-7 space-y-8">
                 <div class="bg-card-light dark:bg-card-dark border border-card-border-light dark:border-card-border-dark rounded-2xl p-8 shadow-xl shadow-primary/5">
                     <h1 class="text-3xl font-extrabold mb-6">Confirmación de Pedido</h1>
-                    
+
                     <div class="space-y-4">
                         <div class="flex items-center gap-4 bg-primary/10 p-4 rounded-xl">
-                            <span class="material-symbols-outlined text-primary text-3xl">cake</span>
+                            <span class="material-symbols-outlined text-primary text-3xl">receipt_long</span>
                             <div>
-                                <p class="text-xs text-text-light/50 font-bold uppercase tracking-wider">Producto Base</p>
-                                <p class="text-xl font-bold">@Model.ProductName</p>
+                                <p class="text-xs text-text-light/50 font-bold uppercase tracking-wider">Ticket</p>
+                                <p class="text-xl font-bold">#@Model.TicketId.Substring(0, 8).ToUpper()</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4 bg-primary/10 p-4 rounded-xl">
+                            <span class="material-symbols-outlined text-primary text-3xl">shopping_bag</span>
+                            <div>
+                                <p class="text-xs text-text-light/50 font-bold uppercase tracking-wider">Orden</p>
+                                <p class="text-xl font-bold">#@Model.OrderId.Substring(0, 8).ToUpper()</p>
                             </div>
                         </div>
 
                         <div class="border-t border-dashed border-card-border-light dark:border-card-border-dark pt-6">
                             <h3 class="font-bold mb-4 flex items-center gap-2">
-                                <span class="material-symbols-outlined text-accent-pink">extension</span>
-                                Extras Seleccionados
+                                <span class="material-symbols-outlined text-accent-pink">payments</span>
+                                Desglose de Pago
                             </h3>
-                            <ul class="space-y-2">
-                                @foreach (var ing in Model.Ingredients ?? new List<string>())
-                                {
-                                    <li class="flex items-center gap-2 text-text-light/80 dark:text-text-dark/80">
-                                        <span class="material-symbols-outlined text-accent-green text-sm">check_circle</span>
-                                        @ing
-                                    </li>
-                                }
-                                @if (Model.Ingredients == null || !Model.Ingredients.Any())
-                                {
-                                    <li class="text-text-light/50 italic text-sm">Sin ingredientes adicionales</li>
-                                }
-                            </ul>
+                            <table class="w-full space-y-3">
+                                <tr class="flex justify-between">
+                                    <td class="text-text-light/70 dark:text-text-dark/70">Subtotal</td>
+                                    <td class="font-bold">$@Model.Subtotal.ToString("N2") MXN</td>
+                                </tr>
+                                <tr class="flex justify-between">
+                                    <td class="text-text-light/70 dark:text-text-dark/70">IVA (16%)</td>
+                                    <td class="font-bold">$@Model.Tax.ToString("N2") MXN</td>
+                                </tr>
+                                <tr class="flex justify-between border-t-2 border-card-border-light dark:border-card-border-dark pt-3">
+                                    <td class="text-lg font-extrabold text-accent-pink">Total</td>
+                                    <td class="text-lg font-extrabold text-accent-pink">$@Model.Total.ToString("N2") MXN</td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div class="bg-accent-mint/10 border border-accent-mint/20 rounded-xl p-4 flex items-center gap-3">
+                            <span class="material-symbols-outlined text-accent-mint">calendar_today</span>
+                            <div>
+                                <p class="text-xs text-text-light/50 font-bold uppercase tracking-wider">Fecha de emisión</p>
+                                <p class="font-bold">@Model.IssueDate.ToString("dd/MM/yyyy HH:mm")</p>
+                            </div>
                         </div>
                     </div>
-                </div>
-
-                <div class="bg-accent-mint/10 border border-accent-mint/20 rounded-2xl p-6 flex items-center justify-between">
-                    <div class="flex items-center gap-3">
-                        <span class="material-symbols-outlined text-accent-mint text-3xl">timer</span>
-                        <span class="font-bold">Estimado de preparación:</span>
-                    </div>
-                    <span class="text-xl font-bold">@Model.PreparationTime min</span>
                 </div>
             </div>
 
@@ -57,47 +66,50 @@
             <div class="lg:col-span-5">
                 <div class="bg-card-light dark:bg-card-dark border border-card-border-light dark:border-card-border-dark rounded-2xl p-8 shadow-xl sticky top-10">
                     <h2 class="text-2xl font-bold mb-6">Tus Datos</h2>
-                    
-                    <form asp-action="Ticket" asp-controller="Orders" method="post" class="space-y-5">
+
+                    <form asp-action="Ticket" asp-controller="Orders" method="post" class="space-y-5" id="ticketForm" novalidate>
                         <input type="hidden" asp-for="TicketId" />
-                        <input type="hidden" asp-for="ProductName" />
-                        <input type="hidden" asp-for="TotalPrice" />
-                        <input type="hidden" asp-for="PreparationTime" />
-                        
-                        @if (Model.Ingredients != null)
-                        {
-                            for (int i = 0; i < Model.Ingredients.Count; i++)
-                            {
-                                <input type="hidden" name="Ingredients[@i]" value="@Model.Ingredients[i]" />
-                            }
-                        }
+                        <input type="hidden" asp-for="OrderId" />
+                        <input type="hidden" asp-for="Subtotal" />
+                        <input type="hidden" asp-for="Tax" />
+                        <input type="hidden" asp-for="Total" />
+                        <input type="hidden" asp-for="IssueDate" />
 
                         <div>
                             <label asp-for="BuyerName" class="block text-sm font-bold mb-2">Nombre Completo</label>
-                            <input asp-for="BuyerName" class="w-full px-4 py-3 rounded-lg border border-card-border-light dark:border-card-border-dark bg-background-light dark:bg-background-dark focus:outline-none focus:ring-2 focus:ring-accent-pink" placeholder="Tu nombre" required />
+                            <input asp-for="BuyerName" type="text" required minlength="2" maxlength="100"
+                                   class="w-full px-4 py-3 rounded-lg border border-card-border-light dark:border-card-border-dark bg-background-light dark:bg-background-dark focus:outline-none focus:ring-2 focus:ring-accent-pink" placeholder="Tu nombre" />
+                            <p class="text-red-500 text-xs mt-1 hidden" id="BuyerNameError"></p>
                         </div>
 
                         <div>
                             <label asp-for="BuyerEmail" class="block text-sm font-bold mb-2">Correo Electrónico</label>
-                            <input asp-for="BuyerEmail" type="email" class="w-full px-4 py-3 rounded-lg border border-card-border-light dark:border-card-border-dark bg-background-light dark:bg-background-dark focus:outline-none focus:ring-2 focus:ring-accent-pink" placeholder="tu@email.com" required />
+                            <input asp-for="BuyerEmail" type="email" required maxlength="150"
+                                   class="w-full px-4 py-3 rounded-lg border border-card-border-light dark:border-card-border-dark bg-background-light dark:bg-background-dark focus:outline-none focus:ring-2 focus:ring-accent-pink" placeholder="tu@email.com" />
+                            <p class="text-red-500 text-xs mt-1 hidden" id="BuyerEmailError"></p>
                         </div>
 
                         <div>
                             <label asp-for="BuyerPhone" class="block text-sm font-bold mb-2">Teléfono</label>
-                            <input asp-for="BuyerPhone" class="w-full px-4 py-3 rounded-lg border border-card-border-light dark:border-card-border-dark bg-background-light dark:bg-background-dark focus:outline-none focus:ring-2 focus:ring-accent-pink" placeholder="Tu número" required />
+                            <input asp-for="BuyerPhone" type="tel" required maxlength="10"
+                                   inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'').substring(0,10)"
+                                   class="w-full px-4 py-3 rounded-lg border border-card-border-light dark:border-card-border-dark bg-background-light dark:bg-background-dark focus:outline-none focus:ring-2 focus:ring-accent-pink" placeholder="10 dígitos numéricos" />
+                            <p class="text-red-500 text-xs mt-1 hidden" id="BuyerPhoneError"></p>
                         </div>
 
                         <div>
                             <label asp-for="BuyerAddress" class="block text-sm font-bold mb-2">Dirección de Entrega</label>
-                            <textarea asp-for="BuyerAddress" rows="3" class="w-full px-4 py-3 rounded-lg border border-card-border-light dark:border-card-border-dark bg-background-light dark:bg-background-dark focus:outline-none focus:ring-2 focus:ring-accent-pink" placeholder="¿Dónde lo entregamos?" required></textarea>
+                            <textarea asp-for="BuyerAddress" rows="3" required minlength="5" maxlength="500"
+                                      class="w-full px-4 py-3 rounded-lg border border-card-border-light dark:border-card-border-dark bg-background-light dark:bg-background-dark focus:outline-none focus:ring-2 focus:ring-accent-pink" placeholder="¿Dónde lo entregamos?"></textarea>
+                            <p class="text-red-500 text-xs mt-1 hidden" id="BuyerAddressError"></p>
                         </div>
 
                         <div class="pt-4 border-t border-card-border-light dark:border-card-border-dark mt-6">
                             <div class="flex justify-between items-baseline mb-6">
                                 <span class="font-bold">Total a pagar:</span>
-                                <span class="text-3xl font-extrabold text-accent-pink">$@Model.TotalPrice.ToString("N2")</span>
+                                <span class="text-3xl font-extrabold text-accent-pink">$@Model.Total.ToString("N2")</span>
                             </div>
-                            
+
                             <button type="submit" class="w-full bg-accent-pink text-white font-bold py-4 rounded-xl transition-all hover:scale-[1.03] shadow-lg shadow-accent-pink/30 flex items-center justify-center gap-2">
                                 <span class="material-symbols-outlined">shopping_bag</span>
                                 Confirmar y Pagar
@@ -109,3 +121,7 @@
         </div>
     </div>
 </div>
+
+@section Scripts {
+<script src="~/js/ticket-validation.js"></script>
+}

@@ -18,7 +18,7 @@ namespace SugarCreamly_PasteleriaDigital_MVC.HttpServices
 
         public async Task<Order> CreateOrderAsync(string customerId, List<OrderItem> items, string paymentMethod, string notes)
         {
-            var response = await _httpClient.PostAsJsonAsync("api/ordersapi", new
+            var response = await _httpClient.PostAsJsonAsync("api/orders", new
             {
                 CustomerId = customerId,
                 Items = items,
@@ -31,14 +31,14 @@ namespace SugarCreamly_PasteleriaDigital_MVC.HttpServices
 
         public async Task<List<Order>> GetAllOrdersAsync()
         {
-            return await _httpClient.GetFromJsonAsync<List<Order>>("api/ordersapi") ?? new List<Order>();
+            return await _httpClient.GetFromJsonAsync<List<Order>>("api/orders") ?? new List<Order>();
         }
 
         public async Task<Order?> GetByIdAsync(string id)
         {
             try
             {
-                return await _httpClient.GetFromJsonAsync<Order>($"api/ordersapi/{id}");
+                return await _httpClient.GetFromJsonAsync<Order>($"api/orders/{id}");
             }
             catch
             {
@@ -55,7 +55,7 @@ namespace SugarCreamly_PasteleriaDigital_MVC.HttpServices
         {
             try
             {
-                return await _httpClient.GetFromJsonAsync<Ticket>($"api/ordersapi/ticket/{id}");
+                return await _httpClient.GetFromJsonAsync<Ticket>($"api/orders/ticket/{id}");
             }
             catch
             {
@@ -65,12 +65,12 @@ namespace SugarCreamly_PasteleriaDigital_MVC.HttpServices
 
         public async Task UpdateAsync(Order order)
         {
-            await _httpClient.PutAsJsonAsync("api/ordersapi", order);
+            await _httpClient.PutAsJsonAsync("api/orders", order);
         }
 
         public async Task UpdateStatusAsync(string orderId, string newStatus)
         {
-            await _httpClient.PutAsJsonAsync("api/ordersapi/status", new
+            await _httpClient.PutAsJsonAsync("api/orders/status", new
             {
                 OrderId = orderId,
                 NewStatus = newStatus
