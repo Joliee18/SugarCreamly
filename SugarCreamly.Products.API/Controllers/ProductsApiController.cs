@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SugarCreamly.Domain.Entities;
 using SugarCreamly.Domain.Interfaces;
@@ -8,7 +9,8 @@ using System.Threading.Tasks;
 namespace SugarCreamly.Products.API.Controllers
 {
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("api/products")]
+    [Authorize]
     public class ProductsApiController : ControllerBase
     {
         private readonly IProductService _productService;
@@ -18,16 +20,18 @@ namespace SugarCreamly.Products.API.Controllers
             _productService = productService;
         }
 
-        // GET: api/productsapi
+        // GET: api/products
         [HttpGet]
+        [AllowAnonymous]
         public async Task<ActionResult<IEnumerable<Product>>> GetProducts()
         {
             var products = await _productService.GetAllProductsAsync();
             return Ok(products);
         }
 
-        // GET: api/productsapi/{id}
+        // GET: api/products/{id}
         [HttpGet("{id}")]
+        [AllowAnonymous]
         public async Task<ActionResult<Product>> GetProduct(string id)
         {
             var product = await _productService.GetProductByIdAsync(id);
@@ -38,15 +42,16 @@ namespace SugarCreamly.Products.API.Controllers
             return Ok(product);
         }
 
-        // GET: api/productsapi/ingredients
+        // GET: api/products/ingredients
         [HttpGet("ingredients")]
+        [AllowAnonymous]
         public async Task<ActionResult<IEnumerable<Ingredient>>> GetIngredients()
         {
             var ingredients = await _productService.GetAllIngredientsAsync();
             return Ok(ingredients);
         }
 
-        // POST: api/productsapi/custom
+        // POST: api/products/custom
         [HttpPost("custom")]
         public async Task<ActionResult<string>> CreateCustomizedProduct([FromBody] CustomProductRequest request)
         {

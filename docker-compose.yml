@@ -1,0 +1,109 @@
+version: '3.8'
+
+services:
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile.gateway
+    container_name: sugarcreamly-gateway
+    ports:
+      - "5000:5000"
+    environment:
+      - Consul__Host=http://host.docker.internal:8500
+      - JwtSettings__SecretKey=SugarCreamlyPasteleriaDigital2026SecretKeyForJwtTokenSigning!
+      - JwtSettings__Issuer=SugarCreamly
+      - JwtSettings__Audience=SugarCreamlyUsers
+      - JwtSettings__ExpiryMinutes=60
+      - ReverseProxy__Clusters__products-cluster__Destinations__destination1__Address=http://products-api:5001/
+      - ReverseProxy__Clusters__orders-cluster__Destinations__destination1__Address=http://orders-api:5002/
+      - ReverseProxy__Clusters__inventory-cluster__Destinations__destination1__Address=http://inventory-api:5003/
+    depends_on:
+      - products-api
+      - orders-api
+      - inventory-api
+    networks:
+      - sugarcreamly-net
+
+  products-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.products
+    container_name: sugarcreamly-products-api
+    ports:
+      - "5001:5001"
+    environment:
+      - ConnectionStrings__ProductsConnection=Host=aws-1-us-east-2.pooler.supabase.com;Database=sugarcreamly_products;Username=postgres.mbvwzpeuywaogfbsvuop;Password=KiritoYuno23;Port=5432;SSL Mode=Require;Trust Server Certificate=true
+      - JwtSettings__SecretKey=SugarCreamlyPasteleriaDigital2026SecretKeyForJwtTokenSigning!
+      - JwtSettings__Issuer=SugarCreamly
+      - JwtSettings__Audience=SugarCreamlyUsers
+      - JwtSettings__ExpiryMinutes=60
+      - Consul__Host=http://host.docker.internal:8500
+      - Consul__ServicePort=5001
+    networks:
+      - sugarcreamly-net
+
+  orders-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.orders
+    container_name: sugarcreamly-orders-api
+    ports:
+      - "5002:5002"
+    environment:
+      - ConnectionStrings__OrdersConnection=Host=aws-1-us-east-2.pooler.supabase.com;Database=sugarcreamly_orders;Username=postgres.mbvwzpeuywaogfbsvuop;Password=KiritoYuno23;Port=5432;SSL Mode=Require;Trust Server Certificate=true
+      - Services__ProductsUri=http://products-api:5001/
+      - Services__InventoryUri=http://inventory-api:5003/
+      - Consul__Host=http://host.docker.internal:8500
+      - Consul__ServicePort=5002
+      - JwtSettings__SecretKey=SugarCreamlyPasteleriaDigital2026SecretKeyForJwtTokenSigning!
+      - JwtSettings__Issuer=SugarCreamly
+      - JwtSettings__Audience=SugarCreamlyUsers
+      - JwtSettings__ExpiryMinutes=60
+    networks:
+      - sugarcreamly-net
+
+  inventory-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.inventory
+    container_name: sugarcreamly-inventory-api
+    ports:
+      - "5003:5003"
+    environment:
+      - ConnectionStrings__InventoryConnection=Host=aws-1-us-east-2.pooler.supabase.com;Database=sugarcreamly_inventory;Username=postgres.mbvwzpeuywaogfbsvuop;Password=KiritoYuno23;Port=5432;SSL Mode=Require;Trust Server Certificate=true
+      - SendGrid__ApiKey=${SENDGRID__APIKEY}
+      - SendGrid__FromEmail=mezaarguelles123@gmail.com
+      - SendGrid__FromName=SugarCreamly Pasteleria Digital
+      - SendGrid__SmtpHost=smtp.sendgrid.net
+      - SendGrid__SmtpPort=587
+      - SendGrid__SmtpUseSsl=true
+      - JwtSettings__SecretKey=SugarCreamlyPasteleriaDigital2026SecretKeyForJwtTokenSigning!
+      - JwtSettings__Issuer=SugarCreamly
+      - JwtSettings__Audience=SugarCreamlyUsers
+      - JwtSettings__ExpiryMinutes=60
+      - Consul__Host=http://host.docker.internal:8500
+      - Consul__ServicePort=5003
+    networks:
+      - sugarcreamly-net
+
+  mvc:
+    build:
+      context: .
+      dockerfile: Dockerfile.mvc
+    container_name: sugarcreamly-mvc
+    ports:
+      - "5050:5050"
+    environment:
+      - GatewayUrl=http://gateway:5000/
+      - JwtSettings__SecretKey=SugarCreamlyPasteleriaDigital2026SecretKeyForJwtTokenSigning!
+      - JwtSettings__Issuer=SugarCreamly
+      - JwtSettings__Audience=SugarCreamlyUsers
+      - JwtSettings__ExpiryMinutes=60
+    depends_on:
+      - gateway
+    networks:
+      - sugarcreamly-net
+
+networks:
+  sugarcreamly-net:
+    driver: bridge

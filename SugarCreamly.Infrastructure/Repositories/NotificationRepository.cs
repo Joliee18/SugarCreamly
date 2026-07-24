@@ -9,9 +9,9 @@ namespace SugarCreamly.Infrastructure.Repositories
 {
     public class NotificationRepository : INotificationRepository
     {
-        private readonly SugarCreamlyDbContext _context;
+        private readonly InventoryDbContext _context;
 
-        public NotificationRepository(SugarCreamlyDbContext context)
+        public NotificationRepository(InventoryDbContext context)
         {
             _context = context;
         }

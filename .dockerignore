@@ -1,0 +1,15 @@
+.git
+.github
+.vs
+.vscode
+*.user
+*.suo
+**/bin
+**/obj
+**/node_modules
+**/.DS_Store
+docker-compose*.yml
+docker-compose*.yaml
+*.md
+.gitignore
+.gitattributes

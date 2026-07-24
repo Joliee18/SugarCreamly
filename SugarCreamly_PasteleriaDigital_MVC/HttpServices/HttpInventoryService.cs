@@ -19,14 +19,14 @@ namespace SugarCreamly_PasteleriaDigital_MVC.HttpServices
 
         public async Task<List<InventoryItem>> GetAllInventoryAsync()
         {
-            return await _httpClient.GetFromJsonAsync<List<InventoryItem>>("api/inventoryapi") ?? new List<InventoryItem>();
+            return await _httpClient.GetFromJsonAsync<List<InventoryItem>>("api/inventory") ?? new List<InventoryItem>();
         }
 
         public async Task<InventoryItem?> GetInventoryItemByIdAsync(string id)
         {
             try
             {
-                return await _httpClient.GetFromJsonAsync<InventoryItem>($"api/inventoryapi/{id}");
+                return await _httpClient.GetFromJsonAsync<InventoryItem>($"api/inventory/{id}");
             }
             catch
             {
@@ -36,17 +36,17 @@ namespace SugarCreamly_PasteleriaDigital_MVC.HttpServices
 
         public async Task AddInventoryItemAsync(InventoryItem item)
         {
-            await _httpClient.PostAsJsonAsync("api/inventoryapi", item);
+            await _httpClient.PostAsJsonAsync("api/inventory", item);
         }
 
         public async Task DeleteInventoryItemAsync(string id)
         {
-            await _httpClient.DeleteAsync($"api/inventoryapi/{id}");
+            await _httpClient.DeleteAsync($"api/inventory/{id}");
         }
 
         public async Task UpdateInventoryItemAsync(string id, double quantity, double minimumStock)
         {
-            await _httpClient.PutAsJsonAsync("api/inventoryapi", new
+            await _httpClient.PutAsJsonAsync("api/inventory", new
             {
                 Id = id,
                 Quantity = quantity,
@@ -54,20 +54,20 @@ namespace SugarCreamly_PasteleriaDigital_MVC.HttpServices
             });
         }
 
-        public async Task<bool> TryReserveIngredientsAsync(IEnumerable<(string ingredientId, double quantity)> requirements)
+        public async Task<ConsumeResponse> TryReserveIngredientsAsync(IEnumerable<(string ingredientId, double quantity)> requirements)
         {
             var reqList = requirements.Select(r => new { r.ingredientId, r.quantity }).ToList();
-            var response = await _httpClient.PostAsJsonAsync("api/inventoryapi/consume", reqList);
+            var response = await _httpClient.PostAsJsonAsync("api/inventory/consume", reqList);
             if (response.IsSuccessStatusCode)
             {
-                return await response.Content.ReadFromJsonAsync<bool>();
+                return await response.Content.ReadFromJsonAsync<ConsumeResponse>() ?? new ConsumeResponse { Success = false, Message = "Respuesta vacía del servidor" };
             }
-            return false;
+            return new ConsumeResponse { Success = false, Message = $"Error HTTP: {response.StatusCode}" };
         }
 
         public async Task ReplenishAsync(string ingredientId, double quantity)
         {
-            await _httpClient.PostAsJsonAsync("api/inventoryapi/replenish", new { IngredientId = ingredientId, Quantity = quantity });
+            await _httpClient.PostAsJsonAsync("api/inventory/replenish", new { IngredientId = ingredientId, Quantity = quantity });
         }
     }
 }

@@ -4,7 +4,6 @@ using SugarCreamly.Domain.Interfaces;
 using SugarCreamly.Domain.Services;
 using SugarCreamly_PasteleriaDigital_MVC.Models;
 using System.Security.Claims;
-using System.Xml.Linq;
 
 namespace SugarCreamly_PasteleriaDigital_MVC.Controllers
 {
@@ -197,14 +196,18 @@ namespace SugarCreamly_PasteleriaDigital_MVC.Controllers
             var baseProduct = await _productService.GetProductByIdAsync(model.Product.Id);
             int totalPrepTime = (baseProduct?.PreparationTime ?? 30) + selectedIngredients.Sum(i => i.PrepTime);
 
+            // 1. Persistir el producto personalizado en la base de datos a través del servicio de catálogo
+            string customizedProductId = await _productService.CreateCustomizedProductAsync(model.Product.Id, model.SelectedIngredientIds);
+
+            // 2. Crear la orden referenciando el producto personalizado creado
             var order = await _orderService.CreateOrderAsync(
                 customerId: "TEMP",
                 items: new List<OrderItem>
                 {
                     new OrderItem
                     {
-                        ProductId = model.Product.Id,
-                        Name = model.Product.Name,
+                        ProductId = customizedProductId,
+                        Name = $"{model.Product.Name} Personalizado",
                         Quantity = 1,
                         UnitPrice = finalPrice
                     }

@@ -9,7 +9,7 @@ namespace SugarCreamly.Domain.Interfaces
 {
     public interface IInventoryService
     {
-        Task<bool> TryReserveIngredientsAsync(IEnumerable<(string ingredientId, double quantity)> requirements);
+        Task<ConsumeResponse> TryReserveIngredientsAsync(IEnumerable<(string ingredientId, double quantity)> requirements);
         Task ReplenishAsync(string ingredientId, double quantity);
         Task<List<InventoryItem>> GetAllInventoryAsync();
         Task<InventoryItem?> GetInventoryItemByIdAsync(string id);      

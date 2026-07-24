@@ -19,14 +19,14 @@ namespace SugarCreamly_PasteleriaDigital_MVC.HttpServices
 
         public async Task<List<Product>> GetAllProductsAsync()
         {
-            return await _httpClient.GetFromJsonAsync<List<Product>>("api/productsapi") ?? new List<Product>();
+            return await _httpClient.GetFromJsonAsync<List<Product>>("api/products") ?? new List<Product>();
         }
 
         public async Task<Product?> GetProductByIdAsync(string id)
         {
             try
             {
-                return await _httpClient.GetFromJsonAsync<Product>($"api/productsapi/{id}");
+                return await _httpClient.GetFromJsonAsync<Product>($"api/products/{id}");
             }
             catch
             {
@@ -36,17 +36,17 @@ namespace SugarCreamly_PasteleriaDigital_MVC.HttpServices
 
         public async Task CreateProductAsync(Product product)
         {
-            await _httpClient.PostAsJsonAsync("api/productsapi", product);
+            await _httpClient.PostAsJsonAsync("api/products", product);
         }
 
         public async Task UpdateProductAsync(Product product)
         {
-            await _httpClient.PutAsJsonAsync("api/productsapi", product);
+            await _httpClient.PutAsJsonAsync("api/products", product);
         }
 
         public async Task<List<Ingredient>> GetAllIngredientsAsync()
         {
-            return await _httpClient.GetFromJsonAsync<List<Ingredient>>("api/productsapi/ingredients") ?? new List<Ingredient>();
+            return await _httpClient.GetFromJsonAsync<List<Ingredient>>("api/products/ingredients") ?? new List<Ingredient>();
         }
 
         public async Task<List<Product>> GetProductsByIdsAsync(List<string> ids)
@@ -57,7 +57,7 @@ namespace SugarCreamly_PasteleriaDigital_MVC.HttpServices
 
         public async Task<string> CreateCustomizedProductAsync(string productId, List<string> ingredientIds)
         {
-            var response = await _httpClient.PostAsJsonAsync("api/productsapi/custom", new 
+            var response = await _httpClient.PostAsJsonAsync("api/products/custom", new 
             { 
                 ProductId = productId, 
                 SelectedIngredientIds = ingredientIds 

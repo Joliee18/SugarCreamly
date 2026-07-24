@@ -15,9 +15,9 @@ namespace SugarCreamly_PasteleriaDigital_MVC.HttpServices
             _httpClient = httpClient;
         }
 
-        public async Task<UserAccount?> RegisterAsync(string username, string email, string password, string role)
+        public async Task<LoginResponse?> RegisterAsync(string username, string email, string password, string role)
         {
-            var response = await _httpClient.PostAsJsonAsync("api/usersapi/register", new
+            var response = await _httpClient.PostAsJsonAsync("api/users/register", new
             {
                 Username = username,
                 Email = email,
@@ -27,14 +27,14 @@ namespace SugarCreamly_PasteleriaDigital_MVC.HttpServices
 
             if (response.IsSuccessStatusCode)
             {
-                return await response.Content.ReadFromJsonAsync<UserAccount>();
+                return await response.Content.ReadFromJsonAsync<LoginResponse>();
             }
             return null;
         }
 
-        public async Task<UserAccount?> LoginAsync(string email, string password)
+        public async Task<LoginResponse?> LoginAsync(string email, string password)
         {
-            var response = await _httpClient.PostAsJsonAsync("api/usersapi/login", new
+            var response = await _httpClient.PostAsJsonAsync("api/users/login", new
             {
                 Email = email,
                 Password = password
@@ -42,7 +42,7 @@ namespace SugarCreamly_PasteleriaDigital_MVC.HttpServices
 
             if (response.IsSuccessStatusCode)
             {
-                return await response.Content.ReadFromJsonAsync<UserAccount>();
+                return await response.Content.ReadFromJsonAsync<LoginResponse>();
             }
             return null;
         }

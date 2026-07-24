@@ -1,23 +1,68 @@
 using SugarCreamly.Domain.Entities;
 using SugarCreamly.Domain.Interfaces;
 using System.Collections.Generic;
+using System.Linq;
+using System.Net.Http;
+using System.Net.Http.Json;
 using System.Threading.Tasks;
 
 namespace SugarCreamly.Orders.API.Clients
 {
     public class HttpInventoryClient : IInventoryService
     {
-        public Task<bool> TryReserveIngredientsAsync(IEnumerable<(string ingredientId, double quantity)> requirements)
+        private readonly HttpClient _httpClient;
+
+        public HttpInventoryClient(HttpClient httpClient)
         {
-            // En una arquitectura distribuida, este cliente llamará por HTTP a Inventory.API
-            return Task.FromResult(true);
+            _httpClient = httpClient;
         }
 
-        public Task ReplenishAsync(string ingredientId, double quantity) => Task.CompletedTask;
-        public Task<List<InventoryItem>> GetAllInventoryAsync() => Task.FromResult(new List<InventoryItem>());
-        public Task<InventoryItem?> GetInventoryItemByIdAsync(string id) => Task.FromResult<InventoryItem?>(null);
-        public Task AddInventoryItemAsync(InventoryItem item) => Task.CompletedTask;
-        public Task DeleteInventoryItemAsync(string id) => Task.CompletedTask;
-        public Task UpdateInventoryItemAsync(string id, double quantity, double minimumStock) => Task.CompletedTask;
+        public async Task<ConsumeResponse> TryReserveIngredientsAsync(IEnumerable<(string ingredientId, double quantity)> requirements)
+        {
+            var reqList = requirements.Select(r => new { IngredientId = r.ingredientId, Quantity = r.quantity }).ToList();
+            var response = await _httpClient.PostAsJsonAsync("api/inventory/consume", reqList);
+            if (response.IsSuccessStatusCode)
+            {
+                return await response.Content.ReadFromJsonAsync<ConsumeResponse>() ?? new ConsumeResponse { Success = false, Message = "Respuesta vacía del servidor" };
+            }
+            return new ConsumeResponse { Success = false, Message = $"Error HTTP: {response.StatusCode}" };
+        }
+
+        public async Task ReplenishAsync(string ingredientId, double quantity)
+        {
+            await _httpClient.PostAsJsonAsync("api/inventory/replenish", new { IngredientId = ingredientId, Quantity = quantity });
+        }
+
+        public async Task<List<InventoryItem>> GetAllInventoryAsync()
+        {
+            return await _httpClient.GetFromJsonAsync<List<InventoryItem>>("api/inventory") ?? new List<InventoryItem>();
+        }
+
+        public async Task<InventoryItem?> GetInventoryItemByIdAsync(string id)
+        {
+            try
+            {
+                return await _httpClient.GetFromJsonAsync<InventoryItem>($"api/inventory/{id}");
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        public async Task AddInventoryItemAsync(InventoryItem item)
+        {
+            await _httpClient.PostAsJsonAsync("api/inventory", item);
+        }
+
+        public async Task DeleteInventoryItemAsync(string id)
+        {
+            await _httpClient.DeleteAsync($"api/inventory/{id}");
+        }
+
+        public async Task UpdateInventoryItemAsync(string id, double quantity, double minimumStock)
+        {
+            await _httpClient.PutAsJsonAsync("api/inventory", new { Id = id, Quantity = quantity, MinimumStock = minimumStock });
+        }
     }
 }

@@ -8,9 +8,9 @@ namespace SugarCreamly.Infrastructure.Repositories
 {
     public class UserRepository : IUserRepository
     {
-        private readonly SugarCreamlyDbContext _context;
+        private readonly OrdersDbContext _context;
 
-        public UserRepository(SugarCreamlyDbContext context)
+        public UserRepository(OrdersDbContext context)
         {
             _context = context;
         }
